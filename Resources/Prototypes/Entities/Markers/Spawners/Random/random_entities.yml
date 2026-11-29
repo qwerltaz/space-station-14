@@ -1,0 +1,64 @@
+- type: entity
+  parent: MarkerBase
+  id: SpawnRandomEntity
+  name: random entity spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ai
+  - type: EntityTableSpawner
+    table: !type:RandomEntitySelector
+      entityType: Any
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnRandomItem
+  name: random item spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ai
+  - type: EntityTableSpawner
+    table: !type:RandomEntitySelector
+      entityType: Item
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnRandomMob
+  name: random mob spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ai
+  - type: EntityTableSpawner
+    table: !type:RandomEntitySelector
+      entityType: Mob
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnRandomAngryMob
+  name: random angry mob spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ai
+  - type: EntityTableSpawner
+    table: !type:RandomEntitySelector
+      entityType: AngryMob
+
+- type: entity
+  parent: MarkerBase
+  id: SpawnRandomPet
+  name: random pet spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - state: ai
+  - type: EntityTableSpawner
+    table: !type:RandomEntitySelector
+      entityType: Pet
