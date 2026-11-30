@@ -1,0 +1,48 @@
+- type: entity
+  parent: BaseItem
+  id: FunBaton
+  name: fun baton
+  description: Smash that officer's skull.
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Melee/fun_baton.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: Objects/Weapons/Melee/fun_baton.rsi
+  - type: Clothing
+    sprite: Objects/Weapons/Melee/fun_baton.rsi
+    quickEquip: false
+    slots:
+    - Belt
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    damage:
+      types:
+        Asphyxiation: 0.01
+        Bloodloss: 0.01
+        Blunt: 0.01
+        Cellular: 0.01
+        Caustic: 0.01
+        Cold: 0.01
+        Heat: 0.01
+        Piercing: 0.01
+        Poison: 0.01
+        Radiation: 0.01
+        Shock: 0.01
+        Slash: 0.01
+        Structural: 0.01
+        Holy: 0.01
+    soundHit:
+      collection: TrayHit
+  - type: StaminaDamageOnHit
+    damage: 8
+  - type: EntityEffectMelee
+    effects:
+    - !type:Emote
+      emote: Laugh
+      showInChat: true
+      force: true
+    - !type:ModifyParalysis
+      probability: 0.01
+      time: 0.5
