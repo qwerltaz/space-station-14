@@ -42,10 +42,44 @@ public sealed class EntityTableTest : GameTest
     private const string EntityTableTestSkipSelectorWithFailedChildren = "EntityTableTestSkipSelectorWithFailedChildren";
     private const string EntityTableTestLocalizedChildConditions = "EntityTableTestLocalizedChildConditions";
     private const string EntityTableTestContainerCondition = "EntityTableTestContainerCondition";
+     private const string RandomEntitySelectorTestItem = "RandomEntitySelectorTestItem";
+    private const string RandomEntitySelectorTestMob = "RandomEntitySelectorTestMob";
+    private const string RandomEntitySelectorTestAngryMob = "RandomEntitySelectorTestAngryMob";
+    private const string RandomEntitySelectorTestPet = "RandomEntitySelectorTestPet";
 
     [TestPrototypes]
     private const string Prototypes =
         $"""
+         - type: entity
+           id: {RandomEntitySelectorTestItem}
+           components:
+           - type: Physics
+           - type: Item
+
+         - type: entity
+           id: {RandomEntitySelectorTestMob}
+           components:
+           - type: Physics
+           - type: MobState
+
+         - type: entity
+           id: {RandomEntitySelectorTestAngryMob}
+           components:
+           - type: Physics
+           - type: MobState
+           - type: NpcFactionMember
+             factions:
+             - SimpleHostile
+
+         - type: entity
+           id: {RandomEntitySelectorTestPet}
+           components:
+           - type: Physics
+           - type: MobState
+           - type: Tag
+             tags:
+             - VimPilot
+
          - type: entity
            id: {EntProto1}
 
@@ -243,6 +277,29 @@ public sealed class EntityTableTest : GameTest
     {
         var result = Run(Table(EntityTableTestEntSelector));
         Assert.That(result, Is.EquivalentTo([EntProto1]));
+    }
+
+    [Test]
+    [RunOnSide(Side.Server)]
+    public void RandomEntitySelector_FiltersByCategory()
+    {
+        var any = List(RandomEntitySelectorType.Any);
+        var items = List(RandomEntitySelectorType.Item);
+        var mobs = List(RandomEntitySelectorType.Mob);
+        var angryMobs = List(RandomEntitySelectorType.AngryMob);
+        var pets = List(RandomEntitySelectorType.Pet);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(any, Does.Contain(RandomEntitySelectorTestItem));
+            Assert.That(items, Does.Contain(RandomEntitySelectorTestItem));
+            Assert.That(mobs, Does.Not.Contain(RandomEntitySelectorTestItem));
+            Assert.That(mobs, Does.Contain(RandomEntitySelectorTestMob));
+            Assert.That(angryMobs, Does.Contain(RandomEntitySelectorTestAngryMob));
+            Assert.That(angryMobs, Does.Not.Contain(RandomEntitySelectorTestMob));
+            Assert.That(pets, Does.Contain(RandomEntitySelectorTestPet));
+            Assert.That(pets, Does.Not.Contain(RandomEntitySelectorTestAngryMob));
+        }
     }
 
     [Test]
@@ -520,6 +577,12 @@ public sealed class EntityTableTest : GameTest
     }
 
     private EntityTablePrototype Table(ProtoId<EntityTablePrototype> id) => SProtoMan.Index(id);
+
+    private EntProtoId[] List(RandomEntitySelectorType type)
+        => new RandomEntitySelector { EntityType = type }
+            .ListSpawns(SEntMan, SProtoMan, new EntityTableContext())
+            .Select(x => x.spawn)
+            .ToArray();
 
     private EntProtoId[] Run(EntityTablePrototype proto, IRobustRandom rand = null!, EntityTableContext ctx = null!)
         => _sEntityTable.GetSpawns(proto, rand, ctx)

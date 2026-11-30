@@ -3,6 +3,7 @@ using Content.Shared.EntityTable.EntitySelectors;
 using Content.Shared.Item;
 using Content.Shared.Mobs.Components;
 using Content.Shared.NPC.Components;
+using Content.Shared.NPC.Prototypes;
 using Content.Shared.Tag;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
@@ -22,6 +23,7 @@ public sealed partial class RandomEntitySelectorSystem : EntitySystem
     };
 
     private readonly ProtoId<TagPrototype> _petTag = "VimPilot";
+    private readonly ProtoId<NpcFactionPrototype> _enemyOfHostiles = "NanoTrasen";
 
     public override void Initialize()
     {
@@ -68,21 +70,22 @@ public sealed partial class RandomEntitySelectorSystem : EntitySystem
             if (prototype.TryComp<ItemComponent>(out _, Factory))
                 _candidates[RandomEntitySelectorType.Item].Add(prototype.ID);
 
-            if (!prototype.TryComp<MobStateComponent>(out _, Factory))
-                continue;
-
-            _candidates[RandomEntitySelectorType.Mob].Add(prototype.ID);
-
-            if (prototype.TryComp<NpcFactionMemberComponent>(out var factionMember, Factory)
-                && factionMember.Factions.Any(faction => ProtoMan.Index(faction).Hostile.Contains("NanoTrasen")))
+            if (prototype.TryComp<MobStateComponent>(out _, Factory))
             {
-                _candidates[RandomEntitySelectorType.AngryMob].Add(prototype.ID);
-            }
+                _candidates[RandomEntitySelectorType.Mob].Add(prototype.ID);
 
-            if (prototype.TryComp<TagComponent>(out var tag, Factory)
-                && tagSystem.HasAllTags(tag, _petTag))
-            {
-                _candidates[RandomEntitySelectorType.Pet].Add(prototype.ID);
+                if (prototype.TryComp<NpcFactionMemberComponent>(out var factionMember, Factory)
+                    && factionMember.Factions.Any(faction
+                        => ProtoMan.Index(faction).Hostile.Contains(_enemyOfHostiles)))
+                {
+                    _candidates[RandomEntitySelectorType.AngryMob].Add(prototype.ID);
+                }
+
+                if (prototype.TryComp<TagComponent>(out var tag, Factory)
+                    && tagSystem.HasAllTags(tag, _petTag))
+                {
+                    _candidates[RandomEntitySelectorType.Pet].Add(prototype.ID);
+                }
             }
         }
     }
