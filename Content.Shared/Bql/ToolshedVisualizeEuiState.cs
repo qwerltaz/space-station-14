@@ -6,9 +6,9 @@ namespace Content.Shared.Bql;
 [Serializable, NetSerializable]
 public sealed class ToolshedVisualizeEuiState : EuiStateBase
 {
-    public readonly (string name, NetEntity entity)[] Entities;
+    public readonly (string name, NetEntity entity, string? prototype)[] Entities;
 
-    public ToolshedVisualizeEuiState((string name, NetEntity entity)[] entities)
+    public ToolshedVisualizeEuiState((string name, NetEntity entity, string? prototype)[] entities)
     {
         Entities = entities;
     }

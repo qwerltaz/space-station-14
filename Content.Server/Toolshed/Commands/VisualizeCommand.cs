@@ -27,7 +27,11 @@ public sealed partial class VisualizeCommand : ToolshedCommand
         }
 
         var ui = new ToolshedVisualizeEui(
-            input.Select(e => (EntName(e), EntityManager.GetNetEntity(e))).ToArray()
+            input.Select(e => (
+                EntName(e),
+                EntityManager.GetNetEntity(e),
+                EntityManager.GetComponent<MetaDataComponent>(e).EntityPrototype?.ID
+            )).ToArray()
         );
         _euiManager.OpenEui(ui, ctx.Session);
         _euiManager.QueueStateUpdate(ui);
@@ -35,9 +39,9 @@ public sealed partial class VisualizeCommand : ToolshedCommand
 }
 internal sealed class ToolshedVisualizeEui : BaseEui
 {
-    private readonly (string name, NetEntity entity)[] _entities;
+    private readonly (string name, NetEntity entity, string? prototype)[] _entities;
 
-    public ToolshedVisualizeEui((string name, NetEntity entity)[] entities)
+    public ToolshedVisualizeEui((string name, NetEntity entity, string? prototype)[] entities)
     {
         _entities = entities;
     }
