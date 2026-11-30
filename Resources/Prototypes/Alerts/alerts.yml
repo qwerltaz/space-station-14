@@ -440,7 +440,7 @@
 - type: alert
   id: Deaf
   icons:
-  - sprite: /Textures/Interface/Alerts/pacified.rsi
+  - sprite: /Textures/Interface/Alerts/deaf.rsi
     state: icon
   name: trait-deaf-name
   description: trait-deaf-desc
