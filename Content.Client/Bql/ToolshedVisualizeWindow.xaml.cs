@@ -27,18 +27,18 @@ internal sealed partial class ToolshedVisualizeWindow : DefaultWindow
         StatusLabel.Text = _loc.GetString("ui-bql-results-status", ("count", entities.Length));
         ItemList.RemoveAllChildren();
 
+        AddHeader("ui-bql-results-column-uid", expand: false);
+        AddHeader("ui-bql-results-column-name", expand: true);
+        AddHeader("ui-bql-results-column-prototype", expand: true);
+        AddHeader(null, expand: false);
+        AddHeader(null, expand: false);
+
         foreach (var (name, entity, prototype) in entities)
         {
-            var nameLabel = new Label
-            {
-                Text = _loc.GetString(
-                    "ui-bql-results-entity",
-                    ("name", name),
-                    ("uid", entity),
-                    ("prototype", prototype ?? _loc.GetString("ui-bql-results-no-prototype"))),
-                HorizontalExpand = true,
-                ClipText = true,
-            };
+            AddCell(entity.ToString(), expand: false);
+            AddCell(name, expand: true);
+            AddCell(prototype ?? string.Empty, expand: true);
+
             var tpButton = new Button { Text = _loc.GetString("ui-bql-results-tp") };
             tpButton.OnPressed += _ => _console.ExecuteCommand($"tpto {entity}");
             tpButton.ToolTip = _loc.GetString("ui-bql-results-tp-tooltip");
@@ -47,15 +47,31 @@ internal sealed partial class ToolshedVisualizeWindow : DefaultWindow
             vvButton.ToolTip = _loc.GetString("ui-bql-results-vv-tooltip");
             vvButton.OnPressed += _ => _console.ExecuteCommand($"vv {entity}");
 
-            var row = new BoxContainer
-            {
-                Orientation = BoxContainer.LayoutOrientation.Horizontal,
-                HorizontalExpand = true,
-                Margin = new(6, 1),
-                Children = { nameLabel, tpButton, vvButton },
-            };
+            ItemList.AddChild(new PanelContainer { Children = { tpButton } });
+            ItemList.AddChild(new PanelContainer { Children = { vvButton } });
+        }
 
-            ItemList.AddChild(new PanelContainer { HorizontalExpand = true, Children = { row } });
+        void AddHeader(string? localizationKey, bool expand)
+        {
+            ItemList.AddChild(new Label
+            {
+                Text = localizationKey is null ? string.Empty : _loc.GetString(localizationKey),
+                HorizontalExpand = expand,
+                ClipText = expand,
+                Margin = new(4, 2),
+            });
+        }
+
+        void AddCell(string text, bool expand)
+        {
+            var label = new Label
+            {
+                Text = text,
+                HorizontalExpand = expand,
+                ClipText = expand,
+                Margin = new(4, 2),
+            };
+            ItemList.AddChild(new PanelContainer { HorizontalExpand = expand, Children = { label } });
         }
     }
 }
