@@ -38,6 +38,14 @@
       minDurationOfIncident: 10
 
 - type: trait
+  id: Deaf
+  name: trait-deaf-name
+  description: trait-deaf-desc
+  category: Disabilities
+  components:
+    - type: Deaf
+
+- type: trait
   id: Unrevivable
   name: trait-unrevivable-name
   description: trait-unrevivable-desc

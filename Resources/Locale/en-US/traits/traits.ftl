@@ -7,6 +7,9 @@ trait-poor-vision-desc = Your eyes are not what they once were, you have difficu
 trait-narcolepsy-name = Narcolepsy
 trait-narcolepsy-desc = You fall asleep randomly.
 
+trait-deaf-name = Deaf
+trait-deaf-desc = You are completely deaf.
+
 trait-pacifist-name = Pacifist
 trait-pacifist-desc = You cannot attack or hurt any living beings.
 
