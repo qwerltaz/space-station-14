@@ -1,4 +1,6 @@
+using Content.Shared.Alert;
 using Robust.Shared.GameStates;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Speech.Components;
 
@@ -6,4 +8,8 @@ namespace Content.Shared.Speech.Components;
 /// Deaf. Unable to hear speech, announcements, or any other sound.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
-public sealed partial class DeafComponent : Component;
+public sealed partial class DeafComponent : Component
+{
+    [DataField]
+    public ProtoId<AlertPrototype> DeafAlert = "Deaf";
+}
