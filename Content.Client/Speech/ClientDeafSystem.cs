@@ -1,4 +1,5 @@
 using Content.Shared.Speech.Components;
+using Content.Shared.Speech.EntitySystems;
 using Robust.Client.Audio;
 using Robust.Client.Player;
 using Robust.Shared;
@@ -7,7 +8,7 @@ using Robust.Shared.Player;
 
 namespace Content.Client.Speech;
 
-public sealed partial class DeafSystem : EntitySystem
+public sealed partial class ClientDeafSystem : DeafSystem
 {
     [Dependency] private IAudioManager _audio = default!;
     [Dependency] private IConfigurationManager _configuration = default!;
@@ -37,10 +38,11 @@ public sealed partial class DeafSystem : EntitySystem
             SetDeaf(true);
     }
 
-    [SubscribeLocalEvent]
-    private void OnDeafShutdown(EntityUid uid, DeafComponent component, ComponentShutdown args)
+    protected override void OnShutdown(Entity<DeafComponent> ent, ref ComponentShutdown args)
     {
-        if (_player.LocalEntity == uid)
+        base.OnShutdown(ent, ref args);
+
+        if (_player.LocalEntity == ent.Owner)
             SetDeaf(false);
     }
 

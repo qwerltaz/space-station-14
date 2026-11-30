@@ -27,6 +27,7 @@
     - alertType: Rooted
     - alertType: Pacified
     - alertType: Stealthy
+    - alertType: Deaf
 
 - type: entity
   id: AlertSpriteView
@@ -435,6 +436,14 @@
     state: icon
   name: alerts-pacified-name
   description: alerts-pacified-desc
+
+- type: alert
+  id: Deaf
+  icons:
+  - sprite: /Textures/Interface/Alerts/pacified.rsi
+    state: icon
+  name: trait-deaf-name
+  description: trait-deaf-desc
 
 - type: alert
   id: Stealthy
