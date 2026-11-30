@@ -4,7 +4,7 @@
     <BoxContainer Orientation="Vertical" MinSize="700 400" Margin="8" SeparationOverride="6">
         <Label Name="StatusLabel" Margin="2 0" />
         <ScrollContainer HorizontalExpand="True" VerticalExpand="True" HScrollEnabled="False">
-            <BoxContainer Orientation="Vertical" Name="ItemList" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="4" />
+            <GridContainer Name="ItemList" Columns="5" HorizontalExpand="True" VerticalExpand="True" HSeparationOverride="6" VSeparationOverride="4" />
         </ScrollContainer>
     </BoxContainer>
 </DefaultWindow>
