@@ -36,6 +36,9 @@
                 </BoxContainer>
                 <ScrollContainer Name="CustomUniformTab" HScrollEnabled="False">
                     <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8" HorizontalExpand="True">
+                        <PanelContainer StyleClasses="PanelDeep" HorizontalAlignment="Center">
+                            <SpriteView Name="UniformPreview" SetSize="256 256" Scale="8 8" OverrideDirection="South"/>
+                        </PanelContainer>
                         <Label Text="{Loc 'lathe-menu-uniform-top'}" StyleClasses="LabelHeading"/>
                         <Label Text="{Loc 'lathe-menu-uniform-top-style'}"/>
                         <OptionButton Name="TopStyleOption" HorizontalExpand="True"/>

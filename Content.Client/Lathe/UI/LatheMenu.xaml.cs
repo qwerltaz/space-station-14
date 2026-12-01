@@ -11,6 +11,7 @@ using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -45,6 +46,7 @@ public sealed partial class LatheMenu : FancyWindow
     private UniformTopStyle _topStyle = UniformTopStyle.Standard;
     private UniformBottomStyle _bottomStyle = UniformBottomStyle.Pants;
     private UniformPattern _topPattern;
+    private EntityUid _previewEntity;
 
     public LatheMenu()
     {
@@ -81,17 +83,22 @@ public sealed partial class LatheMenu : FancyWindow
             args.Button.SelectId(args.Id);
             _topStyle = (UniformTopStyle) args.Id;
             PopulateTopPatterns();
+            UpdateUniformPreview();
         };
         TopPatternOption.OnItemSelected += args =>
         {
             args.Button.SelectId(args.Id);
             _topPattern = (UniformPattern) args.Id;
+            UpdateUniformPreview();
         };
         BottomStyleOption.OnItemSelected += args =>
         {
             args.Button.SelectId(args.Id);
             _bottomStyle = (UniformBottomStyle) args.Id;
+            UpdateUniformPreview();
         };
+        TopColorSelector.OnColorChanged += _ => UpdateUniformPreview();
+        BottomColorSelector.OnColorChanged += _ => UpdateUniformPreview();
         PrintCustomUniformButton.OnPressed += _ => CustomUniformPrintAction?.Invoke(new UniformPrinterSettings(
             _topStyle,
             _topPattern,
@@ -102,6 +109,7 @@ public sealed partial class LatheMenu : FancyWindow
         ModeTabs.SetTabTitle(0, Loc.GetString("lathe-menu-uniform-mode-recipes"));
         ModeTabs.SetTabTitle(1, Loc.GetString("lathe-menu-uniform-mode-customize"));
         PopulateUniformOptions();
+        OnClose += ClearUniformPreview;
     }
 
     public void SetEntity(EntityUid uid)
@@ -111,6 +119,12 @@ public sealed partial class LatheMenu : FancyWindow
 
         if (!_entityManager.HasComponent<UniformPrinterComponent>(Entity))
             ModeTabs.RemoveChild(CustomUniformTab);
+        else
+        {
+            _previewEntity = _entityManager.SpawnEntity("ClothingUniformRandomStandard", MapCoordinates.Nullspace);
+            UniformPreview.SetEntity(_previewEntity);
+            UpdateUniformPreview();
+        }
 
         if (_entityManager.TryGetComponent<LatheComponent>(Entity, out var latheComponent))
         {
@@ -167,6 +181,53 @@ public sealed partial class LatheMenu : FancyWindow
 
         TopPatternOption.SelectId((int) _topPattern);
         TopPatternOption.Disabled = _topStyle == UniformTopStyle.None;
+        UpdateUniformPreview();
+    }
+
+    private void UpdateUniformPreview()
+    {
+        if (!_entityManager.TryGetComponent(_previewEntity, out SpriteComponent? sprite))
+            return;
+
+        var (torso, decor, overlay) = _topStyle switch
+        {
+            UniformTopStyle.None => ("mask_null", "mask_null", "mask_null"),
+            UniformTopStyle.Sleeveless => ("base_torso_armless", GetPatternState("decor_torso_armless", 10), "mask_null"),
+            UniformTopStyle.Standard => ("base_torso_standard", GetPatternState("decor_torso_standard", 9), "mask_null"),
+            UniformTopStyle.Bra => ("base_torso_bra", GetPatternState("decor_torso_bra", 5), "mask_null"),
+            UniformTopStyle.Shirt => ("mask_null", "base_torso_shirt", GetPatternState("decor_torso_shirt", 3)),
+            _ => ("mask_null", "mask_null", "mask_null"),
+        };
+        var leg = _bottomStyle switch
+        {
+            UniformBottomStyle.Pants => "base_leg_standard",
+            UniformBottomStyle.Shorts => "base_leg_short",
+            UniformBottomStyle.Skirt => "base_leg_skirt",
+            UniformBottomStyle.LongSkirt => "base_leg_skirt_long",
+            _ => "base_leg_standard",
+        };
+
+        _spriteSystem.LayerSetRsiState((_previewEntity, sprite), "torso", torso);
+        _spriteSystem.LayerSetRsiState((_previewEntity, sprite), "leg", leg);
+        _spriteSystem.LayerSetRsiState((_previewEntity, sprite), "decor", decor);
+        _spriteSystem.LayerSetRsiState((_previewEntity, sprite), "overlay", overlay);
+        _spriteSystem.LayerSetColor((_previewEntity, sprite), "torso", TopColorSelector.Color);
+        _spriteSystem.LayerSetColor((_previewEntity, sprite), "leg", BottomColorSelector.Color);
+        _spriteSystem.LayerSetColor((_previewEntity, sprite), "decor", TopColorSelector.Color);
+        _spriteSystem.LayerSetColor((_previewEntity, sprite), "overlay", TopColorSelector.Color);
+    }
+
+    private string GetPatternState(string prefix, int maxPattern)
+    {
+        var pattern = (int) _topPattern;
+        return pattern == 0 || pattern > maxPattern ? "mask_null" : $"{prefix}{pattern}";
+    }
+
+    private void ClearUniformPreview()
+    {
+        UniformPreview.SetEntity(null);
+        _entityManager.DeleteEntity(_previewEntity);
+        _previewEntity = EntityUid.Invalid;
     }
 
     /// <summary>
