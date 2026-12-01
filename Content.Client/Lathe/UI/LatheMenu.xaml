@@ -15,51 +15,43 @@
         <BoxContainer
             VerticalExpand="True"
             HorizontalExpand="True">
-            <BoxContainer
-                Orientation="Vertical"
-                VerticalExpand="True"
-                HorizontalExpand="True"
-                SeparationOverride="5">
-                <BoxContainer Orientation="Horizontal"
-                    HorizontalExpand="True">
-                    <LineEdit
-                        Name="SearchBar"
-                        PlaceHolder="{Loc 'lathe-menu-search-designs'}"
-                        HorizontalExpand="True">
-                    </LineEdit>
-                    <OptionButton
-                        Name="FilterOption"
-                        MinWidth="100"
-                        StyleClasses="ButtonSquare"/>
+            <TabContainer Name="ModeTabs" VerticalExpand="True" HorizontalExpand="True">
+                <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" SeparationOverride="5">
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                        <LineEdit Name="SearchBar" PlaceHolder="{Loc 'lathe-menu-search-designs'}" HorizontalExpand="True" />
+                        <OptionButton Name="FilterOption" MinWidth="100" StyleClasses="ButtonSquare"/>
+                    </BoxContainer>
+                    <BoxContainer Orientation="Vertical" MinHeight="225" VerticalExpand="True" HorizontalExpand="True" SizeFlagsStretchRatio="4">
+                        <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
+                            <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                                <BoxContainer Name="RecipeList" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" RectClipContent="True"/>
+                            </ScrollContainer>
+                        </PanelContainer>
+                    </BoxContainer>
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                        <Label Margin="8 0 8 0" Text="{Loc 'lathe-menu-amount'}" />
+                        <LineEdit Name="AmountLineEdit" PlaceHolder="0" Text="1" HorizontalExpand="True" />
+                        <Label Name="RecipeCount" Margin="8 0 8 0" MinWidth="90" Align="Right" />
+                    </BoxContainer>
                 </BoxContainer>
-                <BoxContainer Orientation="Vertical"
-                    MinHeight="225"
-                    VerticalExpand="True"
-                    HorizontalExpand="True"
-                    SizeFlagsStretchRatio="4">
-                    <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
-                        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                            <BoxContainer
-                                Name="RecipeList"
-                                Orientation="Vertical"
-                                HorizontalExpand="True"
-                                VerticalExpand="True"
-                                RectClipContent="True">
-                            </BoxContainer>
-                        </ScrollContainer>
-                    </PanelContainer>
-                </BoxContainer>
-                <BoxContainer Orientation="Horizontal"
-                    HorizontalExpand="True">
-                    <Label Margin="8 0 8 0" Text="{Loc 'lathe-menu-amount'}" />
-                    <LineEdit
-                        Name="AmountLineEdit"
-                        PlaceHolder="0"
-                        Text="1"
-                        HorizontalExpand="True" />
-                    <Label Name="RecipeCount" Margin="8 0 8 0" MinWidth="90" Align="Right" />
-                </BoxContainer>
-            </BoxContainer>
+                <ScrollContainer Name="CustomUniformTab" HScrollEnabled="False">
+                    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8" HorizontalExpand="True">
+                        <Label Text="{Loc 'lathe-menu-uniform-top'}" StyleClasses="LabelHeading"/>
+                        <Label Text="{Loc 'lathe-menu-uniform-top-style'}"/>
+                        <OptionButton Name="TopStyleOption" HorizontalExpand="True"/>
+                        <Label Text="{Loc 'lathe-menu-uniform-top-pattern'}"/>
+                        <OptionButton Name="TopPatternOption" HorizontalExpand="True"/>
+                        <Label Text="{Loc 'lathe-menu-uniform-top-color'}"/>
+                        <ColorSelectorSliders Name="TopColorSelector" IsAlphaVisible="False"/>
+                        <Label Text="{Loc 'lathe-menu-uniform-bottom'}" StyleClasses="LabelHeading"/>
+                        <Label Text="{Loc 'lathe-menu-uniform-bottom-style'}"/>
+                        <OptionButton Name="BottomStyleOption" HorizontalExpand="True"/>
+                        <Label Text="{Loc 'lathe-menu-uniform-bottom-color'}"/>
+                        <ColorSelectorSliders Name="BottomColorSelector" IsAlphaVisible="False"/>
+                        <Button Name="PrintCustomUniformButton" Text="{Loc 'lathe-menu-uniform-print'}" StyleClasses="ButtonBig"/>
+                    </BoxContainer>
+                </ScrollContainer>
+            </TabContainer>
         </BoxContainer>
         <BoxContainer MinWidth="5"/>
         <!-- Right Col-->

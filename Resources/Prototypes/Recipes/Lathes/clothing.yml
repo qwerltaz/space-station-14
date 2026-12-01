@@ -75,6 +75,13 @@
 # Jumpsuits/skirts
 - type: latheRecipe
   parent: BaseJumpsuitRecipe
+  id: ClothingUniformCustom
+  name: lathe-recipe-ClothingUniformCustom-name
+  description: lathe-recipe-ClothingUniformCustom-description
+  result: ClothingUniformRandomStandard
+
+- type: latheRecipe
+  parent: BaseJumpsuitRecipe
   id: ClothingUniformJumpsuitColorGrey # Tide
   result: ClothingUniformJumpsuitColorGrey # Tide
 

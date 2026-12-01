@@ -32,6 +32,7 @@ public sealed partial class LatheMenu : FancyWindow
     public event Action<int>? QueueMoveUpAction;
     public event Action<int>? QueueMoveDownAction;
     public event Action? DeleteFabricatingAction;
+    public event Action<UniformPrinterSettings>? CustomUniformPrintAction;
 
     public List<ProtoId<LatheRecipePrototype>> Recipes = new();
 
@@ -40,6 +41,10 @@ public sealed partial class LatheMenu : FancyWindow
     public ProtoId<LatheCategoryPrototype>? CurrentCategory;
 
     public EntityUid Entity;
+
+    private UniformTopStyle _topStyle = UniformTopStyle.Standard;
+    private UniformBottomStyle _bottomStyle = UniformBottomStyle.Pants;
+    private UniformPattern _topPattern;
 
     public LatheMenu()
     {
@@ -71,12 +76,41 @@ public sealed partial class LatheMenu : FancyWindow
 
         ServerListButton.OnPressed += a => OnServerListButtonPressed?.Invoke(a);
         DeleteFabricating.OnPressed += _ => DeleteFabricatingAction?.Invoke();
+        TopStyleOption.OnItemSelected += args =>
+        {
+            args.Button.SelectId(args.Id);
+            _topStyle = (UniformTopStyle) args.Id;
+            PopulateTopPatterns();
+        };
+        TopPatternOption.OnItemSelected += args =>
+        {
+            args.Button.SelectId(args.Id);
+            _topPattern = (UniformPattern) args.Id;
+        };
+        BottomStyleOption.OnItemSelected += args =>
+        {
+            args.Button.SelectId(args.Id);
+            _bottomStyle = (UniformBottomStyle) args.Id;
+        };
+        PrintCustomUniformButton.OnPressed += _ => CustomUniformPrintAction?.Invoke(new UniformPrinterSettings(
+            _topStyle,
+            _topPattern,
+            _bottomStyle,
+            TopColorSelector.Color,
+            BottomColorSelector.Color));
+
+        ModeTabs.SetTabTitle(0, Loc.GetString("lathe-menu-uniform-mode-recipes"));
+        ModeTabs.SetTabTitle(1, Loc.GetString("lathe-menu-uniform-mode-customize"));
+        PopulateUniformOptions();
     }
 
     public void SetEntity(EntityUid uid)
     {
         Entity = uid;
         this.SetInfoFromEntity(_entityManager, Entity);
+
+        if (!_entityManager.HasComponent<UniformPrinterComponent>(Entity))
+            ModeTabs.RemoveChild(CustomUniformTab);
 
         if (_entityManager.TryGetComponent<LatheComponent>(Entity, out var latheComponent))
         {
@@ -91,6 +125,50 @@ public sealed partial class LatheMenu : FancyWindow
         MaterialsList.SetOwner(Entity);
     }
 
+    private void PopulateUniformOptions()
+    {
+        TopStyleOption.AddItem(Loc.GetString("lathe-menu-uniform-style-none"), (int) UniformTopStyle.None);
+        TopStyleOption.AddItem(Loc.GetString("lathe-menu-uniform-style-sleeveless"), (int) UniformTopStyle.Sleeveless);
+        TopStyleOption.AddItem(Loc.GetString("lathe-menu-uniform-style-standard"), (int) UniformTopStyle.Standard);
+        TopStyleOption.AddItem(Loc.GetString("lathe-menu-uniform-style-bra"), (int) UniformTopStyle.Bra);
+        TopStyleOption.AddItem(Loc.GetString("lathe-menu-uniform-style-shirt"), (int) UniformTopStyle.Shirt);
+        TopStyleOption.SelectId((int) _topStyle);
+
+        BottomStyleOption.AddItem(Loc.GetString("lathe-menu-uniform-style-pants"), (int) UniformBottomStyle.Pants);
+        BottomStyleOption.AddItem(Loc.GetString("lathe-menu-uniform-style-shorts"), (int) UniformBottomStyle.Shorts);
+        BottomStyleOption.AddItem(Loc.GetString("lathe-menu-uniform-style-skirt"), (int) UniformBottomStyle.Skirt);
+        BottomStyleOption.AddItem(Loc.GetString("lathe-menu-uniform-style-long-skirt"), (int) UniformBottomStyle.LongSkirt);
+        BottomStyleOption.SelectId((int) _bottomStyle);
+
+        PopulateTopPatterns();
+    }
+
+    private void PopulateTopPatterns()
+    {
+        TopPatternOption.Clear();
+        TopPatternOption.AddItem(Loc.GetString("lathe-menu-uniform-pattern-none"), (int) UniformPattern.None);
+
+        var maxPattern = _topStyle switch
+        {
+            UniformTopStyle.Sleeveless => 10,
+            UniformTopStyle.Standard => 9,
+            UniformTopStyle.Bra => 5,
+            UniformTopStyle.Shirt => 3,
+            _ => 0,
+        };
+
+        for (var pattern = 1; pattern <= maxPattern; pattern++)
+        {
+            TopPatternOption.AddItem(Loc.GetString("lathe-menu-uniform-pattern", ("number", pattern)), pattern);
+        }
+
+        if ((int) _topPattern > maxPattern)
+            _topPattern = UniformPattern.None;
+
+        TopPatternOption.SelectId((int) _topPattern);
+        TopPatternOption.Disabled = _topStyle == UniformTopStyle.None;
+    }
+
     /// <summary>
     /// Populates the list of all the recipes
     /// </summary>
@@ -101,6 +179,10 @@ public sealed partial class LatheMenu : FancyWindow
         foreach (var recipe in Recipes)
         {
             if (!_prototypeManager.Resolve(recipe, out var proto))
+                continue;
+
+            if (_entityManager.TryGetComponent(Entity, out UniformPrinterComponent? uniformPrinter)
+                && recipe == uniformPrinter.CustomUniformRecipe)
                 continue;
 
             // Category filtering
@@ -184,6 +266,25 @@ public sealed partial class LatheMenu : FancyWindow
         {
             RecipeList.RemoveChild(childIdx);
         }
+
+        UpdateCustomPrintButton();
+    }
+
+    private void UpdateCustomPrintButton()
+    {
+        if (!_entityManager.TryGetComponent(Entity, out UniformPrinterComponent? uniformPrinter) ||
+            !_entityManager.TryGetComponent(Entity, out LatheComponent? lathe) ||
+            !_prototypeManager.Resolve(uniformPrinter.CustomUniformRecipe, out var recipe))
+        {
+            PrintCustomUniformButton.Disabled = true;
+            return;
+        }
+
+        PrintCustomUniformButton.Disabled = !_lathe.CanProduce(
+            (Entity, lathe),
+            recipe,
+            _materialStorage.GetStoredMaterials(Entity),
+            1);
     }
 
     private string GenerateTooltipText(LatheRecipePrototype prototype)

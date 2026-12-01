@@ -70,6 +70,9 @@ namespace Content.Shared.Lathe
         [ViewVariables]
         public ProtoId<LatheRecipePrototype>? CurrentRecipe;
 
+        [ViewVariables]
+        public UniformPrinterSettings? CurrentUniformSettings;
+
         #region MachineUpgrading
         /// <summary>
         /// A modifier that changes how long it takes to print a recipe
@@ -108,11 +111,18 @@ namespace Content.Shared.Lathe
         public int ItemsPrinted;
         public int ItemsRequested;
 
-        public LatheRecipeBatch(ProtoId<LatheRecipePrototype> recipe, int itemsPrinted, int itemsRequested)
+        public UniformPrinterSettings? UniformSettings;
+
+        public LatheRecipeBatch(
+            ProtoId<LatheRecipePrototype> recipe,
+            int itemsPrinted,
+            int itemsRequested,
+            UniformPrinterSettings? uniformSettings = null)
         {
             Recipe = recipe;
             ItemsPrinted = itemsPrinted;
             ItemsRequested = itemsRequested;
+            UniformSettings = uniformSettings;
         }
     }
 

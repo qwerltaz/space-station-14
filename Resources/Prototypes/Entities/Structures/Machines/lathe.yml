@@ -499,6 +499,7 @@
   name: uniform printer
   description: Prints new or replacement uniforms.
   components:
+  - type: UniformPrinter
   - type: Transform
     noRot: false
   - type: Sprite
@@ -516,6 +517,7 @@
     staticPacks:
     - TowelsStatic
     - ClothingCivilian
+    - ClothingCustom
     - ClothingCargo
     - ClothingCommand
     - ClothingDresses

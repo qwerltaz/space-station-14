@@ -45,6 +45,71 @@ public sealed class LatheQueueRecipeMessage : BoundUserInterfaceMessage
     }
 }
 
+[Serializable, NetSerializable]
+public sealed class UniformPrinterSettings
+{
+    public UniformTopStyle TopStyle;
+    public UniformPattern TopPattern;
+    public UniformBottomStyle BottomStyle;
+    public Color TopColor;
+    public Color BottomColor;
+
+    public UniformPrinterSettings(
+        UniformTopStyle topStyle,
+        UniformPattern topPattern,
+        UniformBottomStyle bottomStyle,
+        Color topColor,
+        Color bottomColor)
+    {
+        TopStyle = topStyle;
+        TopPattern = topPattern;
+        BottomStyle = bottomStyle;
+        TopColor = topColor;
+        BottomColor = bottomColor;
+    }
+}
+
+[Serializable, NetSerializable]
+public enum UniformTopStyle : byte
+{
+    None,
+    Sleeveless,
+    Standard,
+    Bra,
+    Shirt,
+}
+
+[Serializable, NetSerializable]
+public enum UniformBottomStyle : byte
+{
+    Pants,
+    Shorts,
+    Skirt,
+    LongSkirt,
+}
+
+[Serializable, NetSerializable]
+public enum UniformPattern : byte
+{
+    None,
+    Pattern1,
+    Pattern2,
+    Pattern3,
+    Pattern4,
+    Pattern5,
+    Pattern6,
+    Pattern7,
+    Pattern8,
+    Pattern9,
+    Pattern10,
+}
+
+[Serializable, NetSerializable]
+public sealed class UniformPrinterPrintMessage(UniformPrinterSettings settings) : BoundUserInterfaceMessage
+{
+    public UniformPrinterSettings Settings = settings;
+}
+
 /// <summary>
 ///     Sent to the server to remove a batch from the queue.
 /// </summary>

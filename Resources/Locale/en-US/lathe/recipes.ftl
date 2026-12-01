@@ -6,3 +6,5 @@ lathe-recipe-MedkitBrute-name = brute trauma treatment kit (empty)
 lathe-recipe-MedkitAdvanced-name = advanced first aid kit (empty)
 lathe-recipe-MedkitRadiation-name = radiation treatment kit (empty)
 lathe-recipe-MedkitCombat-name = combat medical kit (empty)
+lathe-recipe-ClothingUniformCustom-name = custom uniform
+lathe-recipe-ClothingUniformCustom-description = A uniform tailored to your chosen style, pattern, and colors.

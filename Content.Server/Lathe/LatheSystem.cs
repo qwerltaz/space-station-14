@@ -24,6 +24,7 @@ using Content.Shared.Power;
 using Content.Shared.ReagentSpeed;
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
+using Content.Shared.Sprite;
 using JetBrains.Annotations;
 using Robust.Server.Containers;
 using Robust.Server.GameObjects;
@@ -73,6 +74,7 @@ namespace Content.Server.Lathe
             SubscribeLocalEvent<LatheComponent, LatheDeleteRequestMessage>(OnLatheDeleteRequestMessage);
             SubscribeLocalEvent<LatheComponent, LatheMoveRequestMessage>(OnLatheMoveRequestMessage);
             SubscribeLocalEvent<LatheComponent, LatheAbortFabricationMessage>(OnLatheAbortFabricationMessage);
+            SubscribeLocalEvent<UniformPrinterComponent, UniformPrinterPrintMessage>(OnUniformPrinterPrintMessage);
 
             SubscribeLocalEvent<LatheComponent, BeforeActivatableUIOpenEvent>((u, c, _) => UpdateUserInterfaceState(u, c));
             SubscribeLocalEvent<LatheComponent, MaterialAmountChangedEvent>(OnMaterialAmountChanged);
@@ -166,7 +168,12 @@ namespace Content.Server.Lathe
             return ev.Recipes.ToList();
         }
 
-        public bool TryAddToQueue(EntityUid uid, LatheRecipePrototype recipe, int quantity, LatheComponent? component = null)
+        public bool TryAddToQueue(
+            EntityUid uid,
+            LatheRecipePrototype recipe,
+            int quantity,
+            LatheComponent? component = null,
+            UniformPrinterSettings? uniformSettings = null)
         {
             if (!Resolve(uid, ref component))
                 return false;
@@ -181,10 +188,12 @@ namespace Content.Server.Lathe
             foreach (var (mat, amount) in GetAdjustedAmount(component, recipe))
                 _materialStorage.TryChangeMaterialAmount(uid, mat, -amount * quantity);
 
-            if (component.Queue.Last is { } node && node.ValueRef.Recipe == recipe.ID)
+            if (component.Queue.Last is { } node &&
+                node.ValueRef.Recipe == recipe.ID &&
+                node.ValueRef.UniformSettings == uniformSettings)
                 node.ValueRef.ItemsRequested += quantity;
             else
-                component.Queue.AddLast(new LatheRecipeBatch(recipe.ID, 0, quantity));
+                component.Queue.AddLast(new LatheRecipeBatch(recipe.ID, 0, quantity, uniformSettings));
 
             return true;
         }
@@ -197,6 +206,7 @@ namespace Content.Server.Lathe
                 return false;
 
             var batch = component.Queue.First();
+            component.CurrentUniformSettings = batch.UniformSettings;
             batch.ItemsPrinted++;
             if (batch.ItemsPrinted >= batch.ItemsRequested || batch.ItemsPrinted < 0) // Rollover sanity check
                 component.Queue.RemoveFirst();
@@ -234,6 +244,8 @@ namespace Content.Server.Lathe
                 if (currentRecipe.Result is { } resultProto)
                 {
                     var result = Spawn(resultProto, Transform(uid).Coordinates);
+                    if (comp.CurrentUniformSettings is { } uniformSettings)
+                        ApplyUniformSettings(result, uniformSettings);
                     _stack.TryMergeToContacts(result);
                 }
 
@@ -259,6 +271,7 @@ namespace Content.Server.Lathe
             }
 
             comp.CurrentRecipe = null;
+            comp.CurrentUniformSettings = null;
             prodComp.StartTime = _timing.CurTime;
 
             if (!TryStartProducing(uid, comp))
@@ -476,10 +489,15 @@ namespace Content.Server.Lathe
                 if (component.Queue.Count > 0)
                 {
                     var batch = component.Queue.First();
-                    if (batch.Recipe != component.CurrentRecipe)
+                    if (batch.Recipe != component.CurrentRecipe ||
+                        batch.UniformSettings != component.CurrentUniformSettings)
                     {
                         // Batch on top doesn't match, create a new one to store the current recipe.
-                        var newBatch = new LatheRecipeBatch(component.CurrentRecipe.Value, 0, 1);
+                        var newBatch = new LatheRecipeBatch(
+                            component.CurrentRecipe.Value,
+                            0,
+                            1,
+                            component.CurrentUniformSettings);
                         component.Queue.AddFirst(newBatch);
                     }
                     else if (batch.ItemsPrinted > 0)
@@ -496,12 +514,17 @@ namespace Content.Server.Lathe
                 else
                 {
                     // Nothing exists, create a new batch to save the current recipe.
-                    var newBatch = new LatheRecipeBatch(component.CurrentRecipe.Value, 0, 1);
+                    var newBatch = new LatheRecipeBatch(
+                        component.CurrentRecipe.Value,
+                        0,
+                        1,
+                        component.CurrentUniformSettings);
                     component.Queue.AddFirst(newBatch);
                 }
 
                 // Finally, clear the current recipe.
                 component.CurrentRecipe = null;
+                component.CurrentUniformSettings = null;
             }
             RemCompDeferred<LatheProducingComponent>(uid);
             UpdateUserInterfaceState(uid, component);
@@ -514,7 +537,9 @@ namespace Content.Server.Lathe
         {
             if (ProtoMan.TryIndex(args.ID, out LatheRecipePrototype? recipe))
             {
-                if (TryAddToQueue(uid, recipe, args.Quantity, component))
+                var isCustomUniform = TryComp<UniformPrinterComponent>(uid, out var uniformPrinter) &&
+                                      recipe.ID == uniformPrinter.CustomUniformRecipe;
+                if (!isCustomUniform && TryAddToQueue(uid, recipe, args.Quantity, component))
                 {
                     _adminLogger.Add(LogType.Action,
                         LogImpact.Low,
@@ -523,6 +548,127 @@ namespace Content.Server.Lathe
             }
             TryStartProducing(uid, component);
             UpdateUserInterfaceState(uid, component);
+        }
+
+        private void OnUniformPrinterPrintMessage(
+            EntityUid uid,
+            UniformPrinterComponent uniformPrinter,
+            UniformPrinterPrintMessage args)
+        {
+            if (args.Settings == null ||
+                !TryComp<LatheComponent>(uid, out var lathe) ||
+                !TryGetUniformStates(args.Settings, out _, out _, out _, out _))
+                return;
+
+            var recipe = ProtoMan.Index(uniformPrinter.CustomUniformRecipe);
+            if (!TryAddToQueue(uid, recipe, 1, lathe, args.Settings))
+                return;
+
+            _adminLogger.Add(LogType.Action,
+                LogImpact.Low,
+                $"{ToPrettyString(args.Actor):player} queued a custom uniform at {ToPrettyString(uid):lathe}");
+
+            TryStartProducing(uid, lathe);
+            UpdateUserInterfaceState(uid, lathe);
+        }
+
+        private void ApplyUniformSettings(EntityUid uid, UniformPrinterSettings settings)
+        {
+            if (!TryGetUniformStates(settings, out var torso, out var leg, out var decor, out var overlay))
+                return;
+
+            var sprite = EnsureComp<RandomSpriteComponent>(uid);
+            sprite.Selected.Clear();
+            sprite.Selected["torso"] = (torso, settings.TopStyle == UniformTopStyle.None ? null : settings.TopColor);
+            sprite.Selected["leg"] = (leg, settings.BottomColor);
+            sprite.Selected["decor"] = (decor, settings.TopStyle == UniformTopStyle.None ? null : settings.TopColor);
+            sprite.Selected["overlay"] = (overlay, settings.TopStyle == UniformTopStyle.None ? null : settings.TopColor);
+            Dirty(uid, sprite);
+        }
+
+        private static bool TryGetUniformStates(
+            UniformPrinterSettings settings,
+            out string torso,
+            out string leg,
+            out string decor,
+            out string overlay)
+        {
+            torso = "mask_null";
+            leg = string.Empty;
+            decor = "mask_null";
+            overlay = "mask_null";
+
+            switch (settings.TopStyle)
+            {
+                case UniformTopStyle.None when settings.TopPattern == UniformPattern.None:
+                    break;
+                case UniformTopStyle.Sleeveless:
+                    torso = "base_torso_armless";
+                    if (!TryGetPatternState(settings.TopPattern, "decor_torso_armless", 10, out decor))
+                        return false;
+                    break;
+                case UniformTopStyle.Standard:
+                    torso = "base_torso_standard";
+                    if (!TryGetPatternState(settings.TopPattern, "decor_torso_standard", 9, out decor))
+                        return false;
+                    break;
+                case UniformTopStyle.Bra:
+                    torso = "base_torso_bra";
+                    if (!TryGetPatternState(settings.TopPattern, "decor_torso_bra", 5, out decor))
+                        return false;
+                    break;
+                case UniformTopStyle.Shirt:
+                    decor = "base_torso_shirt";
+                    if (settings.TopPattern != UniformPattern.None)
+                    {
+                        if (!TryGetPatternState(settings.TopPattern, "decor_torso_shirt", 3, out overlay))
+                            return false;
+                    }
+                    break;
+                default:
+                    return false;
+            }
+
+            var bottomStyle = settings.BottomStyle switch
+            {
+                UniformBottomStyle.Pants => "base_leg_standard",
+                UniformBottomStyle.Shorts => "base_leg_short",
+                UniformBottomStyle.Skirt => "base_leg_skirt",
+                UniformBottomStyle.LongSkirt => "base_leg_skirt_long",
+                _ => string.Empty,
+            };
+
+            if (bottomStyle.Length == 0)
+            {
+                leg = string.Empty;
+                return false;
+            }
+
+            leg = bottomStyle;
+            return true;
+        }
+
+        private static bool TryGetPatternState(
+            UniformPattern pattern,
+            string prefix,
+            int maxPattern,
+            out string state)
+        {
+            var number = (int) pattern;
+            if (number == 0)
+            {
+                state = "mask_null";
+                return true;
+            }
+
+            if (number > maxPattern)
+            {
+                state = string.Empty;
+                return false;
+            }
+
+            state = $"{prefix}{number}";
+            return true;
         }
 
         private void OnLatheSyncRequestMessage(EntityUid uid, LatheComponent component, LatheSyncRequestMessage args)
