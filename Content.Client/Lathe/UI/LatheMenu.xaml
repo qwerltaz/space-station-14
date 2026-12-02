@@ -34,26 +34,30 @@
                         <Label Name="RecipeCount" Margin="8 0 8 0" MinWidth="90" Align="Right" />
                     </BoxContainer>
                 </BoxContainer>
-                <ScrollContainer Name="CustomUniformTab" HScrollEnabled="False">
-                    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8" HorizontalExpand="True">
-                        <PanelContainer StyleClasses="PanelDeep" HorizontalAlignment="Center">
-                            <SpriteView Name="UniformPreview" SetSize="256 256" Scale="8 8" OverrideDirection="South"/>
+                <BoxContainer Name="CustomUniformTab" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" SeparationOverride="5">
+                    <ScrollContainer Name="UniformOptionsScroll" VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8" HorizontalExpand="True">
+                            <Label Text="{Loc 'lathe-menu-uniform-top'}" StyleClasses="LabelHeading"/>
+                            <Label Text="{Loc 'lathe-menu-uniform-top-style'}"/>
+                            <OptionButton Name="TopStyleOption" HorizontalExpand="True"/>
+                            <Label Text="{Loc 'lathe-menu-uniform-top-pattern'}"/>
+                            <OptionButton Name="TopPatternOption" HorizontalExpand="True"/>
+                            <Label Text="{Loc 'lathe-menu-uniform-top-color'}"/>
+                            <ColorSelectorSliders Name="TopColorSelector" IsAlphaVisible="False"/>
+                            <Label Text="{Loc 'lathe-menu-uniform-bottom'}" StyleClasses="LabelHeading"/>
+                            <Label Text="{Loc 'lathe-menu-uniform-bottom-style'}"/>
+                            <OptionButton Name="BottomStyleOption" HorizontalExpand="True"/>
+                            <Label Text="{Loc 'lathe-menu-uniform-bottom-color'}"/>
+                            <ColorSelectorSliders Name="BottomColorSelector" IsAlphaVisible="False"/>
+                        </BoxContainer>
+                    </ScrollContainer>
+                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalAlignment="Bottom" SeparationOverride="8">
+                        <PanelContainer StyleClasses="PanelDeep">
+                            <SpriteView Name="UniformPreview" SetSize="128 128" Scale="8 8" OverrideDirection="South"/>
                         </PanelContainer>
-                        <Label Text="{Loc 'lathe-menu-uniform-top'}" StyleClasses="LabelHeading"/>
-                        <Label Text="{Loc 'lathe-menu-uniform-top-style'}"/>
-                        <OptionButton Name="TopStyleOption" HorizontalExpand="True"/>
-                        <Label Text="{Loc 'lathe-menu-uniform-top-pattern'}"/>
-                        <OptionButton Name="TopPatternOption" HorizontalExpand="True"/>
-                        <Label Text="{Loc 'lathe-menu-uniform-top-color'}"/>
-                        <ColorSelectorSliders Name="TopColorSelector" IsAlphaVisible="False"/>
-                        <Label Text="{Loc 'lathe-menu-uniform-bottom'}" StyleClasses="LabelHeading"/>
-                        <Label Text="{Loc 'lathe-menu-uniform-bottom-style'}"/>
-                        <OptionButton Name="BottomStyleOption" HorizontalExpand="True"/>
-                        <Label Text="{Loc 'lathe-menu-uniform-bottom-color'}"/>
-                        <ColorSelectorSliders Name="BottomColorSelector" IsAlphaVisible="False"/>
-                        <Button Name="PrintCustomUniformButton" Text="{Loc 'lathe-menu-uniform-print'}" StyleClasses="ButtonBig"/>
+                        <Button Name="PrintCustomUniformButton" Text="{Loc 'lathe-menu-uniform-print'}" StyleClasses="ButtonBig" VerticalAlignment="Bottom"/>
                     </BoxContainer>
-                </ScrollContainer>
+                </BoxContainer>
             </TabContainer>
         </BoxContainer>
         <BoxContainer MinWidth="5"/>
