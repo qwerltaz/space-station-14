@@ -98,12 +98,14 @@ public sealed partial class LatheMenu : FancyWindow
             UpdateUniformPreview();
         };
         TopColorSelector.OnColorChanged += _ => UpdateUniformPreview();
+        TopPatternColorSelector.OnColorChanged += _ => UpdateUniformPreview();
         BottomColorSelector.OnColorChanged += _ => UpdateUniformPreview();
         PrintCustomUniformButton.OnPressed += _ => CustomUniformPrintAction?.Invoke(new UniformPrinterSettings(
             _topStyle,
             _topPattern,
             _bottomStyle,
             TopColorSelector.Color,
+            TopPatternColorSelector.Color,
             BottomColorSelector.Color));
 
         ModeTabs.SetTabTitle(0, Loc.GetString("lathe-menu-uniform-mode-recipes"));
@@ -213,8 +215,11 @@ public sealed partial class LatheMenu : FancyWindow
         _spriteSystem.LayerSetRsiState((_previewEntity, sprite), "overlay", overlay);
         _spriteSystem.LayerSetColor((_previewEntity, sprite), "torso", TopColorSelector.Color);
         _spriteSystem.LayerSetColor((_previewEntity, sprite), "leg", BottomColorSelector.Color);
-        _spriteSystem.LayerSetColor((_previewEntity, sprite), "decor", TopColorSelector.Color);
-        _spriteSystem.LayerSetColor((_previewEntity, sprite), "overlay", TopColorSelector.Color);
+        var decorColor = _topStyle == UniformTopStyle.Shirt
+            ? TopColorSelector.Color
+            : TopPatternColorSelector.Color;
+        _spriteSystem.LayerSetColor((_previewEntity, sprite), "decor", decorColor);
+        _spriteSystem.LayerSetColor((_previewEntity, sprite), "overlay", TopPatternColorSelector.Color);
     }
 
     private string GetPatternState(string prefix, int maxPattern)

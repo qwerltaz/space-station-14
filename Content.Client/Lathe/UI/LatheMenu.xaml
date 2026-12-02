@@ -44,6 +44,8 @@
                             <OptionButton Name="TopPatternOption" HorizontalExpand="True"/>
                             <Label Text="{Loc 'lathe-menu-uniform-top-color'}"/>
                             <ColorSelectorSliders Name="TopColorSelector" IsAlphaVisible="False"/>
+                            <Label Text="{Loc 'lathe-menu-uniform-top-pattern-color'}"/>
+                            <ColorSelectorSliders Name="TopPatternColorSelector" IsAlphaVisible="False"/>
                             <Label Text="{Loc 'lathe-menu-uniform-bottom'}" StyleClasses="LabelHeading"/>
                             <Label Text="{Loc 'lathe-menu-uniform-bottom-style'}"/>
                             <OptionButton Name="BottomStyleOption" HorizontalExpand="True"/>

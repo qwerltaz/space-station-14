@@ -581,8 +581,13 @@ namespace Content.Server.Lathe
             sprite.Selected.Clear();
             sprite.Selected["torso"] = (torso, settings.TopStyle == UniformTopStyle.None ? null : settings.TopColor);
             sprite.Selected["leg"] = (leg, settings.BottomColor);
-            sprite.Selected["decor"] = (decor, settings.TopStyle == UniformTopStyle.None ? null : settings.TopColor);
-            sprite.Selected["overlay"] = (overlay, settings.TopStyle == UniformTopStyle.None ? null : settings.TopColor);
+            Color? decorColor = settings.TopStyle == UniformTopStyle.None
+                ? null
+                : settings.TopStyle == UniformTopStyle.Shirt
+                    ? settings.TopColor
+                    : settings.TopPatternColor;
+            sprite.Selected["decor"] = (decor, decorColor);
+            sprite.Selected["overlay"] = (overlay, settings.TopStyle == UniformTopStyle.None ? null : settings.TopPatternColor);
             Dirty(uid, sprite);
         }
 

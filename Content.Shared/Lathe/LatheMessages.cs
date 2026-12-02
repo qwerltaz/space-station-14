@@ -52,6 +52,7 @@ public sealed class UniformPrinterSettings
     public UniformPattern TopPattern;
     public UniformBottomStyle BottomStyle;
     public Color TopColor;
+    public Color TopPatternColor;
     public Color BottomColor;
 
     public UniformPrinterSettings(
@@ -59,12 +60,14 @@ public sealed class UniformPrinterSettings
         UniformPattern topPattern,
         UniformBottomStyle bottomStyle,
         Color topColor,
+        Color topPatternColor,
         Color bottomColor)
     {
         TopStyle = topStyle;
         TopPattern = topPattern;
         BottomStyle = bottomStyle;
         TopColor = topColor;
+        TopPatternColor = topPatternColor;
         BottomColor = bottomColor;
     }
 }

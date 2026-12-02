@@ -41,6 +41,7 @@ lathe-menu-uniform-top = Top
 lathe-menu-uniform-top-style = Style
 lathe-menu-uniform-top-pattern = Pattern
 lathe-menu-uniform-top-color = Color
+lathe-menu-uniform-top-pattern-color = Pattern color
 lathe-menu-uniform-bottom = Bottom
 lathe-menu-uniform-bottom-style = Style
 lathe-menu-uniform-bottom-color = Color
