@@ -35,6 +35,14 @@
                     </BoxContainer>
                 </BoxContainer>
                 <BoxContainer Name="CustomUniformTab" Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True" SeparationOverride="5">
+                    <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top"
+                                  SeparationOverride="8">
+                        <PanelContainer StyleClasses="PanelDeep">
+                            <SpriteView Name="UniformPreview" SetSize="128 128" Scale="8 8" OverrideDirection="South" />
+                        </PanelContainer>
+                        <Button Name="PrintCustomUniformButton" Text="{Loc 'lathe-menu-uniform-print'}"
+                                StyleClasses="ButtonBig" VerticalAlignment="Bottom" />
+                    </BoxContainer>
                     <ScrollContainer Name="UniformOptionsScroll" VerticalExpand="True" HScrollEnabled="False">
                         <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8" HorizontalExpand="True">
                             <Label Text="{Loc 'lathe-menu-uniform-top'}" StyleClasses="LabelHeading"/>
@@ -53,12 +61,6 @@
                             <ColorSelectorSliders Name="BottomColorSelector" IsAlphaVisible="False"/>
                         </BoxContainer>
                     </ScrollContainer>
-                    <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalAlignment="Bottom" SeparationOverride="8">
-                        <PanelContainer StyleClasses="PanelDeep">
-                            <SpriteView Name="UniformPreview" SetSize="128 128" Scale="8 8" OverrideDirection="South"/>
-                        </PanelContainer>
-                        <Button Name="PrintCustomUniformButton" Text="{Loc 'lathe-menu-uniform-print'}" StyleClasses="ButtonBig" VerticalAlignment="Bottom"/>
-                    </BoxContainer>
                 </BoxContainer>
             </TabContainer>
         </BoxContainer>
