@@ -1,3 +1,5 @@
+using Content.Shared.Lathe;
+
 namespace Content.Server.Lathe.Components;
 
 /// <summary>
@@ -17,5 +19,10 @@ public sealed partial class LatheProducingComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite)]
     public TimeSpan ProductionLength;
+
+    /// <summary>
+    /// Appearance options to apply when the current uniform job completes.
+    /// </summary>
+    public UniformPrinterSettings? UniformSettings;
 }
 

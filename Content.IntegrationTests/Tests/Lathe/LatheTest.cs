@@ -7,6 +7,7 @@ using Content.Shared.Lathe;
 using Content.Shared.Materials;
 using Content.Shared.Research.Prototypes;
 using Content.Shared.Whitelist;
+using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests.Lathe;
@@ -19,6 +20,53 @@ public sealed class LatheTest : GameTest
     private static readonly string[] LatheProtos = GameDataScrounger.EntitiesWithComponent("Lathe");
     private static readonly string[] MaterialEntityProtos = GameDataScrounger.EntitiesWithComponent("PhysicalComposition");
     private static readonly string[] LatheRecipes = GameDataScrounger.PrototypesOfKind<LatheRecipePrototype>();
+
+    [Test]
+    public void UniformPrinterAppearanceUsesValidSpriteStates()
+    {
+        var settings = new UniformPrinterSettings(
+            UniformTopStyle.Sleeveless,
+            UniformPattern.Pattern10,
+            UniformBottomStyle.LongSkirt,
+            Color.White,
+            Color.White,
+            Color.White);
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(
+                    UniformPrinterAppearance.TryGetLayerStates(settings, out var torso, out var leg, out var decor, out var overlay),
+                    Is.True);
+            Assert.That(torso, Is.EqualTo("base_torso_armless"));
+            Assert.That(leg, Is.EqualTo("base_leg_skirt_long"));
+            Assert.That(decor, Is.EqualTo("decor_torso_armless10"));
+            Assert.That(overlay, Is.EqualTo(UniformPrinterAppearance.NoLayerState));
+        }
+    }
+
+    [Test]
+    public void UniformPrinterAppearanceRejectsInvalidOptionsAndColors()
+    {
+        var settings = new UniformPrinterSettings(
+            UniformTopStyle.Bra,
+            UniformPattern.Pattern6,
+            UniformBottomStyle.Pants,
+            Color.White,
+            Color.White,
+            Color.White);
+
+        Assert.That(UniformPrinterAppearance.TryGetLayerStates(settings, out _, out _, out _, out _), Is.False);
+
+        settings = new UniformPrinterSettings(
+            UniformTopStyle.Standard,
+            UniformPattern.Pattern1,
+            UniformBottomStyle.Pants,
+            new Color(2f, 0f, 0f),
+            Color.White,
+            Color.White);
+
+        Assert.That(UniformPrinterAppearance.HasValidColors(settings), Is.False);
+    }
 
     [Test]
     [TestCaseSource(nameof(LatheProtos))]

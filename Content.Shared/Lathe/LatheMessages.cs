@@ -46,29 +46,41 @@ public sealed class LatheQueueRecipeMessage : BoundUserInterfaceMessage
 }
 
 [Serializable, NetSerializable]
-public sealed class UniformPrinterSettings
+public sealed class UniformPrinterSettings(
+    UniformTopStyle topStyle,
+    UniformPattern topPattern,
+    UniformBottomStyle bottomStyle,
+    Color topColor,
+    Color topPatternColor,
+    Color bottomColor)
+    : IEquatable<UniformPrinterSettings>
 {
-    public UniformTopStyle TopStyle;
-    public UniformPattern TopPattern;
-    public UniformBottomStyle BottomStyle;
-    public Color TopColor;
-    public Color TopPatternColor;
-    public Color BottomColor;
+    public readonly UniformTopStyle TopStyle = topStyle;
+    public readonly UniformPattern TopPattern = topPattern;
+    public readonly UniformBottomStyle BottomStyle = bottomStyle;
+    public readonly Color TopColor = topColor;
+    public readonly Color TopPatternColor = topPatternColor;
+    public readonly Color BottomColor = bottomColor;
 
-    public UniformPrinterSettings(
-        UniformTopStyle topStyle,
-        UniformPattern topPattern,
-        UniformBottomStyle bottomStyle,
-        Color topColor,
-        Color topPatternColor,
-        Color bottomColor)
+    public bool Equals(UniformPrinterSettings? other)
     {
-        TopStyle = topStyle;
-        TopPattern = topPattern;
-        BottomStyle = bottomStyle;
-        TopColor = topColor;
-        TopPatternColor = topPatternColor;
-        BottomColor = bottomColor;
+        return other is not null &&
+               TopStyle == other.TopStyle &&
+               TopPattern == other.TopPattern &&
+               BottomStyle == other.BottomStyle &&
+               TopColor.Equals(other.TopColor) &&
+               TopPatternColor.Equals(other.TopPatternColor) &&
+               BottomColor.Equals(other.BottomColor);
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return obj is UniformPrinterSettings other && Equals(other);
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(TopStyle, TopPattern, BottomStyle, TopColor, TopPatternColor, BottomColor);
     }
 }
 
