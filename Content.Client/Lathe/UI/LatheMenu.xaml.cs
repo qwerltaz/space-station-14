@@ -168,10 +168,22 @@ public sealed partial class LatheMenu : FancyWindow
         TopPatternOption.AddItem(Loc.GetString("lathe-menu-uniform-pattern-none"), (int) UniformPattern.None);
 
         var maxPattern = UniformPrinterAppearance.GetTopPatternCount(_topStyle);
-
-        for (var pattern = 1; pattern <= maxPattern; pattern++)
+        var patternLocalizationPrefix = _topStyle switch
         {
-            TopPatternOption.AddItem(Loc.GetString("lathe-menu-uniform-pattern", ("number", pattern)), pattern);
+            UniformTopStyle.Sleeveless => "sleeveless",
+            UniformTopStyle.Standard => "sleeves",
+            UniformTopStyle.Bra => "bra",
+            UniformTopStyle.Shirt => "shirt",
+            _ => null,
+        };
+
+        if (patternLocalizationPrefix is not null)
+        {
+            for (var pattern = 1; pattern <= maxPattern; pattern++)
+            {
+                var localizationKey = $"lathe-menu-uniform-{patternLocalizationPrefix}-pattern-{pattern}";
+                TopPatternOption.AddItem(Loc.GetString(localizationKey), pattern);
+            }
         }
 
         if ((int) _topPattern > maxPattern)
