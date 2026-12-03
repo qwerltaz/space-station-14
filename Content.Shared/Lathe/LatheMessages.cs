@@ -5,20 +5,20 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.Lathe;
 
 [Serializable, NetSerializable]
-public sealed class LatheUpdateState : BoundUserInterfaceState
+public sealed class LatheUpdateState(
+    List<ProtoId<LatheRecipePrototype>> recipes,
+    LatheRecipeBatch[] queue,
+    ProtoId<LatheRecipePrototype>? currentlyProducing = null,
+    UniformPrinterSettings?[]? savedUniformOutfits = null)
+    : BoundUserInterfaceState
 {
-    public List<ProtoId<LatheRecipePrototype>> Recipes;
+    public List<ProtoId<LatheRecipePrototype>> Recipes = recipes;
 
-    public LatheRecipeBatch[] Queue;
+    public LatheRecipeBatch[] Queue = queue;
 
-    public ProtoId<LatheRecipePrototype>? CurrentlyProducing;
+    public ProtoId<LatheRecipePrototype>? CurrentlyProducing = currentlyProducing;
 
-    public LatheUpdateState(List<ProtoId<LatheRecipePrototype>> recipes, LatheRecipeBatch[] queue, ProtoId<LatheRecipePrototype>? currentlyProducing = null)
-    {
-        Recipes = recipes;
-        Queue = queue;
-        CurrentlyProducing = currentlyProducing;
-    }
+    public UniformPrinterSettings?[]? SavedUniformOutfits = savedUniformOutfits;
 }
 
 /// <summary>
@@ -122,6 +122,13 @@ public enum UniformPattern : byte
 [Serializable, NetSerializable]
 public sealed class UniformPrinterPrintMessage(UniformPrinterSettings settings) : BoundUserInterfaceMessage
 {
+    public UniformPrinterSettings Settings = settings;
+}
+
+[Serializable, NetSerializable]
+public sealed class UniformPrinterSaveOutfitMessage(int slot, UniformPrinterSettings settings) : BoundUserInterfaceMessage
+{
+    public int Slot = slot;
     public UniformPrinterSettings Settings = settings;
 }
 

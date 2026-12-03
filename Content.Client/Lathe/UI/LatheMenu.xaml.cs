@@ -33,6 +33,9 @@ public sealed partial class LatheMenu : FancyWindow
     private UniformBottomStyle _bottomStyle = UniformBottomStyle.Pants;
     private UniformPattern _topPattern;
     private EntityUid? _previewEntity;
+    private readonly EntityUid?[] _savedOutfitPreviewEntities = new EntityUid?[3];
+    private readonly UniformPrinterSettings?[] _savedUniformOutfits = new UniformPrinterSettings?[3];
+    private bool _updatingUniformSettings;
 
     public List<ProtoId<LatheRecipePrototype>> Recipes = new();
     public List<ProtoId<LatheCategoryPrototype>>? Categories;
@@ -46,6 +49,7 @@ public sealed partial class LatheMenu : FancyWindow
     public event Action<int>? QueueMoveDownAction;
     public event Action? DeleteFabricatingAction;
     public event Action<UniformPrinterSettings>? CustomUniformPrintAction;
+    public event Action<int, UniformPrinterSettings>? SaveUniformOutfitAction;
 
     public LatheMenu()
     {
@@ -96,16 +100,16 @@ public sealed partial class LatheMenu : FancyWindow
             _bottomStyle = (UniformBottomStyle) args.Id;
             UpdateUniformPreview();
         };
-        TopColorSelector.OnColorChanged += _ => UpdateUniformPreview();
-        TopPatternColorSelector.OnColorChanged += _ => UpdateUniformPreview();
-        BottomColorSelector.OnColorChanged += _ => UpdateUniformPreview();
-        PrintCustomUniformButton.OnPressed += _ => CustomUniformPrintAction?.Invoke(new UniformPrinterSettings(
-            _topStyle,
-            _topPattern,
-            _bottomStyle,
-            TopColorSelector.Color,
-            TopPatternColorSelector.Color,
-            BottomColorSelector.Color));
+        TopColorSelector.OnColorChanged += _ => OnUniformColorChanged();
+        TopPatternColorSelector.OnColorChanged += _ => OnUniformColorChanged();
+        BottomColorSelector.OnColorChanged += _ => OnUniformColorChanged();
+        PrintCustomUniformButton.OnPressed += _ => CustomUniformPrintAction?.Invoke(GetUniformSettings());
+        OutfitSave1Button.OnPressed += _ => SaveUniformOutfitAction?.Invoke(0, GetUniformSettings());
+        OutfitSave2Button.OnPressed += _ => SaveUniformOutfitAction?.Invoke(1, GetUniformSettings());
+        OutfitSave3Button.OnPressed += _ => SaveUniformOutfitAction?.Invoke(2, GetUniformSettings());
+        OutfitLoad1Button.OnPressed += _ => LoadUniformOutfit(0);
+        OutfitLoad2Button.OnPressed += _ => LoadUniformOutfit(1);
+        OutfitLoad3Button.OnPressed += _ => LoadUniformOutfit(2);
 
         ModeTabs.SetTabTitle(0, Loc.GetString("lathe-menu-uniform-mode-recipes"));
         ModeTabs.SetTabTitle(1, Loc.GetString("lathe-menu-uniform-mode-customize"));
@@ -118,14 +122,14 @@ public sealed partial class LatheMenu : FancyWindow
         Entity = uid;
         this.SetInfoFromEntity(_entityManager, Entity);
 
-        if (!_entityManager.HasComponent<UniformPrinterComponent>(Entity))
-            ModeTabs.RemoveChild(CustomUniformTab);
-        else
+        if (_entityManager.HasComponent<UniformPrinterComponent>(Entity))
         {
             _previewEntity = _entityManager.Spawn(UniformPreviewPrototype, MapCoordinates.Nullspace);
             UniformPreview.SetEntity(_previewEntity.Value);
             UpdateUniformPreview();
         }
+        else
+            ModeTabs.RemoveChild(CustomUniformTab);
 
         if (_entityManager.TryGetComponent<LatheComponent>(Entity, out var latheComponent))
         {
@@ -175,40 +179,150 @@ public sealed partial class LatheMenu : FancyWindow
 
         TopPatternOption.SelectId((int) _topPattern);
         TopPatternOption.Disabled = _topStyle == UniformTopStyle.None;
+    }
+
+    /// <summary>
+    /// Applies settings received from the uniform printer and refreshes the controls and preview.
+    /// </summary>
+    public void SetUniformSettings(UniformPrinterSettings settings)
+    {
+        _updatingUniformSettings = true;
+        try
+        {
+            _topStyle = settings.TopStyle;
+            _bottomStyle = settings.BottomStyle;
+            _topPattern = settings.TopPattern;
+
+            TopStyleOption.SelectId((int) _topStyle);
+            BottomStyleOption.SelectId((int) _bottomStyle);
+            PopulateTopPatterns();
+            TopPatternOption.SelectId((int) _topPattern);
+            TopColorSelector.Color = settings.TopColor;
+            TopPatternColorSelector.Color = settings.TopPatternColor;
+            BottomColorSelector.Color = settings.BottomColor;
+        }
+        finally
+        {
+            _updatingUniformSettings = false;
+        }
+
         UpdateUniformPreview();
+    }
+
+    public void SetSavedUniformOutfits(UniformPrinterSettings?[] savedOutfits)
+    {
+        for (var slot = 0; slot < _savedUniformOutfits.Length; slot++)
+        {
+            var settings = savedOutfits[slot];
+            _savedUniformOutfits[slot] = settings;
+            SetSavedOutfitPreview(slot, settings);
+        }
+    }
+
+    private void LoadUniformOutfit(int slot)
+    {
+        if (_savedUniformOutfits[slot] is { } settings)
+            SetUniformSettings(settings);
+    }
+
+    private void SetSavedOutfitPreview(int slot, UniformPrinterSettings? settings)
+    {
+        var view = slot switch
+        {
+            0 => OutfitSave1Preview,
+            1 => OutfitSave2Preview,
+            2 => OutfitSave3Preview,
+            _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, null),
+        };
+        var loadButton = slot switch
+        {
+            0 => OutfitLoad1Button,
+            1 => OutfitLoad2Button,
+            2 => OutfitLoad3Button,
+            _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, null),
+        };
+
+        loadButton.Disabled = settings == null;
+        if (settings == null)
+        {
+            view.SetEntity(null);
+            return;
+        }
+
+        if (_savedOutfitPreviewEntities[slot] is not { } previewEntity)
+        {
+            previewEntity = _entityManager.Spawn(UniformPreviewPrototype, MapCoordinates.Nullspace);
+            _savedOutfitPreviewEntities[slot] = previewEntity;
+        }
+
+        view.SetEntity(previewEntity);
+        UpdateUniformPreview(previewEntity, settings);
+    }
+
+    private void OnUniformColorChanged()
+    {
+        if (!_updatingUniformSettings)
+            UpdateUniformPreview();
     }
 
     private void UpdateUniformPreview()
     {
-        if (_previewEntity is not { } previewEntity ||
-            !_entityManager.TryGetComponent(previewEntity, out SpriteComponent? sprite))
+        if (_previewEntity is not { } previewEntity)
             return;
 
-        var settings = new UniformPrinterSettings(
+        UpdateUniformPreview(previewEntity, GetUniformSettings());
+    }
+
+    private void UpdateUniformPreview(EntityUid preview, UniformPrinterSettings settings)
+    {
+        if (!_entityManager.TryGetComponent(preview, out SpriteComponent? sprite))
+            return;
+
+        if (!UniformPrinterAppearance.TryGetLayerStates(settings, out var torso, out var leg, out var decor, out var overlay))
+            return;
+
+        _spriteSystem.LayerSetRsiState((preview, sprite), UniformPrinterAppearance.TorsoLayer, torso);
+        _spriteSystem.LayerSetRsiState((preview, sprite), UniformPrinterAppearance.LegLayer, leg);
+        _spriteSystem.LayerSetRsiState((preview, sprite), UniformPrinterAppearance.DecorLayer, decor);
+        _spriteSystem.LayerSetRsiState((preview, sprite), UniformPrinterAppearance.OverlayLayer, overlay);
+        _spriteSystem.LayerSetColor((preview, sprite), UniformPrinterAppearance.TorsoLayer, settings.TopColor);
+        _spriteSystem.LayerSetColor((preview, sprite), UniformPrinterAppearance.LegLayer, settings.BottomColor);
+        _spriteSystem.LayerSetColor((preview, sprite), UniformPrinterAppearance.DecorLayer, UniformPrinterAppearance.GetDecorColor(settings) ?? Color.White);
+        _spriteSystem.LayerSetColor((preview, sprite), UniformPrinterAppearance.OverlayLayer, settings.TopPatternColor);
+    }
+
+    public void ClearUniformPreview()
+    {
+        UniformPreview.SetEntity(null);
+        if (_previewEntity is { } previewEntity && _entityManager.EntityExists(previewEntity))
+            _entityManager.DeleteEntity(previewEntity);
+        _previewEntity = null;
+
+        for (var slot = 0; slot < _savedOutfitPreviewEntities.Length; slot++)
+        {
+            var view = slot switch
+            {
+                0 => OutfitSave1Preview,
+                1 => OutfitSave2Preview,
+                _ => OutfitSave3Preview,
+            };
+            view.SetEntity(null);
+            if (_savedOutfitPreviewEntities[slot] is { } savedPreview
+                && _entityManager.EntityExists(savedPreview))
+                _entityManager.DeleteEntity(savedPreview);
+            _savedOutfitPreviewEntities[slot] = null;
+        }
+    }
+
+    public UniformPrinterSettings GetUniformSettings()
+    {
+        return new UniformPrinterSettings(
             _topStyle,
             _topPattern,
             _bottomStyle,
             TopColorSelector.Color,
             TopPatternColorSelector.Color,
             BottomColorSelector.Color);
-        if (!UniformPrinterAppearance.TryGetLayerStates(settings, out var torso, out var leg, out var decor, out var overlay))
-            return;
-
-        _spriteSystem.LayerSetRsiState((previewEntity, sprite), UniformPrinterAppearance.TorsoLayer, torso);
-        _spriteSystem.LayerSetRsiState((previewEntity, sprite), UniformPrinterAppearance.LegLayer, leg);
-        _spriteSystem.LayerSetRsiState((previewEntity, sprite), UniformPrinterAppearance.DecorLayer, decor);
-        _spriteSystem.LayerSetRsiState((previewEntity, sprite), UniformPrinterAppearance.OverlayLayer, overlay);
-        _spriteSystem.LayerSetColor((previewEntity, sprite), UniformPrinterAppearance.TorsoLayer, settings.TopColor);
-        _spriteSystem.LayerSetColor((previewEntity, sprite), UniformPrinterAppearance.LegLayer, settings.BottomColor);
-        _spriteSystem.LayerSetColor((previewEntity, sprite), UniformPrinterAppearance.DecorLayer, UniformPrinterAppearance.GetDecorColor(settings) ?? Color.White);
-        _spriteSystem.LayerSetColor((previewEntity, sprite), UniformPrinterAppearance.OverlayLayer, settings.TopPatternColor);
-    }
-
-    private void ClearUniformPreview()
-    {
-        UniformPreview.SetEntity(null);
-        _entityManager.DeleteEntity(_previewEntity);
-        _previewEntity = null;
     }
 
     /// <summary>

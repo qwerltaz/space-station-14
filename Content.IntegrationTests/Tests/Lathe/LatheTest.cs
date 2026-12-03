@@ -69,6 +69,25 @@ public sealed class LatheTest : GameTest
     }
 
     [Test]
+    public void UniformPrinterSavedOutfitStoresSelectedSettings()
+    {
+        var savedOutfit = new UniformPrinterSavedOutfit();
+        Assert.That(savedOutfit.GetSettings(), Is.Null);
+
+        var settings = new UniformPrinterSettings(
+            UniformTopStyle.Shirt,
+            UniformPattern.Pattern3,
+            UniformBottomStyle.Skirt,
+            Color.Red,
+            Color.Green,
+            Color.Blue);
+
+        savedOutfit.Save(settings);
+
+        Assert.That(savedOutfit.GetSettings(), Is.EqualTo(settings));
+    }
+
+    [Test]
     [TestCaseSource(nameof(LatheProtos))]
     [Description("Checks a lathe can accept ingredients containing the materials required for its recipes.")]
     [RunOnSide(Side.Server)]

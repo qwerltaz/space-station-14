@@ -58,7 +58,6 @@ namespace Content.Server.Lathe
         /// Per-tick cache
         /// </summary>
         private readonly List<GasMixture> _environments = new();
-
         public override void Initialize()
         {
             base.Initialize();
@@ -75,6 +74,7 @@ namespace Content.Server.Lathe
             SubscribeLocalEvent<LatheComponent, LatheMoveRequestMessage>(OnLatheMoveRequestMessage);
             SubscribeLocalEvent<LatheComponent, LatheAbortFabricationMessage>(OnLatheAbortFabricationMessage);
             SubscribeLocalEvent<UniformPrinterComponent, UniformPrinterPrintMessage>(OnUniformPrinterPrintMessage);
+            SubscribeLocalEvent<UniformPrinterComponent, UniformPrinterSaveOutfitMessage>(OnUniformPrinterSaveOutfitMessage);
 
             SubscribeLocalEvent<LatheComponent, BeforeActivatableUIOpenEvent>((u, c, _) => UpdateUserInterfaceState(u, c));
             SubscribeLocalEvent<LatheComponent, MaterialAmountChangedEvent>(OnMaterialAmountChanged);
@@ -290,7 +290,14 @@ namespace Content.Server.Lathe
             if (producing == null && component.Queue.First is { } node)
                 producing = node.Value.Recipe;
 
-            var state = new LatheUpdateState(GetAvailableRecipes(uid, component), component.Queue.ToArray(), producing);
+            var savedUniformOutfits = TryComp<UniformPrinterComponent>(uid, out var uniformPrinter)
+                ? GetSavedUniformOutfits(uniformPrinter)
+                : null;
+            var state = new LatheUpdateState(
+                GetAvailableRecipes(uid, component),
+                component.Queue.ToArray(),
+                producing,
+                savedUniformOutfits);
             _uiSys.SetUiState(uid, LatheUiKey.Key, state);
         }
 
@@ -558,10 +565,8 @@ namespace Content.Server.Lathe
             UniformPrinterComponent uniformPrinter,
             UniformPrinterPrintMessage args)
         {
-            if (args.Settings == null ||
-                !TryComp<LatheComponent>(uid, out var lathe) ||
-                !UniformPrinterAppearance.TryGetLayerStates(args.Settings, out _, out _, out _, out _) ||
-                !UniformPrinterAppearance.HasValidColors(args.Settings))
+            if (!TryComp<LatheComponent>(uid, out var lathe)
+                || !IsValidUniformSettings(args.Settings))
                 return;
 
             var recipe = ProtoMan.Index(uniformPrinter.CustomUniformRecipe);
@@ -574,6 +579,45 @@ namespace Content.Server.Lathe
 
             TryStartProducing(uid, lathe);
             UpdateUserInterfaceState(uid, lathe);
+        }
+
+        private void OnUniformPrinterSaveOutfitMessage(
+            EntityUid uid,
+            UniformPrinterComponent component,
+            UniformPrinterSaveOutfitMessage args)
+        {
+            if (args.Slot is < 0 or > 2 || !IsValidUniformSettings(args.Settings))
+                return;
+
+            GetUniformPrinterSavedOutfit(component, args.Slot).Save(args.Settings);
+            UpdateUserInterfaceState(uid);
+        }
+
+        private static UniformPrinterSettings?[] GetSavedUniformOutfits(UniformPrinterComponent component)
+        {
+            return
+            [
+                component.OutfitSave1.GetSettings(),
+                component.OutfitSave2.GetSettings(),
+                component.OutfitSave3.GetSettings(),
+            ];
+        }
+
+        private static UniformPrinterSavedOutfit GetUniformPrinterSavedOutfit(UniformPrinterComponent component, int slot)
+        {
+            return slot switch
+            {
+                0 => component.OutfitSave1,
+                1 => component.OutfitSave2,
+                2 => component.OutfitSave3,
+                _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, null),
+            };
+        }
+
+        private static bool IsValidUniformSettings(UniformPrinterSettings settings)
+        {
+            return UniformPrinterAppearance.TryGetLayerStates(settings, out _, out _, out _, out _)
+                   && UniformPrinterAppearance.HasValidColors(settings);
         }
 
         private void ApplyUniformSettings(EntityUid uid, UniformPrinterSettings settings)

@@ -10,6 +10,7 @@ namespace Content.Client.Lathe.UI
     {
         [ViewVariables]
         private LatheMenu? _menu;
+
         public LatheBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
         {
         }
@@ -35,6 +36,22 @@ namespace Content.Client.Lathe.UI
             _menu.QueueMoveDownAction += index => SendMessage(new LatheMoveRequestMessage(index, 1));
             _menu.DeleteFabricatingAction += () => SendMessage(new LatheAbortFabricationMessage());
             _menu.CustomUniformPrintAction += settings => SendMessage(new UniformPrinterPrintMessage(settings));
+            _menu.SaveUniformOutfitAction += (slot, settings) =>
+                SendMessage(new UniformPrinterSaveOutfitMessage(slot, settings));
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                if (_menu != null)
+                {
+                    _menu.ClearUniformPreview();
+                    _menu = null;
+                }
+            }
+
+            base.Dispose(disposing);
         }
 
         protected override void UpdateState(BoundUserInterfaceState state)
@@ -50,6 +67,8 @@ namespace Content.Client.Lathe.UI
                     _menu?.UpdateCategories();
                     _menu?.PopulateQueueList(msg.Queue);
                     _menu?.SetQueueInfo(msg.CurrentlyProducing);
+                    if (msg.SavedUniformOutfits is { } savedOutfits)
+                        _menu?.SetSavedUniformOutfits(savedOutfits);
                     break;
             }
         }

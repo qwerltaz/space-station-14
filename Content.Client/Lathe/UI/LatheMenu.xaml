@@ -40,6 +40,44 @@
                         <PanelContainer StyleClasses="PanelDeep">
                             <SpriteView Name="UniformPreview" SetSize="128 128" Scale="8 8" OverrideDirection="South" />
                         </PanelContainer>
+                        <BoxContainer Orientation="Vertical" SeparationOverride="3">
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="3">
+                                <PanelContainer StyleClasses="PanelDeep">
+                                    <SpriteView Name="OutfitSave1Preview" SetSize="48 48" Scale="3 3"
+                                                OverrideDirection="South" />
+                                </PanelContainer>
+                                <BoxContainer Orientation="Vertical" SeparationOverride="2">
+                                    <Button Name="OutfitSave1Button" Text="{Loc 'lathe-menu-uniform-save-slot'}"
+                                            MinWidth="75" />
+                                    <Button Name="OutfitLoad1Button" Text="{Loc 'lathe-menu-uniform-load-slot'}"
+                                            MinWidth="75" Disabled="True" />
+                                </BoxContainer>
+                            </BoxContainer>
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="3">
+                                <PanelContainer StyleClasses="PanelDeep">
+                                    <SpriteView Name="OutfitSave2Preview" SetSize="48 48" Scale="3 3"
+                                                OverrideDirection="South" />
+                                </PanelContainer>
+                                <BoxContainer Orientation="Vertical" SeparationOverride="2">
+                                    <Button Name="OutfitSave2Button" Text="{Loc 'lathe-menu-uniform-save-slot'}"
+                                            MinWidth="75" />
+                                    <Button Name="OutfitLoad2Button" Text="{Loc 'lathe-menu-uniform-load-slot'}"
+                                            MinWidth="75" Disabled="True" />
+                                </BoxContainer>
+                            </BoxContainer>
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="3">
+                                <PanelContainer StyleClasses="PanelDeep">
+                                    <SpriteView Name="OutfitSave3Preview" SetSize="48 48" Scale="3 3"
+                                                OverrideDirection="South" />
+                                </PanelContainer>
+                                <BoxContainer Orientation="Vertical" SeparationOverride="2">
+                                    <Button Name="OutfitSave3Button" Text="{Loc 'lathe-menu-uniform-save-slot'}"
+                                            MinWidth="75" />
+                                    <Button Name="OutfitLoad3Button" Text="{Loc 'lathe-menu-uniform-load-slot'}"
+                                            MinWidth="75" Disabled="True" />
+                                </BoxContainer>
+                            </BoxContainer>
+                        </BoxContainer>
                         <Button Name="PrintCustomUniformButton" Text="{Loc 'lathe-menu-uniform-print'}"
                                 StyleClasses="ButtonBig" VerticalAlignment="Bottom" />
                     </BoxContainer>
