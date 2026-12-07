@@ -42,8 +42,10 @@
   name: trait-deaf-name
   description: trait-deaf-desc
   category: Disabilities
-  components:
-    - type: Deaf
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - TraitStatusEffectDeaf
 
 - type: trait
   id: Unrevivable

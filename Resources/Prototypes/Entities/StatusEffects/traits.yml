@@ -32,3 +32,10 @@
 - type: entity
   parent: [ MutedStatusEffectBase, TraitStatusEffectBase, ChangelingStatusEffectBase ]
   id: TraitStatusEffectMuted
+
+- type: entity
+  parent: [ DeafStatusEffect, TraitStatusEffectBase, ChangelingStatusEffectBase ]
+  id: TraitStatusEffectDeaf
+  components:
+  - type: DeafStatusEffect
+    showPopup: false
