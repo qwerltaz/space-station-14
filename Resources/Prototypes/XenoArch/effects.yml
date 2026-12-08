@@ -131,6 +131,8 @@
       weight: 4
     - id: XenoArtifactEffectCreationGasCarbonDioxide
       weight: 4
+    - id: XenoArtifactDeafening
+      weight: 4
 
 - type: entityTable
   id: XenoArtifactEffectsHandheldOnlyTable
@@ -154,6 +156,15 @@
   - type: XenoArtifactNode
   - type: NameIdentifier
     group: XenoArtifactNode
+
+- type: entity
+  parent: BaseXenoArtifactEffect
+  id: XenoArtifactDeafening
+  description: Temporarily deafens nearby creatures
+  components:
+  - type: XAEDeafening
+    radius: 8
+    duration: 20
 
 - type: entity
   parent: BaseXenoArtifactEffect
