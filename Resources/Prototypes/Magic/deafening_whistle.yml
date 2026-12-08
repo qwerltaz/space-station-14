@@ -1,0 +1,18 @@
+- type: entity
+  parent: ActionScreechBase
+  id: ActionWizardDeafeningWhistle
+  name: Deafening whistle
+  description: Emit a piercing whistle that deafens nearby creatures.
+  components:
+  - type: Action
+    useDelay: 2 # 20
+    itemIconStyle: BigAction
+  - type: Sprite
+    sprite: Interface/Actions/voice-mask.rsi
+    layers:
+    - state: icon
+  - type: ScreechAction
+    range: 8
+    vfx: EffectScreechShort
+    screechSound:
+      path: /Audio/Items/Whistle/lip_whistle_1.ogg

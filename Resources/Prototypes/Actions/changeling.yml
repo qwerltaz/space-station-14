@@ -449,15 +449,10 @@
     - state: nv_on
 
 - type: entity
+  abstract: true
   parent: BaseAction
-  id: ActionChangelingScreech
-  name: Screech
-  description: We produce a deafening screech that weakens those around us.
+  id: ActionScreechBase
   components:
-  - type: Sprite
-    sprite: Interface/Actions/changeling2.rsi
-    layers:
-    - state: screech
   - type: Action
     useDelay: 20 # rebalanced
     raiseOnAction: true
@@ -471,8 +466,23 @@
     - !type:Disarm
     - !type:ModifyKnockdown
       probability: 0.5
+    - !type:ModifyStatusEffect
+      effectProto: StatusEffectDeaf
+      time: 15
+      type: Add
   - type: InstantAction
     event: !type:ScreechActionEvent
+
+- type: entity
+  parent: ActionScreechBase
+  id: ActionChangelingScreech
+  name: Screech
+  description: We produce a deafening screech that weakens those around us.
+  components:
+  - type: Sprite
+    sprite: Interface/Actions/changeling2.rsi
+    layers:
+    - state: screech
 
 - type: entity
   parent: FakeMindShieldToggleAction

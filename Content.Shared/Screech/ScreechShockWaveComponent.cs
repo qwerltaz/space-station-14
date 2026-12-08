@@ -23,7 +23,7 @@ public sealed partial class ScreechShockWaveComponent : Component
     public float WaveStrength = 1.0f;
 
     /// <summary>
-    ///     The scale of the effect, lower number means a larger total area while smaller numbers downscale it and reduce the effected area.
+    ///     The scale of the effect, lower number means a larger total area while higher numbers downscale it and reduce the effected area.
     /// </summary>
     [DataField, AutoNetworkedField]
     public float DownScale = 1.5f;

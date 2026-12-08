@@ -12,6 +12,15 @@
     - HideContextMenu
 
 - type: entity
+  parent: EffectScreech
+  id: EffectScreechShort
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ScreechShockWave
+    waveSpeed: 20
+    fadeTime: 0.9
+
+- type: entity
   parent: AdminInstantEffectBase
   id: AdminInstantEffectScreechLarge
   suffix: Screech, Horror
