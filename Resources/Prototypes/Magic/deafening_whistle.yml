@@ -5,7 +5,7 @@
   description: Emit a piercing whistle that deafens nearby creatures.
   components:
   - type: Action
-    useDelay: 2 # 20
+    useDelay: 20
     itemIconStyle: BigAction
   - type: Sprite
     sprite: Interface/Actions/voice-mask.rsi
