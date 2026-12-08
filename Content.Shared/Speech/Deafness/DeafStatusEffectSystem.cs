@@ -4,13 +4,13 @@ using Content.Shared.StatusEffectNew;
 
 namespace Content.Shared.Speech.Deafness;
 
-public sealed partial class DeafStatusEffectSystem : EntitySystem
+public abstract partial class DeafStatusEffectSystem : EntitySystem
 {
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
     [SubscribeLocalEvent]
-    private void OnApplied(Entity<DeafStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
+    protected virtual void OnApplied(Entity<DeafStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
         EnsureComp<DeafComponent>(args.Target);
 
@@ -19,7 +19,7 @@ public sealed partial class DeafStatusEffectSystem : EntitySystem
     }
 
     [SubscribeLocalEvent]
-    private void OnRemoved(Entity<DeafStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
+    protected virtual void OnRemoved(Entity<DeafStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
     {
         if (_statusEffects.TryEffectsWithComp<DeafStatusEffectComponent>(args.Target, out var effects))
         {
