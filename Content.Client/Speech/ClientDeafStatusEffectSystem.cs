@@ -26,7 +26,7 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
-    private bool _isDeaf;
+    private bool _fadeAudio;
     private float _masterVolume = 1f;
     private float _currentAttenuation = 1f;
     private float _fadeStartAttenuation = 1f;
@@ -53,7 +53,7 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
             ApplyMasterGain();
             UpdateTinnitusVolume();
         }
-        else if (_isDeaf && MathF.Abs(_audio.BaseGain - _masterVolume * _currentAttenuation) > 0.0001f)
+        else if (_fadeAudio && MathF.Abs(_audio.BaseGain - _masterVolume * _currentAttenuation) > 0.0001f)
         {
             ApplyMasterGain();
         }
@@ -63,18 +63,14 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
     {
         base.OnApplied(ent, ref args);
 
-        if (_player.LocalEntity == args.Target)
-            SetDeaf(true);
+        UpdateDeafStatus(args.Target, ent.Owner);
     }
 
     protected override void OnRemoved(Entity<DeafStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
     {
         base.OnRemoved(ent, ref args);
 
-        if (_player.LocalEntity != args.Target || HasActiveDeafStatusEffect(args.Target))
-            return;
-
-        SetDeaf(false);
+        UpdateDeafStatus(args.Target);
     }
 
     [SubscribeLocalEvent]
@@ -86,7 +82,7 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
     [SubscribeLocalEvent]
     private void OnPlayerDetached(LocalPlayerDetachedEvent args)
     {
-        SetDeaf(false);
+        SetAudioEffects(false, false);
     }
 
     private void OnMasterVolumeChanged(float value)
@@ -95,45 +91,49 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
         ApplyMasterGain();
     }
 
-    private void SetDeaf(bool deaf)
+    private void SetAudioEffects(bool fadeAudio, bool tinnitus)
     {
-        if (_isDeaf == deaf)
+        if (_fadeAudio == fadeAudio && (_tinnitusStream is not null) == tinnitus)
             return;
 
-        _isDeaf = deaf;
-        _fadeStartAttenuation = _currentAttenuation;
-        _fadeTargetAttenuation = deaf ? DeafVolumeMultiplier : 1f;
-        _fadeProgress = 0f;
+        if (_fadeAudio != fadeAudio || _fadeTargetAttenuation != (fadeAudio ? DeafVolumeMultiplier : 1f))
+        {
+            _fadeStartAttenuation = _currentAttenuation;
+            _fadeTargetAttenuation = fadeAudio ? DeafVolumeMultiplier : 1f;
+            _fadeProgress = 0f;
+        }
 
-        if (deaf)
+        _fadeAudio = fadeAudio;
+
+        if (tinnitus && _tinnitusStream == null)
             StartTinnitus();
-        else
+        else if (!tinnitus && _tinnitusStream != null)
             StopTinnitus();
 
         ApplyMasterGain();
         UpdateTinnitusVolume();
     }
 
-    private void UpdateDeafStatus(EntityUid target)
+    private void UpdateDeafStatus(EntityUid target, EntityUid? newlyAppliedEffect = null)
     {
         if (_player.LocalEntity != target)
             return;
 
-        SetDeaf(HasActiveDeafStatusEffect(target));
-    }
-
-    private bool HasActiveDeafStatusEffect(EntityUid target)
-    {
+        var fadeAudio = false;
+        var tinnitus = false;
         if (_statusEffects.TryEffectsWithComp<DeafStatusEffectComponent>(target, out var effects))
         {
             foreach (var effect in effects)
             {
-                if (effect.Comp2.Applied)
-                    return true;
+                if (!effect.Comp2.Applied && effect.Owner != newlyAppliedEffect)
+                    continue;
+
+                fadeAudio |= effect.Comp1.FadeAudio;
+                tinnitus |= effect.Comp1.Tinnitus;
             }
         }
 
-        return false;
+        SetAudioEffects(fadeAudio, tinnitus);
     }
 
     private void ApplyMasterGain()
@@ -157,7 +157,7 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
 
     private void UpdateTinnitusVolume()
     {
-        if (!_isDeaf || _tinnitusStream == null || _masterVolume <= 0f)
+        if (_tinnitusStream == null || _masterVolume <= 0f)
             return;
 
         var compensation = 10f * MathF.Log10(1f / _currentAttenuation);

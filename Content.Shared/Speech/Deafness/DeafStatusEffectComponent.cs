@@ -13,4 +13,16 @@ public sealed partial class DeafStatusEffectComponent : Component
     /// </summary>
     [DataField]
     public bool ShowPopup = true;
+
+    /// <summary>
+    /// Whether deafness fades the local player's audio.
+    /// </summary>
+    [DataField]
+    public bool FadeAudio = true;
+
+    /// <summary>
+    /// Whether deafness plays a local tinnitus sound.
+    /// </summary>
+    [DataField]
+    public bool Tinnitus = true;
 }

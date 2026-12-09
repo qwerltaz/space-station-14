@@ -39,3 +39,5 @@
   components:
   - type: DeafStatusEffect
     showPopup: false
+    fadeAudio: false
+    tinnitus: false
