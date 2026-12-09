@@ -67,10 +67,10 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
         UpdateDeafStatus(args.Target, ent.Owner);
     }
 
-    protected override void OnRemoved(Entity<DeafStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
-    {
-        base.OnRemoved(ent, ref args);
 
+    [SubscribeLocalEvent]
+    private void OnRemoved(Entity<DeafStatusEffectComponent> ent, ref StatusEffectRemovedEvent args)
+    {
         UpdateDeafStatus(args.Target);
     }
 

@@ -4,6 +4,8 @@ using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
 using Content.Shared.Radio.EntitySystems;
 using Content.Shared.Speech.Components;
+using Content.Shared.Speech.Deafness;
+using Content.Shared.StatusEffectNew;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 
@@ -13,6 +15,7 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
 {
     [Dependency] private INetManager _netMan = default!;
     [Dependency] private RadioSystem _radio = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
     public override void Initialize()
     {
@@ -110,7 +113,7 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
             RaiseLocalEvent(parent, ref relayEvent);
         }
 
-        if (!HasComp<DeafComponent>(parent) && TryComp(parent, out ActorComponent? actor))
+        if (!_statusEffects.HasEffectComp<DeafStatusEffectComponent>(parent) && TryComp(parent, out ActorComponent? actor))
             _netMan.ServerSendMessage(args.ChatMsg, actor.PlayerSession.Channel);
     }
 }

@@ -13,7 +13,8 @@ using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.Mind;
 using Content.Shared.Players.RateLimiting;
-using Content.Shared.Speech.Components;
+using Content.Shared.Speech.Deafness;
+using Content.Shared.StatusEffectNew;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -47,7 +48,7 @@ internal sealed partial class ChatManager : IChatManager
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private DiscordChatLink _discordLink = default!;
     [Dependency] private ILogManager _logManager = default!;
-    [Dependency] private ILocalizationManager _localizationManager = default!;
+    private StatusEffectsSystem _statusEffects = default!;
     private SharedChatSystem _chatSystem = default!;
 
 private ISawmill? _sawmill = default!;
@@ -73,6 +74,8 @@ private ISawmill? _sawmill = default!;
         _sawmill = _logManager.GetSawmill("SERVER");
 
         _chatSystem = _entityManager.System<SharedChatSystem>();
+        _statusEffects = _entityManager.System<StatusEffectsSystem>();
+
 
         RegisterRateLimits();
     }
@@ -365,7 +368,7 @@ private ISawmill? _sawmill = default!;
             return true;
         }
 
-        return !_entityManager.HasComponent<DeafComponent>(entity);
+        return !_statusEffects.HasEffectComp<DeafStatusEffectComponent>(entity);
     }
 
     public void ChatMessageToOne(ChatChannel channel, string message, string wrappedMessage, EntityUid source, bool hideChat, INetChannel client, Color? colorOverride = null, bool recordReplay = false, string? audioPath = null, float audioVolume = 0, NetUserId? author = null)
