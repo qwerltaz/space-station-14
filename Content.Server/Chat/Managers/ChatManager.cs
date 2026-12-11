@@ -355,7 +355,7 @@ private ISawmill? _sawmill = default!;
 
     private static bool IsDeafSensitiveChannel(ChatChannel channel)
     {
-        const ChatChannel channels = ChatChannel.Local | ChatChannel.Whisper | ChatChannel.Radio | ChatChannel.Server;
+        const ChatChannel channels = ChatChannel.Local | ChatChannel.Whisper | ChatChannel.Radio;
         return (channel & channels) != 0;
     }
 
