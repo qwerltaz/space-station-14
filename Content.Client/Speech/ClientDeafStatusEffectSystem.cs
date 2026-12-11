@@ -16,8 +16,8 @@ namespace Content.Client.Speech;
 public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSystem
 {
     private const float DeafVolumeMultiplier = 0.02f;
-    private const float FadeDuration = 5f;
-    private const float TinnitusVolume = -32f;
+    private const float FadeDuration = 2.5f;
+    private const float TinnitusInitialVolume = -32f;
     private const string TinnitusSoundPath = "/Audio/Effects/RingtoneNotes/a.ogg";
 
     [Dependency] private IAudioManager _audio = default!;
@@ -99,11 +99,13 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
 
         var targetAttenuation = !deaf
             ? 1f
-            : fadeAudio || tinnitus ? DeafVolumeMultiplier : 0f;
+            : fadeAudio || tinnitus
+                ? DeafVolumeMultiplier
+                : 0f;
 
         if (fadeAudio)
         {
-            if (_isDeaf != deaf || _fadeTargetAttenuation != targetAttenuation || !_fadeAudio)
+            if (_isDeaf != deaf || Math.Abs(_fadeTargetAttenuation - targetAttenuation) > 0.01 || !_fadeAudio)
             {
                 _fadeStartAttenuation = _currentAttenuation;
                 _fadeTargetAttenuation = targetAttenuation;
@@ -166,7 +168,7 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
     {
         var sound = new SoundPathSpecifier(
             TinnitusSoundPath,
-            AudioParams.Default.WithLoop(true).WithVolume(TinnitusVolume).WithPitchScale(2.0f));
+            AudioParams.Default.WithLoop(true).WithVolume(TinnitusInitialVolume).WithPitchScale(4.0f));
         _tinnitusStream = _audioSystem.PlayGlobal(sound, Filter.Local(), false);
     }
 
@@ -182,6 +184,6 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
             return;
 
         var compensation = 10f * MathF.Log10(1f / _currentAttenuation);
-        _audioSystem.SetVolume(_tinnitusStream, TinnitusVolume + 3 * compensation);
+        _audioSystem.SetVolume(_tinnitusStream, TinnitusInitialVolume + 3 * compensation);
     }
 }

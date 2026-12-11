@@ -112,7 +112,6 @@
   - type: MutedStatusEffect
 
 - type: entity
-  abstract: true
   parent: MobStatusEffectDebuff
   id: DeafStatusEffect
   name: deaf
@@ -120,10 +119,6 @@
   - type: DeafStatusEffect
   - type: StatusEffectAlert
     alert: Deaf
-
-- type: entity
-  parent: DeafStatusEffect
-  id: StatusEffectDeaf
 
 # Blurs your vision and makes you randomly fall asleep
 - type: entity

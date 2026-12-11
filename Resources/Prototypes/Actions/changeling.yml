@@ -467,7 +467,7 @@
     - !type:ModifyKnockdown
       probability: 0.5
     - !type:ModifyStatusEffect
-      effectProto: StatusEffectDeaf
+      effectProto: DeafStatusEffect
       time: 15
       type: Add
   - type: InstantAction

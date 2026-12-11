@@ -1,6 +1,7 @@
 using Content.Shared.Flash;
-using Content.Shared.StatusEffectNew;
+using Content.Shared.StatusEffect;
 using Content.Shared.Trigger.Components.Effects;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Trigger.Systems;
 
@@ -8,7 +9,9 @@ public sealed partial class FlashOnTriggerSystem : XOnTriggerSystem<FlashOnTrigg
 {
     [Dependency] private SharedFlashSystem _flash = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
+
+    private static readonly ProtoId<StatusEffectPrototype> DeafStatusEffect = "DeafStatusEffect";
 
     protected override void OnTrigger(Entity<FlashOnTriggerComponent> ent, EntityUid target, ref TriggerEvent args)
     {
@@ -21,7 +24,7 @@ public sealed partial class FlashOnTriggerSystem : XOnTriggerSystem<FlashOnTrigg
 
             foreach (var entity in entitiesInRange)
             {
-                _statusEffects.TryAddStatusEffectDuration(entity, "StatusEffectDeaf", deafDuration);
+                _statusEffects.TryAddStatusEffectDuration(entity, DeafStatusEffect.Id, deafDuration);
             }
         }
 

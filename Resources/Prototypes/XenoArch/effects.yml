@@ -159,15 +159,6 @@
 
 - type: entity
   parent: BaseXenoArtifactEffect
-  id: XenoArtifactDeafening
-  description: Temporarily deafens nearby creatures
-  components:
-  - type: XAEDeafening
-    radius: 8
-    duration: 20
-
-- type: entity
-  parent: BaseXenoArtifactEffect
   id: BaseOneTimeXenoArtifactEffect
   name: one-time-effect
   description: Unknown
@@ -180,6 +171,17 @@
       max: 0
   - type: NameIdentifier
     group: XenoArtifactNode
+
+- type: entity
+  parent: BaseXenoArtifactEffect
+  id: XenoArtifactDeafening
+  description: Temporarily deafens nearby creatures
+  components:
+  - type: XAEDeafening
+    radius: 8
+    duration: 20
+    effectSound: !type:SoundPathSpecifier
+      path: /Audio/Magic/staff_change.ogg
 
 - type: entity
   id: XenoArtifactBecomeLamp
