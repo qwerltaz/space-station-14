@@ -26,4 +26,10 @@ public sealed partial class FlashOnTriggerComponent : BaseXOnTriggerComponent
     /// </summary>
     [DataField, AutoNetworkedField]
     public float Probability = 1.0f;
+
+    /// <summary>
+    /// Optional deafness duration applied to entities in range.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public TimeSpan? DeafDuration;
 }

@@ -33,6 +33,7 @@
     keysIn:
     - timer
     range: 7
+    deafDuration: 15
   - type: EmitSoundOnTrigger
     keysIn:
     - timer
