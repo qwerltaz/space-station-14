@@ -17,7 +17,6 @@
   id: TraitsPhysical
   components:
   - BlackAndWhiteOverlay
-  - Deaf
   - Narcolepsy
   - ImpairedMobility
   # - LegsParalyzed (you get healed)

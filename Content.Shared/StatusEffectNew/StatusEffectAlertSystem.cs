@@ -1,5 +1,6 @@
 using Content.Shared.Alert;
 using Content.Shared.StatusEffectNew.Components;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared.StatusEffectNew;
 
@@ -10,7 +11,7 @@ public sealed partial class StatusEffectAlertSystem : EntitySystem
 {
     [Dependency] private AlertsSystem _alerts = default!;
 
-    [Dependency] private EntityQuery<StatusEffectComponent> _effectQuery = default!;
+    [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
     public override void Initialize()
     {
@@ -23,19 +24,57 @@ public sealed partial class StatusEffectAlertSystem : EntitySystem
 
     private void OnStatusEffectApplied(Entity<StatusEffectAlertComponent> ent, ref StatusEffectAppliedEvent args)
     {
-        if (!_effectQuery.TryComp(ent, out var effectComp))
-            return;
-
-        _alerts.UpdateAlert(args.Target, ent.Comp.Alert, cooldown: ent.Comp.ShowDuration ? effectComp.EndEffectTime : null);
+        RefreshAlert(args.Target, ent.Comp.Alert);
     }
 
     private void OnStatusEffectRemoved(Entity<StatusEffectAlertComponent> ent, ref StatusEffectRemovedEvent args)
     {
-        _alerts.ClearAlert(args.Target, ent.Comp.Alert);
+        RefreshAlert(args.Target, ent.Comp.Alert);
     }
 
     private void OnEndTimeUpdated(Entity<StatusEffectAlertComponent> ent, ref StatusEffectEndTimeUpdatedEvent args)
     {
-        _alerts.UpdateAlert(args.Target, ent.Comp.Alert, cooldown: ent.Comp.ShowDuration ? args.EndTime : null);
+        RefreshAlert(args.Target, ent.Comp.Alert);
+    }
+
+    /// <summary>
+    /// Recomputes the alert from every active status effect that uses the same alert.
+    /// This keeps the alert visible while at least one such effect remains, and only shows
+    /// a duration when all of them are temporary.
+    /// </summary>
+    private void RefreshAlert(EntityUid target, ProtoId<AlertPrototype> alert)
+    {
+        TimeSpan? endTime = null;
+        var showDuration = true;
+        var found = false;
+
+        if (_statusEffects.TryEffectsWithComp<StatusEffectAlertComponent>(target, out var effects))
+        {
+            foreach (var effect in effects)
+            {
+                if (effect.Comp1.Alert != alert)
+                    continue;
+
+                found = true;
+
+                if (!effect.Comp1.ShowDuration || effect.Comp2.EndEffectTime is not { } effectEnd)
+                {
+                    showDuration = false;
+                    endTime = null;
+                    break;
+                }
+
+                if (endTime is null || effectEnd > endTime.Value)
+                    endTime = effectEnd;
+            }
+        }
+
+        if (!found)
+        {
+            _alerts.ClearAlert(target, alert);
+            return;
+        }
+
+        _alerts.UpdateAlert(target, alert, cooldown: showDuration ? endTime : null);
     }
 }
