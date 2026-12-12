@@ -8,7 +8,7 @@ using Robust.Shared.Audio.Components;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;
 
-namespace Content.Client.Speech;
+namespace Content.Client.Speech.EntitySystems;
 
 /// <summary>
 /// Applies the local audio effects of deaf status effects.
@@ -187,7 +187,7 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
     {
         var sound = new SoundPathSpecifier(
             TinnitusSoundPath,
-            AudioParams.Default.WithLoop(true).WithVolume(TinnitusInitialVolume).WithPitchScale(4.0f));
+            AudioParams.Default.WithLoop(true).WithVolume(TinnitusInitialVolume).WithPitchScale(2.0f));
         _tinnitusStream = _audioSystem.PlayGlobal(sound, Filter.Local(), false);
     }
 

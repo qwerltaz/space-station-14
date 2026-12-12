@@ -119,7 +119,7 @@ public sealed partial class ScreechSystem : EntitySystem
 public record struct ScreechEffectAttemptEvent(EntityUid Source, bool Cancelled = false) : IInventoryRelayEvent
 {
 
-    public SlotFlags TargetSlots => SlotFlags.HEAD | SlotFlags.EARS | SlotFlags.EYES;
+    public SlotFlags TargetSlots => SlotFlags.HEAD | SlotFlags.EARS | SlotFlags.EYES | SlotFlags.NECK;
 }
 
 /// <summary>

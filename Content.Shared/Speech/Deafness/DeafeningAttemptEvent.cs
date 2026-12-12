@@ -10,5 +10,5 @@ namespace Content.Shared.Speech.Deafness;
 public record struct DeafeningAttemptEvent(EntityUid Target, EntityUid? Source, bool Cancelled = false)
     : IInventoryRelayEvent
 {
-    public SlotFlags TargetSlots => SlotFlags.HEAD | SlotFlags.EARS | SlotFlags.EYES;
+    public SlotFlags TargetSlots => SlotFlags.HEAD | SlotFlags.EARS | SlotFlags.EYES | SlotFlags.NECK;
 }
