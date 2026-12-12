@@ -1,9 +1,10 @@
-using Content.Shared.Audio;
-using Content.Shared.StatusEffect;
+using Content.Shared.Examine;
+using Content.Shared.Random.Helpers;
+using Content.Shared.Speech.Deafness;
 using Content.Shared.Xenoarchaeology.Artifact.XAE.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
-using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 
 namespace Content.Shared.Xenoarchaeology.Artifact.XAE;
 
@@ -13,11 +14,11 @@ namespace Content.Shared.Xenoarchaeology.Artifact.XAE;
 public sealed partial class XAEDeafeningSystem : BaseXAESystem<XAEDeafeningComponent>
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private StatusEffectNew.StatusEffectsSystem _statusEffects = default!;
+    [Dependency] private DeafStatusEffectSystem _deafness = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
-
-    private static readonly ProtoId<StatusEffectPrototype> DeafStatusEffect = "DeafStatusEffect";
 
     protected override void OnActivated(Entity<XAEDeafeningComponent> ent, ref XenoArtifactNodeActivatedEvent args)
     {
@@ -25,7 +26,13 @@ public sealed partial class XAEDeafeningSystem : BaseXAESystem<XAEDeafeningCompo
 
         foreach (var target in entitiesInRange)
         {
-            _statusEffects.TryAddStatusEffectDuration(target, DeafStatusEffect.Id, ent.Comp.Duration);
+            if (!SharedRandomExtensions.PredictedProb(_timing, ent.Comp.Probability, GetNetEntity(target)))
+                continue;
+
+            if (!_examine.InRangeUnOccluded(target, args.Artifact.Owner, ent.Comp.Radius))
+                continue;
+
+            _deafness.TryAddDeafness(target, ent.Comp.Duration, args.Artifact);
         }
 
         if (_net.IsServer)

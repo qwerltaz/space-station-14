@@ -29,6 +29,7 @@ using Content.Shared.Radio;
 using Content.Shared.Screech;
 using Content.Shared.Slippery;
 using Content.Shared.Speech;
+using Content.Shared.Speech.Deafness;
 using Content.Shared.Standing;
 using Content.Shared.Stealth;
 using Content.Shared.Strip.Components;
@@ -92,6 +93,7 @@ public partial class InventorySystem
         SubscribeLocalEvent<InventoryComponent, GetMindShieldStatusEvent>(RefRelayInventoryEvent, after: [typeof(SharedSubdermalImplantSystem)]); // ordering so that things like mindshield-flipping hats can be done
         SubscribeLocalEvent<InventoryComponent, BeforeHeatExchangeEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, ScreechEffectAttemptEvent>(RefRelayInventoryEvent);
+        SubscribeLocalEvent<InventoryComponent, DeafeningAttemptEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, RefreshNightVisionEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, GluedEffectAttemptEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, LubedEffectAttemptEvent>(RefRelayInventoryEvent);
