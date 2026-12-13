@@ -20,5 +20,6 @@
 
 - files:
   - "lip_whistle_1.ogg"
-  copyright: "User moviemusicman on pixabay.com. Modified by qwerltaz (GitHub)."
+  license: "Custom"
+  copyright: "Made by moviemusicman on pixabay.com, licensed under the Pixabay Content License. Modified by qwerltaz."
   source: "https://pixabay.com/sound-effects/people-whistle-from-lips-77154/"
