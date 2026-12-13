@@ -64,4 +64,23 @@ public sealed class DeafeningProtectionTest : GameTest
             });
         }
     }
+
+    [Test]
+    public async Task CyborgsCannotBeDeafened()
+    {
+        var server = Pair.Server;
+        var testMap = await Pair.CreateTestMap();
+        var coordinates = testMap.GridCoords;
+
+        await server.WaitAssertion(() =>
+        {
+            var borg = SSpawnAtPosition("BorgChassisSelectable", coordinates);
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(_sDeafness.TryAddDeafness(borg, TimeSpan.FromSeconds(10)), Is.False, "Cyborg was deafened.");
+                Assert.That(_sStatus.HasEffectComp<DeafStatusEffectComponent>(borg), Is.False, "Cyborg has the deaf status effect.");
+            });
+        });
+    }
 }

@@ -42,6 +42,9 @@
   name: trait-deaf-name
   description: trait-deaf-desc
   category: Disabilities
+  blacklist:
+    components:
+      - BorgChassis
   specials:
   - !type:ApplyStatusEffectSpecial
     statusEffects:

@@ -116,6 +116,10 @@
   id: DeafStatusEffect
   name: deaf
   components:
+  - type: StatusEffect
+    blacklist:
+      components:
+      - BorgChassis
   - type: DeafStatusEffect
   - type: StatusEffectAlert
     alert: Deaf
