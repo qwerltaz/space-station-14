@@ -20,6 +20,6 @@ public sealed partial class XAEDeafeningComponent : Component
     [DataField]
     public float Probability = 1f;
 
-    [DataField(required: true)]
+    [DataField]
     public SoundPathSpecifier EffectSound = new("/Audio/Magic/staff_change.ogg");
 }

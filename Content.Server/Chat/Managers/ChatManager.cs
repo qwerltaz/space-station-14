@@ -76,7 +76,6 @@ private ISawmill? _sawmill = default!;
         _chatSystem = _entityManager.System<SharedChatSystem>();
         _statusEffects = _entityManager.System<StatusEffectsSystem>();
 
-
         RegisterRateLimits();
     }
 

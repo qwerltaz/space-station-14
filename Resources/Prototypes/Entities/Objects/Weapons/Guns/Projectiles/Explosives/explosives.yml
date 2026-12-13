@@ -91,6 +91,7 @@
     - state: grenade
   - type: FlashOnTrigger
     range: 7
+    deafDuration: 10
   - type: SpawnOnTrigger
     proto: GrenadeFlashEffect
   - type: DeleteOnTrigger
