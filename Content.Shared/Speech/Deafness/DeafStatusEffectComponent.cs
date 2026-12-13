@@ -15,7 +15,7 @@ public sealed partial class DeafStatusEffectComponent : Component
     public bool ShowPopup = true;
 
     /// <summary>
-    /// Whether deafness fades the local player's audio.
+    /// Whether the deafness tinnitus sound fades in and out, instead of starting and stopping instantly.
     /// </summary>
     [DataField]
     public bool FadeAudio = true;
