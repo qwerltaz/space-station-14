@@ -3,7 +3,6 @@ using Content.Shared.Inventory.Events;
 using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
 using Content.Shared.Radio.EntitySystems;
-using Content.Shared.Speech.Components;
 using Content.Shared.Speech.Deafness;
 using Content.Shared.StatusEffectNew;
 using Robust.Shared.Network;
