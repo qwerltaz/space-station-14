@@ -282,19 +282,20 @@ public abstract partial class SharedStrippableSystem : EntitySystem
     /// <summary>
     ///     Begins a DoAfter to remove the item from the target's inventory and insert it in the user's active hand.
     /// </summary>
-    private void StartStripRemoveInventory(
+    /// <returns>True if the strip DoAfter was started.</returns>
+    private bool StartStripRemoveInventory(
         EntityUid user,
         EntityUid target,
         EntityUid item,
         string slot)
     {
         if (!CanStripRemoveInventory(user, target, item, slot))
-            return;
+            return false;
 
         if (!_inventorySystem.TryGetSlot(target, slot, out var slotDef))
         {
             Log.Error($"{ToPrettyString(user)} attempted to take an item from a non-existent inventory slot ({slot}) on {ToPrettyString(target)}");
-            return;
+            return false;
         }
 
         var (time, stealth) = GetStripTimeModifiers(user, target, item, slotDef.StripTime);
@@ -327,6 +328,9 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         _interactionSystem.DoContactInteraction(user, item);
 
+        var attemptEv = new StripItemAttemptEvent(user, item, slot, false);
+        RaiseLocalEvent(target, ref attemptEv);
+
         var doAfterArgs = new DoAfterArgs(EntityManager, user, time, new StrippableDoAfterEvent(false, true, slot), user, target, item)
         {
             Hidden = stealth,
@@ -338,7 +342,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
             DuplicateCondition = DuplicateConditions.SameTool
         };
 
-        _doAfterSystem.TryStartDoAfter(doAfterArgs);
+        return _doAfterSystem.TryStartDoAfter(doAfterArgs);
     }
 
     /// <summary>
@@ -514,7 +518,8 @@ public abstract partial class SharedStrippableSystem : EntitySystem
     /// <summary>
     ///     Begins a DoAfter to remove the item from the target's hand and insert it in the user's active hand.
     /// </summary>
-    private void StartStripRemoveHand(
+    /// <returns>True if the strip DoAfter was started.</returns>
+    private bool StartStripRemoveHand(
         Entity<HandsComponent?> user,
         Entity<HandsComponent?> target,
         EntityUid item,
@@ -524,10 +529,10 @@ public abstract partial class SharedStrippableSystem : EntitySystem
         if (!Resolve(user, ref user.Comp) ||
             !Resolve(target, ref target.Comp) ||
             !Resolve(target, ref targetStrippable))
-            return;
+            return false;
 
         if (!CanStripRemoveHand(user, target, item, handName))
-            return;
+            return false;
 
         var (time, stealth) = GetStripTimeModifiers(user, target, null, targetStrippable.HandStripDelay);
 
@@ -546,6 +551,9 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         _interactionSystem.DoContactInteraction(user, item);
 
+        var attemptEv = new StripItemAttemptEvent(user, item, handName, true);
+        RaiseLocalEvent(target, ref attemptEv);
+
         var doAfterArgs = new DoAfterArgs(EntityManager, user, time, new StrippableDoAfterEvent(false, false, handName), user, target, item)
         {
             Hidden = stealth,
@@ -557,7 +565,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
             DuplicateCondition = DuplicateConditions.SameTool
         };
 
-        _doAfterSystem.TryStartDoAfter(doAfterArgs);
+        return _doAfterSystem.TryStartDoAfter(doAfterArgs);
     }
 
     /// <summary>
@@ -586,6 +594,40 @@ public abstract partial class SharedStrippableSystem : EntitySystem
         _adminLogger.Add(LogType.Stripping, impact, $"{ToPrettyString(user):actor} has stripped the item {ToPrettyString(item):item} from {ToPrettyString(target):target}'s hands");
 
         // Hand update will trigger strippable update.
+    }
+
+    /// <summary>
+    ///     Attempts to start removing an item from the target's inventory slot or hand.
+    ///     Used by NPC HTN stealing actions.
+    /// </summary>
+    /// <param name="user">The entity doing the stripping.</param>
+    /// <param name="target">The entity to strip the item from.</param>
+    /// <param name="slotOrHandName">The name of the inventory slot or hand.</param>
+    /// <param name="isHand">True if stripping from a hand, false if from an inventory slot.</param>
+    /// <returns>True if the strip DoAfter was started.</returns>
+    public bool TryStartStripRemove(EntityUid user, EntityUid target, string slotOrHandName, bool isHand)
+    {
+        if (!TryComp<StrippableComponent>(target, out var strip))
+            return false;
+
+        if (isHand)
+        {
+            if (!TryComp<HandsComponent>(user, out var userHands))
+                return false;
+
+            if (!_handsSystem.TryGetHeldItem(target, slotOrHandName, out var held))
+                return false;
+
+            return StartStripRemoveHand((user, userHands), (target, null), held.Value, slotOrHandName, strip);
+        }
+
+        if (!TryComp<HandsComponent>(user, out _))
+            return false;
+
+        if (!_inventorySystem.TryGetSlotEntity(target, slotOrHandName, out var item))
+            return false;
+
+        return StartStripRemoveInventory(user, target, item.Value, slotOrHandName);
     }
 
     private void OnStrippableDoAfterRunning(Entity<HandsComponent> entity, ref DoAfterAttemptEvent<StrippableDoAfterEvent> ev)
