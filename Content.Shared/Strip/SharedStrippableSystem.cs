@@ -615,7 +615,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
             if (!TryComp<HandsComponent>(user, out var userHands))
                 return false;
 
-            if (!_handsSystem.TryGetHeldItem(target, slotOrHandName, out var held))
+            if (!_handsSystem.TryGetHeldItem(target, slotOrHandName, out var held, hideVirtualItems: true))
                 return false;
 
             return StartStripRemoveHand((user, userHands), (target, null), held.Value, slotOrHandName, strip);

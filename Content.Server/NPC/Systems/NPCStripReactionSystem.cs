@@ -6,7 +6,7 @@ namespace Content.Server.NPC.Systems;
 
 /// <summary>
 /// Makes an NPC stop and instantly replan into default behavior (usually idle walk)
-/// when someone tries to strip an item from its inventory.
+/// when someone tries to strip an item from its hands or inventory.
 /// </summary>
 public sealed partial class NPCStripReactionSystem : EntitySystem
 {
