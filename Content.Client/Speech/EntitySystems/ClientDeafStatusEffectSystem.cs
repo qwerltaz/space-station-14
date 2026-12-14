@@ -16,7 +16,8 @@ namespace Content.Client.Speech.EntitySystems;
 /// </summary>
 public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSystem
 {
-    private const float DeafVolumeMultiplier = 0.03f;
+    private const float DeafVolumeMultiplier = 0.4f;
+    private const float DeafLowpassAmount = 0.6f;
     private const float FadeDuration = 5f;
     private const float TinnitusInitialVolume = -10f;
     private const string TinnitusSoundPath = "/Audio/Effects/RingtoneNotes/a.ogg";
@@ -98,6 +99,8 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
         _fadeTinnitus = fadeTinnitus;
         _attenuation = targetAttenuation;
 
+        _audio.SetMasterLowpass(deaf && _attenuation > 0f ? DeafLowpassAmount : 0f);
+
         if (tinnitus)
         {
             if (_tinnitusStream is null)
@@ -176,6 +179,8 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
             TinnitusSoundPath,
             AudioParams.Default.WithLoop(true).WithVolume(TinnitusInitialVolume).WithPitchScale(2.0f));
         _tinnitusStream = _audioSystem.PlayGlobal(sound, Filter.Local(), false);
+        _tinnitusStream?.Comp.IgnoreMasterLowpass = true;
+
         _tinnitusFade = _fadeTinnitus ? 0f : 1f;
         UpdateTinnitusVolume();
     }
@@ -194,7 +199,6 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
             return;
 
         var step = frameTime / FadeDuration;
-        Logger.Debug($"tinnitus fade: {_tinnitusFade}");
         if (_tinnitusFade < _tinnitusFadeTarget)
             _tinnitusFade = MathF.Min(_tinnitusFadeTarget, _tinnitusFade + step);
         else
