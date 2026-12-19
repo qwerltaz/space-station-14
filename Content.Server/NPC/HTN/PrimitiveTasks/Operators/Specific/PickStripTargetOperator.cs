@@ -123,24 +123,26 @@ public sealed partial class PickStripTargetOperator : HTNOperator
             }
         }
 
-        if (_inventory.TryGetContainerSlotEnumerator(target, out var enumerator))
+        var inventoryEntities = _inventory.GetHandOrInventoryEntities(target);
+        inventoryEntities = inventoryEntities.Shuffle();
+        foreach (var inventoryEntity in inventoryEntities)
         {
-            while (enumerator.MoveNext(out var containerSlot))
-            {
-                if (containerSlot.ContainedEntity is not { Valid: true } item)
-                    continue;
+            if (!_inventory.TryGetContainingSlot(inventoryEntity, out var slotDefinition)
+                || !_inventory.TryGetSlotContainer(target, slotDefinition.Name, out var containerSlot, out _))
+                continue;
 
-                // Skip virtual items (e.g. cuffs) since they can't be stripped normally.
-                if (_entManager.HasComponent<VirtualItemComponent>(item))
-                    continue;
+            if (containerSlot.ContainedEntity is not { Valid: true } item)
+                continue;
 
-                if (!_container.CanRemove(item, containerSlot))
-                    continue;
+            if (_entManager.HasComponent<VirtualItemComponent>(item))
+                continue;
 
-                slot = containerSlot.ID;
-                isHand = false;
-                return true;
-            }
+            if (!_container.CanRemove(item, containerSlot))
+                continue;
+
+            slot = containerSlot.ID;
+            isHand = false;
+            return true;
         }
 
         slot = string.Empty;
