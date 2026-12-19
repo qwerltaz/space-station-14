@@ -6,8 +6,7 @@ namespace Content.Server.NPC.HTN.PrimitiveTasks.Operators.Specific;
 
 /// <summary>
 /// Starts a strip DoAfter to take an item from the target's hand or inventory slot,
-/// then tracks the DoAfter until it finishes or is cancelled. Mirrors the DoAfter
-/// tracking pattern used by <see cref="Interactions.InteractWithOperator"/>.
+/// then tracks the DoAfter until it finishes or is canceled.
 /// </summary>
 public sealed partial class StripItemOperator : HTNOperator
 {
@@ -20,21 +19,21 @@ public sealed partial class StripItemOperator : HTNOperator
     /// Blackboard key containing the mob to strip.
     /// </summary>
     [DataField]
-    public string TargetKey = "StripTarget";
+    public string TargetKey = NPCBlackboard.StripTarget;
 
     /// <summary>
     /// Blackboard key containing the inventory slot or hand name to strip from.
     /// </summary>
     [DataField]
-    public string SlotKey = "StripSlot";
+    public string SlotKey = NPCBlackboard.StripSlot;
 
     /// <summary>
-    /// Blackboard key (bool) for whether the strip target is a hand rather than an inventory slot.
+    /// Blackboard key for whether the strip target is a hand rather than an inventory slot.
     /// </summary>
     [DataField]
-    public string HandKey = "StripIsHand";
+    public string HandKey = NPCBlackboard.StripIsHand;
 
-    private string CurrentDoAfter = "CurrentStripDoAfter";
+    private const string CurrentDoAfter = "CurrentStripDoAfter";
 
     // Ensure that CurrentDoAfter doesn't exist as we enter this operator,
     // the code currently relies on the result of a TryGetValue.
@@ -64,16 +63,16 @@ public sealed partial class StripItemOperator : HTNOperator
             };
         }
 
-        if (!blackboard.TryGetValue<EntityUid>(TargetKey, out var target, _entManager) ||
-            !blackboard.TryGetValue<string>(SlotKey, out var slot, _entManager) ||
-            !blackboard.TryGetValue<bool>(HandKey, out var isHand, _entManager))
+        if (!blackboard.TryGetValue<EntityUid>(TargetKey, out var target, _entManager)
+            || !blackboard.TryGetValue<string>(SlotKey, out var slot, _entManager)
+            || !blackboard.TryGetValue<bool>(HandKey, out var isHand, _entManager))
         {
             return HTNOperatorStatus.Failed;
         }
 
-        if (_entManager.Deleted(target) ||
-            !_entManager.TryGetComponent<TransformComponent>(target, out var targetXform) ||
-            !_interactionSystem.InRangeUnobstructed(owner, target, SharedInteractionSystem.InteractionRange))
+        if (_entManager.Deleted(target)
+            || !_entManager.TryGetComponent<TransformComponent>(target, out var targetXform)
+            || !_interactionSystem.InRangeUnobstructed(owner, target, SharedInteractionSystem.InteractionRange))
         {
             return HTNOperatorStatus.Failed;
         }

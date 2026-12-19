@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.NPC.Pathfinding;
@@ -15,8 +16,7 @@ namespace Content.Server.NPC.HTN.PrimitiveTasks.Operators.Specific;
 
 /// <summary>
 /// Picks a nearby alive, non-friendly mob that has an item in an
-/// inventory slot or a hand and stores the target, slot / hand name, and a path to it
-/// on the blackboard for <see cref="StripItemOperator"/> to use.
+/// inventory slot or a hand and stores the target, slot/hand, and a path to it.
 /// </summary>
 public sealed partial class PickStripTargetOperator : HTNOperator
 {
@@ -39,19 +39,19 @@ public sealed partial class PickStripTargetOperator : HTNOperator
     /// Blackboard key for the mob to strip.
     /// </summary>
     [DataField]
-    public string TargetKey = "StripTarget";
+    public string TargetKey = NPCBlackboard.StripTarget;
 
     /// <summary>
     /// Blackboard key for the inventory slot or hand name to strip from.
     /// </summary>
     [DataField]
-    public string SlotKey = "StripSlot";
+    public string SlotKey = NPCBlackboard.StripSlot;
 
     /// <summary>
     /// Blackboard key for whether the strip target is a hand rather than an inventory slot.
     /// </summary>
     [DataField]
-    public string HandKey = "StripIsHand";
+    public string HandKey = NPCBlackboard.StripIsHand;
 
     /// <summary>
     /// Blackboard key for the entity coordinates to move to.
@@ -104,12 +104,11 @@ public sealed partial class PickStripTargetOperator : HTNOperator
 
     /// <summary>
     /// Checks whether the target has something in a hand or inventory slot that can be stripped.
-    /// Note: reachability is intentionally not checked here since the NPC may still be moving
-    /// towards the target; <see cref="StripItemOperator"/> validates range when it starts the strip.
+    /// Reachability is intentionally not checked here since the NPC may still be moving
+    /// towards the target. <see cref="StripItemOperator"/> validates range when it starts the strip.
     /// </summary>
     private bool TryFindStealable(EntityUid target, out string slot, out bool isHand)
     {
-        // Prefer held items first since those are the most obvious "grab".
         if (_entManager.TryGetComponent<HandsComponent>(target, out var hands))
         {
             foreach (var (handName, _) in hands.Hands)

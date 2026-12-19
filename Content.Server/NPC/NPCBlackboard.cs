@@ -327,6 +327,10 @@ public sealed partial class NPCBlackboard : IEnumerable<KeyValuePair<string, obj
     public const string RotateSpeed = "RotateSpeed";
     public const string UtilityTarget = "UtilityTarget";
 
+    public const string StripTarget = "StripTarget";
+    public const string StripSlot = "StripSlot";
+    public const string StripIsHand = "StripIsHand";
+
     private const string VisionRadius = "VisionRadius";
     private const string AggroVisionRadius = "AggroVisionRadius";
 
