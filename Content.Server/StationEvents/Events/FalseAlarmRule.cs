@@ -3,32 +3,35 @@ using Content.Server.StationEvents.Components;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.StationEvents.Components;
 using Content.Shared.StationEvents.Events;
-using JetBrains.Annotations;
 using Robust.Shared.Random;
 
 namespace Content.Server.StationEvents.Events;
 
 /// <summary>
-/// Handler for events that mimic another event with a false announcement.
+/// Mimics another event with a false announcement.
 /// </summary>
-/// <seealso cref="FalseAlarmRuleComponent"/>
-[UsedImplicitly]
 public sealed partial class FalseAlarmRule : StationEventSystem<FalseAlarmRuleComponent>
 {
     [Dependency] private EventManagerSystem _event = default!;
 
-    protected override void Started(Entity<FalseAlarmRuleComponent, GameRuleComponent> ent, ref GameRuleStartedEvent args)
+    protected override void Added(Entity<FalseAlarmRuleComponent, GameRuleComponent> ent, ref GameRuleAddedEvent args)
     {
-        if (!TryComp<StationEventComponent>(ent, out var stationEvent))
-            return;
+        var candidates = _event.AllEvents().Where(p => p.Value.StartAnnouncement is not null);
+        if (ent.Comp1.Whitelist.Count > 0)
+            candidates = candidates.Where(p => ent.Comp1.Whitelist.Contains(p.Key.ID));
 
-        var allEv = _event.AllEvents().Select(p => p.Value).ToList();
-        var picked = RobustRandom.Pick(allEv);
+        var candidatesList = candidates.Select(p => p.Value).ToList();
 
-        stationEvent.StartAnnouncement = picked.StartAnnouncement;
-        stationEvent.StartAudio = picked.StartAudio;
-        stationEvent.StartAnnouncementColor = picked.StartAnnouncementColor;
+        if (candidatesList.Count > 0
+            && TryComp<StationEventComponent>(ent, out var stationEvent))
+        {
+            var picked = RobustRandom.Pick(candidatesList);
 
-        base.Started(ent, ref args);
+            stationEvent.StartAnnouncement = picked.StartAnnouncement;
+            stationEvent.StartAudio = picked.StartAudio;
+            stationEvent.StartAnnouncementColor = picked.StartAnnouncementColor;
+        }
+
+        base.Added(ent, ref args);
     }
 }
