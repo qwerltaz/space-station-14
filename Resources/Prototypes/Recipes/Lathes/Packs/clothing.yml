@@ -1,11 +1,6 @@
 ## Static
 
 - type: latheRecipePack
-  id: ClothingCustom
-  recipes:
-  - ClothingUniformCustom
-
-- type: latheRecipePack
   id: ClothingCivilian
   recipes:
   - ClothingUniformJumpsuitColorGrey

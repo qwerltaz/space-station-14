@@ -131,8 +131,13 @@ namespace Content.Server.Lathe
         {
             if (args.Storage != uid)
                 return;
+
             var materialWhitelist = new List<ProtoId<MaterialPrototype>>();
             var recipes = GetAvailableRecipes(uid, component, true);
+
+            if (TryComp<UniformPrinterComponent>(uid, out var uniformPrinter))
+                recipes.Add(uniformPrinter.CustomUniformRecipe);
+
             foreach (var id in recipes)
             {
                 if (!ProtoMan.Resolve(id, out var proto))
@@ -434,6 +439,10 @@ namespace Content.Server.Lathe
 
         protected override bool HasRecipe(EntityUid uid, LatheRecipePrototype recipe, LatheComponent component)
         {
+            if (TryComp<UniformPrinterComponent>(uid, out var uniformPrinter)
+                && recipe.ID == uniformPrinter.CustomUniformRecipe)
+                return true;
+
             return GetAvailableRecipes(uid, component).Contains(recipe.ID);
         }
 
@@ -547,8 +556,9 @@ namespace Content.Server.Lathe
         {
             if (ProtoMan.TryIndex(args.ID, out LatheRecipePrototype? recipe))
             {
-                var isCustomUniform = TryComp<UniformPrinterComponent>(uid, out var uniformPrinter) &&
-                                      recipe.ID == uniformPrinter.CustomUniformRecipe;
+                // Custom uniforms must be queued through UniformPrinterPrintMessage so their settings are validated.
+                var isCustomUniform = TryComp<UniformPrinterComponent>(uid, out var uniformPrinter)
+                                      && recipe.ID == uniformPrinter.CustomUniformRecipe;
                 if (!isCustomUniform && TryAddToQueue(uid, recipe, args.Quantity, component))
                 {
                     _adminLogger.Add(LogType.Action,

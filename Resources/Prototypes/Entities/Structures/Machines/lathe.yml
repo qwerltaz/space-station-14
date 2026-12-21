@@ -516,7 +516,6 @@
     staticPacks:
     - TowelsStatic
     - ClothingCivilian
-    - ClothingCustom
     - ClothingCargo
     - ClothingCommand
     - ClothingDresses

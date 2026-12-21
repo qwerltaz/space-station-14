@@ -23,7 +23,7 @@ public sealed partial class UniformPrinterComponent : Component
     /// Saved outfits, indexed by UI slot.
     /// </summary>
     [DataField]
-    public List<UniformPrinterSavedOutfit> OutfitSaves = [new(), new(), new()];
+    public List<UniformPrinterSavedOutfit> OutfitSaves = new() { new(), new(), new() };
 }
 
 [DataDefinition]

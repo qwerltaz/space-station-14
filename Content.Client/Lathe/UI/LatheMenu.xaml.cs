@@ -338,10 +338,6 @@ public sealed partial class LatheMenu : FancyWindow
             if (!_prototypeManager.Resolve(recipe, out var proto))
                 continue;
 
-            if (_entityManager.TryGetComponent(Entity, out UniformPrinterComponent? uniformPrinter)
-                && recipe == uniformPrinter.CustomUniformRecipe)
-                continue;
-
             // Category filtering
             if (CurrentCategory != null)
             {
