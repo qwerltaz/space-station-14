@@ -40,8 +40,20 @@ public sealed partial class GreytideVirusRule : StationEventSystem<GreytideVirus
         virusComp.Severity ??= virusComp.SeverityRange.Next(_random);
         virusComp.Severity = Math.Min(virusComp.Severity.Value, virusComp.AccessGroups.Count);
 
-        stationEvent.StartAnnouncement = Loc.GetString("station-event-greytide-virus-start-announcement", ("severity", virusComp.Severity.Value));
+        FormatVirusAnnouncement(ent.Owner, virusComp);
+
         base.Added(ent, ref args);
+    }
+
+    public void FormatVirusAnnouncement(Entity<StationEventComponent?> stationEvent,
+        GreytideVirusRuleComponent virusComp)
+    {
+        if (!Resolve(stationEvent, ref stationEvent.Comp)
+            || stationEvent.Comp.StartAnnouncement is not { } announcement)
+            return;
+
+        var severity = virusComp.Severity ?? virusComp.SeverityRange.Next(_random);
+        stationEvent.Comp.StartAnnouncement = Loc.GetString(announcement, ("severity", severity));
     }
     protected override void Started(Entity<GreytideVirusRuleComponent, GameRuleComponent> ent, ref GameRuleStartedEvent args)
     {

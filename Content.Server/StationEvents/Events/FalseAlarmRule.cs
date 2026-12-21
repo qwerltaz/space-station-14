@@ -15,6 +15,7 @@ public sealed partial class FalseAlarmRule : StationEventSystem<FalseAlarmRuleCo
 {
     [Dependency] private EventManagerSystem _event = default!;
     [Dependency] private VentHordeSystem _horde = default!;
+    [Dependency] private GreytideVirusRule _greytide = default!;
     [Dependency] private IComponentFactory _componentFactory = default!;
 
     protected override void Added(Entity<FalseAlarmRuleComponent, GameRuleComponent> ent, ref GameRuleAddedEvent args)
@@ -38,12 +39,13 @@ public sealed partial class FalseAlarmRule : StationEventSystem<FalseAlarmRuleCo
         stationEvent.StartAudio = source.StartAudio;
         stationEvent.StartAnnouncementColor = source.StartAnnouncementColor;
 
-        // Make the fake announcement point at a real location instead of showing the raw parameter.
-        if (prototype.HasComp<VentHordeRuleComponent>(_componentFactory)
-            && _horde.ChooseVent() is { } vent)
-        {
+        // Event-specific announcement work.
+
+        if (prototype.HasComp<VentHordeRuleComponent>(_componentFactory) && _horde.ChooseVent() is { } vent)
             _horde.FormatHordeAnnouncement(vent, ent.Owner);
-        }
+
+        if (prototype.TryComp<GreytideVirusRuleComponent>(out var virusComp, _componentFactory))
+            _greytide.FormatVirusAnnouncement(ent.Owner, virusComp);
 
         base.Added(ent, ref args);
     }

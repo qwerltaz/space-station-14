@@ -684,6 +684,7 @@
   parent: BaseStationEventShortDelay
   components:
   - type: StationEvent
+    startAnnouncement: station-event-greytide-virus-start-announcement
     startAudio:
       path: /Audio/Announcements/attention.ogg
     weight: 5
