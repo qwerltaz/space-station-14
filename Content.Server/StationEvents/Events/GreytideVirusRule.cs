@@ -31,7 +31,7 @@ public sealed partial class GreytideVirusRule : StationEventSystem<GreytideVirus
 
     protected override void Added(Entity<GreytideVirusRuleComponent, GameRuleComponent> ent, ref GameRuleAddedEvent args)
     {
-        if (!TryComp<StationEventComponent>(ent, out var stationEvent))
+        if (!HasComp<StationEventComponent>(ent))
             return;
 
         var virusComp = ent.Comp1;

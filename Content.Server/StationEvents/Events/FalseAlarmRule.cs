@@ -16,6 +16,10 @@ public sealed partial class FalseAlarmRule : StationEventSystem<FalseAlarmRuleCo
     [Dependency] private EventManagerSystem _event = default!;
     [Dependency] private VentHordeSystem _horde = default!;
     [Dependency] private GreytideVirusRule _greytide = default!;
+    [Dependency] private BreakerFlipRule _breakerFlip = default!;
+    [Dependency] private BluespaceArtifactRule _bluespaceArtifact = default!;
+    [Dependency] private AnomalySpawnRule _anomalySpawn = default!;
+    [Dependency] private CargoGiftsRule _cargoGifts = default!;
     [Dependency] private IComponentFactory _componentFactory = default!;
 
     protected override void Added(Entity<FalseAlarmRuleComponent, GameRuleComponent> ent, ref GameRuleAddedEvent args)
@@ -46,6 +50,18 @@ public sealed partial class FalseAlarmRule : StationEventSystem<FalseAlarmRuleCo
 
         if (prototype.TryComp<GreytideVirusRuleComponent>(out var virusComp, _componentFactory))
             _greytide.FormatVirusAnnouncement(ent.Owner, virusComp);
+
+        if (prototype.HasComp<BreakerFlipRuleComponent>(_componentFactory))
+            _breakerFlip.FormatBreakerFlipAnnouncement(ent.Owner);
+
+        if (prototype.TryComp<BluespaceArtifactRuleComponent>(out var artifactComp, _componentFactory))
+            _bluespaceArtifact.FormatBluespaceArtifactAnnouncement(ent.Owner, artifactComp);
+
+        if (prototype.HasComp<AnomalySpawnRuleComponent>(_componentFactory))
+            _anomalySpawn.FormatAnomalySpawnAnnouncement(ent.Owner);
+
+        if (prototype.TryComp<CargoGiftsRuleComponent>(out var giftsComp, _componentFactory))
+            _cargoGifts.FormatCargoGiftsAnnouncement(ent.Owner, giftsComp);
 
         base.Added(ent, ref args);
     }
