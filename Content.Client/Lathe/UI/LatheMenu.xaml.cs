@@ -33,8 +33,13 @@ public sealed partial class LatheMenu : FancyWindow
     private UniformBottomStyle _bottomStyle = UniformBottomStyle.Pants;
     private UniformPattern _topPattern;
     private EntityUid? _previewEntity;
-    private readonly EntityUid?[] _savedOutfitPreviewEntities = new EntityUid?[3];
-    private readonly UniformPrinterSettings?[] _savedUniformOutfits = new UniformPrinterSettings?[3];
+    private readonly SpriteView[] _savedOutfitPreviews;
+    private readonly Button[] _outfitSaveButtons;
+    private readonly Button[] _outfitLoadButtons;
+    private readonly EntityUid?[] _savedOutfitPreviewEntities =
+        new EntityUid?[UniformPrinterComponent.OutfitSaveSlotCount];
+    private readonly UniformPrinterSettings?[] _savedUniformOutfits =
+        new UniformPrinterSettings?[UniformPrinterComponent.OutfitSaveSlotCount];
     private bool _updatingUniformSettings;
 
     public List<ProtoId<LatheRecipePrototype>> Recipes = new();
@@ -59,6 +64,10 @@ public sealed partial class LatheMenu : FancyWindow
         _spriteSystem = _entityManager.System<SpriteSystem>();
         _lathe = _entityManager.System<LatheSystem>();
         _materialStorage = _entityManager.System<MaterialStorageSystem>();
+
+        _savedOutfitPreviews = [OutfitSave1Preview, OutfitSave2Preview, OutfitSave3Preview];
+        _outfitSaveButtons = [OutfitSave1Button, OutfitSave2Button, OutfitSave3Button];
+        _outfitLoadButtons = [OutfitLoad1Button, OutfitLoad2Button, OutfitLoad3Button];
 
         SearchBar.OnTextChanged += _ =>
         {
@@ -104,12 +113,12 @@ public sealed partial class LatheMenu : FancyWindow
         TopPatternColorSelector.OnColorChanged += _ => OnUniformColorChanged();
         BottomColorSelector.OnColorChanged += _ => OnUniformColorChanged();
         PrintCustomUniformButton.OnPressed += _ => CustomUniformPrintAction?.Invoke(GetUniformSettings());
-        OutfitSave1Button.OnPressed += _ => SaveUniformOutfitAction?.Invoke(0, GetUniformSettings());
-        OutfitSave2Button.OnPressed += _ => SaveUniformOutfitAction?.Invoke(1, GetUniformSettings());
-        OutfitSave3Button.OnPressed += _ => SaveUniformOutfitAction?.Invoke(2, GetUniformSettings());
-        OutfitLoad1Button.OnPressed += _ => LoadUniformOutfit(0);
-        OutfitLoad2Button.OnPressed += _ => LoadUniformOutfit(1);
-        OutfitLoad3Button.OnPressed += _ => LoadUniformOutfit(2);
+        for (var slot = 0; slot < _outfitSaveButtons.Length; slot++)
+        {
+            var saveSlot = slot;
+            _outfitSaveButtons[slot].OnPressed += _ => SaveUniformOutfitAction?.Invoke(saveSlot, GetUniformSettings());
+            _outfitLoadButtons[slot].OnPressed += _ => LoadUniformOutfit(saveSlot);
+        }
 
         ModeTabs.SetTabTitle(0, Loc.GetString("lathe-menu-uniform-mode-recipes"));
         ModeTabs.SetTabTitle(1, Loc.GetString("lathe-menu-uniform-mode-customize"));
@@ -225,7 +234,7 @@ public sealed partial class LatheMenu : FancyWindow
     {
         for (var slot = 0; slot < _savedUniformOutfits.Length; slot++)
         {
-            var settings = savedOutfits[slot];
+            var settings = slot < savedOutfits.Length ? savedOutfits[slot] : null;
             _savedUniformOutfits[slot] = settings;
             SetSavedOutfitPreview(slot, settings);
         }
@@ -239,22 +248,8 @@ public sealed partial class LatheMenu : FancyWindow
 
     private void SetSavedOutfitPreview(int slot, UniformPrinterSettings? settings)
     {
-        var view = slot switch
-        {
-            0 => OutfitSave1Preview,
-            1 => OutfitSave2Preview,
-            2 => OutfitSave3Preview,
-            _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, null),
-        };
-        var loadButton = slot switch
-        {
-            0 => OutfitLoad1Button,
-            1 => OutfitLoad2Button,
-            2 => OutfitLoad3Button,
-            _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, null),
-        };
-
-        loadButton.Disabled = settings == null;
+        var view = _savedOutfitPreviews[slot];
+        _outfitLoadButtons[slot].Disabled = settings == null;
         if (settings == null)
         {
             view.SetEntity(null);
@@ -312,13 +307,7 @@ public sealed partial class LatheMenu : FancyWindow
 
         for (var slot = 0; slot < _savedOutfitPreviewEntities.Length; slot++)
         {
-            var view = slot switch
-            {
-                0 => OutfitSave1Preview,
-                1 => OutfitSave2Preview,
-                _ => OutfitSave3Preview,
-            };
-            view.SetEntity(null);
+            _savedOutfitPreviews[slot].SetEntity(null);
             if (_savedOutfitPreviewEntities[slot] is { } savedPreview
                 && _entityManager.EntityExists(savedPreview))
                 _entityManager.DeleteEntity(savedPreview);

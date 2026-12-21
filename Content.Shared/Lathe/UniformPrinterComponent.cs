@@ -9,19 +9,21 @@ namespace Content.Shared.Lathe;
 public sealed partial class UniformPrinterComponent : Component
 {
     /// <summary>
+    /// How many saved outfits the printer can hold and the UI displays.
+    /// </summary>
+    public const int OutfitSaveSlotCount = 3;
+
+    /// <summary>
     /// The recipe used for custom uniforms.
     /// </summary>
     [DataField]
     public ProtoId<LatheRecipePrototype> CustomUniformRecipe = "ClothingUniformCustom";
 
+    /// <summary>
+    /// Saved outfits, indexed by UI slot.
+    /// </summary>
     [DataField]
-    public UniformPrinterSavedOutfit OutfitSave1 = new();
-
-    [DataField]
-    public UniformPrinterSavedOutfit OutfitSave2 = new();
-
-    [DataField]
-    public UniformPrinterSavedOutfit OutfitSave3 = new();
+    public List<UniformPrinterSavedOutfit> OutfitSaves = [new(), new(), new()];
 }
 
 [DataDefinition]

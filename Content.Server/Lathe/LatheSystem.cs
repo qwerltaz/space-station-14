@@ -586,7 +586,8 @@ namespace Content.Server.Lathe
             UniformPrinterComponent component,
             UniformPrinterSaveOutfitMessage args)
         {
-            if (args.Slot is < 0 or > 2 || !IsValidUniformSettings(args.Settings))
+            if (args.Slot is < 0 or >= UniformPrinterComponent.OutfitSaveSlotCount
+                || !IsValidUniformSettings(args.Settings))
                 return;
 
             GetUniformPrinterSavedOutfit(component, args.Slot).Save(args.Settings);
@@ -595,23 +596,24 @@ namespace Content.Server.Lathe
 
         private static UniformPrinterSettings?[] GetSavedUniformOutfits(UniformPrinterComponent component)
         {
-            return
-            [
-                component.OutfitSave1.GetSettings(),
-                component.OutfitSave2.GetSettings(),
-                component.OutfitSave3.GetSettings(),
-            ];
+            var outfits = new UniformPrinterSettings?[UniformPrinterComponent.OutfitSaveSlotCount];
+            for (var slot = 0; slot < outfits.Length; slot++)
+            {
+                if (slot < component.OutfitSaves.Count)
+                    outfits[slot] = component.OutfitSaves[slot].GetSettings();
+            }
+
+            return outfits;
         }
 
         private static UniformPrinterSavedOutfit GetUniformPrinterSavedOutfit(UniformPrinterComponent component, int slot)
         {
-            return slot switch
+            while (component.OutfitSaves.Count <= slot)
             {
-                0 => component.OutfitSave1,
-                1 => component.OutfitSave2,
-                2 => component.OutfitSave3,
-                _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, null),
-            };
+                component.OutfitSaves.Add(new UniformPrinterSavedOutfit());
+            }
+
+            return component.OutfitSaves[slot];
         }
 
         private static bool IsValidUniformSettings(UniformPrinterSettings settings)
