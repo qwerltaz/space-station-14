@@ -376,6 +376,11 @@
     duration: 1
     minimumPlayers: 15
   - type: FalseAlarmRule
+    whitelist:
+    - RandomCritterHorde
+    - ImmovableRodSpawn
+    - GreytideVirus
+    - SolarFlare
 
 - type: entity
   id: GasLeak

@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server.StationEvents.Components;
+using Content.Server.VentHorde.Systems;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.StationEvents.Components;
 using Content.Shared.StationEvents.Events;
@@ -13,6 +14,8 @@ namespace Content.Server.StationEvents.Events;
 public sealed partial class FalseAlarmRule : StationEventSystem<FalseAlarmRuleComponent>
 {
     [Dependency] private EventManagerSystem _event = default!;
+    [Dependency] private VentHordeSystem _horde = default!;
+    [Dependency] private IComponentFactory _componentFactory = default!;
 
     protected override void Added(Entity<FalseAlarmRuleComponent, GameRuleComponent> ent, ref GameRuleAddedEvent args)
     {
@@ -20,16 +23,26 @@ public sealed partial class FalseAlarmRule : StationEventSystem<FalseAlarmRuleCo
         if (ent.Comp1.Whitelist.Count > 0)
             candidates = candidates.Where(p => ent.Comp1.Whitelist.Contains(p.Key.ID));
 
-        var candidatesList = candidates.Select(p => p.Value).ToList();
+        var candidatesList = candidates.ToList();
 
-        if (candidatesList.Count > 0
-            && TryComp<StationEventComponent>(ent, out var stationEvent))
+        if (candidatesList.Count <= 0
+            || !TryComp<StationEventComponent>(ent, out var stationEvent))
         {
-            var picked = RobustRandom.Pick(candidatesList);
+            base.Added(ent, ref args);
+            return;
+        }
 
-            stationEvent.StartAnnouncement = picked.StartAnnouncement;
-            stationEvent.StartAudio = picked.StartAudio;
-            stationEvent.StartAnnouncementColor = picked.StartAnnouncementColor;
+        var (prototype, source) = RobustRandom.Pick(candidatesList);
+
+        stationEvent.StartAnnouncement = source.StartAnnouncement;
+        stationEvent.StartAudio = source.StartAudio;
+        stationEvent.StartAnnouncementColor = source.StartAnnouncementColor;
+
+        // Make the fake announcement point at a real location instead of showing the raw parameter.
+        if (prototype.HasComp<VentHordeRuleComponent>(_componentFactory)
+            && _horde.ChooseVent() is { } vent)
+        {
+            _horde.FormatHordeAnnouncement(vent, ent.Owner);
         }
 
         base.Added(ent, ref args);
