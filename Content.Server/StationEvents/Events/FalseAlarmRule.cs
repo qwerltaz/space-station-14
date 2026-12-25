@@ -30,6 +30,15 @@ public sealed partial class FalseAlarmRule : StationEventSystem<FalseAlarmRuleCo
 
         var candidatesList = candidates.ToList();
 
+        // Don't pick vent horde if no vents.
+        EntityUid? vent = null;
+        if (candidatesList.Any(p => p.Key.HasComp<VentHordeRuleComponent>(_componentFactory)))
+        {
+            vent = _horde.ChooseVent();
+            if (vent is null)
+                candidatesList.RemoveAll(p => p.Key.HasComp<VentHordeRuleComponent>(_componentFactory));
+        }
+
         if (candidatesList.Count <= 0
             || !TryComp<StationEventComponent>(ent, out var stationEvent))
         {
@@ -45,8 +54,8 @@ public sealed partial class FalseAlarmRule : StationEventSystem<FalseAlarmRuleCo
 
         // Event-specific announcement work.
 
-        if (prototype.HasComp<VentHordeRuleComponent>(_componentFactory) && _horde.ChooseVent() is { } vent)
-            _horde.FormatHordeAnnouncement(vent, ent.Owner);
+        if (prototype.HasComp<VentHordeRuleComponent>(_componentFactory) && vent is { } chosenVent)
+            _horde.FormatHordeAnnouncement(chosenVent, ent.Owner);
 
         if (prototype.TryComp<GreytideVirusRuleComponent>(out var virusComp, _componentFactory))
             _greytide.FormatVirusAnnouncement(ent.Owner, virusComp);
