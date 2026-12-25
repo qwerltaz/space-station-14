@@ -6,7 +6,7 @@ using Robust.Shared.Random;
 namespace Content.Server.StationEvents.Events;
 
 /// <summary>
-/// Starts a configurable number of random events from a configured pool.
+/// Starts a configurable number of random events from configured pools.
 /// </summary>
 public sealed partial class MultipleStationEventsRule : StationEventSystem<MultipleStationEventsRuleComponent>
 {
@@ -19,6 +19,6 @@ public sealed partial class MultipleStationEventsRule : StationEventSystem<Multi
         base.Started(ent, ref args);
 
         var count = _random.Next(ent.Comp1.MinimumEvents, ent.Comp1.MaximumEvents + 1);
-        _event.RunRandomEvents(ent.Comp1.Table, count, ent.Comp1.PickWithReplacement);
+        _event.RunRandomEvents(ent.Comp1.Tables, count, ent.Comp1.PickWithReplacement);
     }
 }

@@ -38,10 +38,17 @@
   parent: BaseStationEventVeryShortDelay
   components:
   - type: StationEvent
-    weight: 4
+    weight: 8
   - type: MultipleStationEventsRule
-    table: !type:NestedSelector
+    tables:
+    - !type:NestedSelector
       tableId: BasicCalmStationEventPoolTable
+    - !type:NestedSelector
+      tableId: BasicAntagEventsTable
+    - !type:NestedSelector
+      tableId: ModerateAntagEventsTable
+    - !type:NestedSelector
+      tableId: DerelictBorgEventTable
 
 - type: entityTable
   id: BasicAntagEventsTable

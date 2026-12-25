@@ -3,7 +3,7 @@ using Content.Shared.EntityTable.EntitySelectors;
 namespace Content.Server.StationEvents.Components;
 
 /// <summary>
-/// Starts several random events at once from a shared pool.
+/// Starts several random events at once from one or more shared pools.
 /// </summary>
 [RegisterComponent]
 public sealed partial class MultipleStationEventsRuleComponent : Component
@@ -27,8 +27,8 @@ public sealed partial class MultipleStationEventsRuleComponent : Component
     public bool PickWithReplacement;
 
     /// <summary>
-    /// The pool of events to select from.
+    /// The event pools to select from.
     /// </summary>
     [DataField(required: true)]
-    public EntityTableSelector Table = default!;
+    public List<EntityTableSelector> Tables;
 }

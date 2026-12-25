@@ -76,12 +76,13 @@ public sealed partial class EventManagerSystem : EntitySystem
     /// <summary>
     /// Randomly runs multiple events from the provided EntityTableSelector.
     /// </summary>
-    /// <param name="limitedEventsTable">The selector containing candidate events.</param>
+    /// <param name="limitedEventsTables">The selectors containing candidate events.</param>
     /// <param name="count">The number of events to select.</param>
     /// <param name="pickWithReplacements">Whether selected events remain eligible for later picks.</param>
-    public void RunRandomEvents(EntityTableSelector limitedEventsTable, int count, bool pickWithReplacements = false)
+    public void RunRandomEvents(IEnumerable<EntityTableSelector> limitedEventsTables, int count, bool pickWithReplacements = false)
     {
-        if (!TryBuildLimitedEvents(limitedEventsTable, out var limitedEvents))
+        var selectedEvents = limitedEventsTables.SelectMany(table => _entityTable.GetSpawns(table));
+        if (!TryBuildLimitedEvents(selectedEvents, out var limitedEvents))
         {
             Log.Warning("Provided event table could not build dict!");
             return;
