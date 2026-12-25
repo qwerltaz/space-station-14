@@ -1,6 +1,14 @@
 - type: entityTable
   id: BasicCalmEventsTable
-  table: !type:AllSelector # we need to pass a list of rules, since rules have further restrictions to consider via StationEventComp
+  table: !type:AllSelector
+    children:
+    - !type:NestedSelector
+      tableId: BasicCalmStationEventPoolTable
+    - id: MultipleStationEvents
+
+- type: entityTable
+  id: BasicCalmStationEventPoolTable
+  table: !type:AllSelector
     children:
     - id: AnomalySpawn
     - id: BluespaceArtifact
@@ -24,6 +32,16 @@
     - id: SpiderSpawnHorde
     - id: VendorMalfunction
     - id: VentClog
+
+- type: entity
+  id: MultipleStationEvents
+  parent: BaseStationEventVeryShortDelay
+  components:
+  - type: StationEvent
+    weight: 4
+  - type: MultipleStationEventsRule
+    table: !type:NestedSelector
+      tableId: BasicCalmStationEventPoolTable
 
 - type: entityTable
   id: BasicAntagEventsTable

@@ -105,6 +105,7 @@
           - id: SpiderSpawnHorde
           - id: VendorMalfunction
           - id: VentClog
+          - id: MultipleStationEvents
         - id: SleeperAgents
           weight: 15
           conditions:
