@@ -230,6 +230,9 @@ public sealed partial class LatheMenu : FancyWindow
         UpdateUniformPreview();
     }
 
+    /// <summary>
+    /// Updates the saved outfit slots and their previews.
+    /// </summary>
     public void SetSavedUniformOutfits(UniformPrinterSettings?[] savedOutfits)
     {
         for (var slot = 0; slot < _savedUniformOutfits.Length; slot++)
@@ -298,6 +301,9 @@ public sealed partial class LatheMenu : FancyWindow
         _spriteSystem.LayerSetColor((preview, sprite), UniformPrinterAppearance.OverlayLayer, settings.TopPatternColor);
     }
 
+    /// <summary>
+    /// Clears the preview and deletes the preview entities for the current uniform and saved outfits.
+    /// </summary>
     public void ClearUniformPreview()
     {
         UniformPreview.SetEntity(null);
@@ -315,6 +321,9 @@ public sealed partial class LatheMenu : FancyWindow
         }
     }
 
+    /// <summary>
+    /// Gets the uniform settings currently selected in the customization controls.
+    /// </summary>
     public UniformPrinterSettings GetUniformSettings()
     {
         return new UniformPrinterSettings(

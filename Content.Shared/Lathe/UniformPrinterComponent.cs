@@ -1,7 +1,6 @@
 using Content.Shared.Research.Prototypes;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Serialization;
 
 namespace Content.Shared.Lathe;
 
@@ -27,7 +26,6 @@ public sealed partial class UniformPrinterComponent : Component
 }
 
 [DataDefinition]
-[Serializable, NetSerializable]
 public sealed partial class UniformPrinterSavedOutfit
 {
     [DataField]
@@ -51,6 +49,9 @@ public sealed partial class UniformPrinterSavedOutfit
     [DataField]
     public Color BottomColor = Color.White;
 
+    /// <summary>
+    /// Gets the saved uniform settings, or null when the slot is empty.
+    /// </summary>
     public UniformPrinterSettings? GetSettings()
     {
         return Saved
@@ -58,6 +59,9 @@ public sealed partial class UniformPrinterSavedOutfit
             : null;
     }
 
+    /// <summary>
+    /// Saves the selected uniform settings into this outfit slot.
+    /// </summary>
     public void Save(UniformPrinterSettings settings)
     {
         Saved = true;
