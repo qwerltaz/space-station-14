@@ -1,5 +1,5 @@
 shuttle-pilot-start = Piloting ship
-shuttle-pilot-end = Stopped piloting
+shuttle-pilot-end = You stop piloting the shuttle.
 
 shuttle-console-in-ftl = Currently in FTL
 shuttle-console-mass = Too large to FTL
@@ -56,5 +56,5 @@ shuttle-console-undock = Undock
 shuttle-console-dock = Dock
 shuttle-console-docks-label = Docks
 
-shuttle-console-undock-fail = Undocking failed
-shuttle-console-dock-fail = Docking failed
+shuttle-console-undock-fail = Undocking failed.
+shuttle-console-dock-fail = Docking failed.

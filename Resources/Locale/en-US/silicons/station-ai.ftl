@@ -29,8 +29,8 @@ electrify-door-off = Disable overcharge
 
 toggle-light = Toggle light
 
-ai-device-not-responding = Device is not responding
-ai-device-no-access = You have no access to this device
+ai-device-not-responding = {CAPITALIZE(THE($device))} is not responding!
+ai-device-no-access = Insufficient access to {THE($device)}!
 
 ai-consciousness-download-warning = Your consciousness is being downloaded.
 

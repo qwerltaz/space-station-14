@@ -216,7 +216,10 @@ public sealed partial class VoiceMaskSystem : EntitySystem
         entity.Comp.VoiceMaskSpeechVerb = msg.Verb;
         // verb is only important to metagamers so no need to log as opposed to name
 
-        _popupSystem.PopupEntity(Loc.GetString("voice-mask-popup-success"), entity, msg.Actor);
+        var verbName = msg.Verb is { } verbId
+            ? Loc.GetString(ProtoMan.Index<SpeechVerbPrototype>(verbId).Name)
+            : Loc.GetString("chat-speech-verb-name-none");
+        _popupSystem.PopupEntity(Loc.GetString("voice-mask-popup-speech-style-success", ("verb", verbName)), entity, msg.Actor);
 
         UpdateUI(entity);
     }
@@ -239,7 +242,7 @@ public sealed partial class VoiceMaskSystem : EntitySystem
         entity.Comp.VoiceMaskName = message.Name;
         _adminLogger.Add(LogType.Action, LogImpact.Medium, $"{ToPrettyString(message.Actor):player} set voice of {ToPrettyString(entity):mask}: {entity.Comp.VoiceMaskName}");
 
-        _popupSystem.PopupEntity(Loc.GetString("voice-mask-popup-success"), entity, message.Actor);
+        _popupSystem.PopupEntity(Loc.GetString("voice-mask-popup-success", ("name", message.Name)), entity, message.Actor);
 
         UpdateUI(entity);
     }

@@ -1,15 +1,15 @@
 # Components
 spray-painter-ammo-on-examine = It holds {$charges} charges.
-spray-painter-ammo-after-interact-full = The spray painter is full!
-spray-painter-ammo-after-interact-refilled = You refill the spray painter.
+spray-painter-ammo-after-interact-full = {CAPITALIZE(THE($target))} is already full!
+spray-painter-ammo-after-interact-refilled = You refill {THE($target)}.
 
-spray-painter-interact-no-charges = Not enough paint left.
-spray-painter-interact-nothing-to-remove = Nothing to remove!
-spray-painter-interact-no-color-pick = Can't find a color to pick!
-spray-painter-interact-color-picked = Picked color from '{$id}'.
+spray-painter-interact-no-charges = {CAPITALIZE(THE($painter))} doesn't have enough paint left!
+spray-painter-interact-nothing-to-remove = There's nothing to remove here!
+spray-painter-interact-no-color-pick = There's no color to pick from here!
+spray-painter-interact-color-picked = You pick a color from '{$id}'.
 
 spray-painter-on-examined-painted-message = It seems to have been freshly painted.
-spray-painter-style-not-available = Cannot apply the selected style to this object.
+spray-painter-style-not-available = You can't apply the selected style to {THE($target)}!
 
 spray-painter-verb-toggle-decals = Toggle decal painting
 

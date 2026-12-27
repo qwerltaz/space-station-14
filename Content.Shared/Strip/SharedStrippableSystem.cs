@@ -159,7 +159,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         if (!_handsSystem.CanDropHeld(user, user.Comp.ActiveHandId!))
         {
-            _popupSystem.PopupCursor(Loc.GetString("strippable-component-cannot-drop"), user);
+            _popupSystem.PopupCursor(Loc.GetString("strippable-component-cannot-drop", ("item", held)), user);
             return false;
         }
 
@@ -167,17 +167,28 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         if (_inventorySystem.TryGetSlotEntity(target, slot, out _))
         {
-            _popupSystem.PopupCursor(Loc.GetString("strippable-component-item-slot-occupied-message", ("owner", targetIdentity)), user);
+            _popupSystem.PopupCursor(Loc.GetString("strippable-component-item-slot-occupied-message",
+                ("owner", targetIdentity),
+                ("slot", GetSlotDisplayName(target, slot))), user);
             return false;
         }
 
         if (!_inventorySystem.CanEquip(user, target, held, slot, out _))
         {
-            _popupSystem.PopupCursor(Loc.GetString("strippable-component-cannot-equip-message", ("owner", targetIdentity)), user);
+            _popupSystem.PopupCursor(Loc.GetString("strippable-component-cannot-equip-message", ("owner", targetIdentity), ("item", held)), user);
             return false;
         }
 
         return true;
+    }
+
+    private string GetSlotDisplayName(EntityUid target, string slot)
+    {
+        if (_inventorySystem.TryGetSlot(target, slot, out var slotDef) &&
+            !string.IsNullOrEmpty(slotDef.DisplayName))
+            return slotDef.DisplayName;
+
+        return slot;
     }
 
     /// <summary>
@@ -263,7 +274,9 @@ public abstract partial class SharedStrippableSystem : EntitySystem
     {
         if (!_inventorySystem.TryGetSlotEntity(target, slot, out var slotItem))
         {
-            _popupSystem.PopupCursor(Loc.GetString("strippable-component-item-slot-free-message", ("owner", Identity.Entity(target, EntityManager))), user);
+            _popupSystem.PopupCursor(Loc.GetString("strippable-component-item-slot-free-message",
+                ("owner", Identity.Entity(target, EntityManager)),
+                ("slot", GetSlotDisplayName(target, slot))), user);
             return false;
         }
 
@@ -272,7 +285,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         if (!_inventorySystem.CanUnequip(user, target, slot, out var reason))
         {
-            _popupSystem.PopupCursor(Loc.GetString(reason), user);
+            _popupSystem.PopupCursor(Loc.GetString(reason, ("item", item)), user);
             return false;
         }
 
@@ -305,7 +318,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
             {
                 _popupSystem.PopupEntity(
                     Loc.GetString("strippable-component-alert-owner-hidden",
-                        ("slot", slot)),
+                        ("slot", GetSlotDisplayName(target, slot))),
                     target,
                     target,
                     PopupType.Large);
@@ -388,13 +401,13 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         if (!_handsSystem.CanDropHeld(user, user.Comp.ActiveHandId!))
         {
-            _popupSystem.PopupCursor(Loc.GetString("strippable-component-cannot-drop"), user);
+            _popupSystem.PopupCursor(Loc.GetString("strippable-component-cannot-drop", ("item", held)), user);
             return false;
         }
 
         if (!_handsSystem.CanPickupToHand(target, activeItem.Value, handName, checkActionBlocker: false, handsComp: target.Comp))
         {
-            _popupSystem.PopupCursor(Loc.GetString("strippable-component-cannot-put-message", ("owner", Identity.Entity(target, EntityManager))), user);
+            _popupSystem.PopupCursor(Loc.GetString("strippable-component-cannot-put-message", ("owner", Identity.Entity(target, EntityManager)), ("item", held)), user);
             return false;
         }
 
@@ -489,7 +502,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         if (!_handsSystem.TryGetHand(target, handName, out _))
         {
-            _popupSystem.PopupCursor(Loc.GetString("strippable-component-item-slot-free-message", ("owner", Identity.Entity(target, EntityManager))), user);
+            _popupSystem.PopupCursor(Loc.GetString("strippable-component-hand-free-message", ("owner", Identity.Entity(target, EntityManager))), user);
             return false;
         }
 
@@ -504,7 +517,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
         if (!_handsSystem.CanDropHeld(target, handName, false))
         {
-            _popupSystem.PopupCursor(Loc.GetString("strippable-component-cannot-drop-message", ("owner", Identity.Entity(target, EntityManager))), user);
+            _popupSystem.PopupCursor(Loc.GetString("strippable-component-cannot-drop-message", ("owner", Identity.Entity(target, EntityManager)), ("item", item)), user);
             return false;
         }
 

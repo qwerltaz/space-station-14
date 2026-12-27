@@ -131,7 +131,7 @@ public sealed partial class CargoSystem
 
         if (!_accessReaderSystem.IsAllowed(player, ent.Owner))
         {
-            _popup.PopupCursor(Loc.GetString("cargo-console-order-not-allowed"), args.Actor);
+            _popup.PopupCursor(Loc.GetString("cargo-console-order-not-allowed", ("console", ent.Owner)), args.Actor);
             PlayDenySound(ent);
             return;
         }
@@ -171,7 +171,7 @@ public sealed partial class CargoSystem
         // Too many orders, avoid them getting spammed in the UI.
         if (amount + order.OrderQuantity > capacity)
         {
-            _popup.PopupCursor(Loc.GetString("cargo-console-too-many"), args.Actor);
+            _popup.PopupCursor(Loc.GetString("cargo-console-too-many", ("console", ent.Owner)), args.Actor);
             PlayDenySound(ent);
             return;
         }

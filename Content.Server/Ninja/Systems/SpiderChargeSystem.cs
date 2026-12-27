@@ -3,6 +3,7 @@ using Content.Server.Objectives.Components;
 using Content.Server.Popups;
 using Content.Shared.Ninja.Components;
 using Content.Shared.Ninja.Systems;
+using Content.Shared.Pinpointer;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Components;
 using Content.Shared.Sticky;
@@ -60,9 +61,17 @@ public sealed partial class SpiderChargeSystem : SharedSpiderChargeSystem
         if (locXform.MapID != targetXform.MapID ||
             (_transform.GetWorldPosition(locXform) - _transform.GetWorldPosition(targetXform)).LengthSquared() > comp.Range * comp.Range)
         {
-            _popup.PopupEntity(Loc.GetString("spider-charge-too-far"), user, user);
-            args.Cancelled = true;
-            return;
+            if (TryComp<NavMapBeaconComponent>(obj.Target.Value, out var navMapBeaconComponent)
+                && navMapBeaconComponent.Text is { } location)
+            {
+                _popup.PopupEntity(Loc.GetString("spider-charge-too-far",
+                        ("charge", uid),
+                        ("target", location)),
+                    user,
+                    user);
+                args.Cancelled = true;
+                return;
+            }
         }
     }
 

@@ -204,7 +204,7 @@ public sealed partial class NetworkConfiguratorSystem : EntitySystem
             || _deviceLinkSinkQuery.HasComp(target) && _deviceLinkSinkQuery.HasComp(configurator.Comp.ActiveDeviceLink))
             return;
 
-        _popupSystem.PopupEntity(Loc.GetString("network-configurator-link-mode-started", ("device", Name(target.Value))), target.Value, user);
+        _popupSystem.PopupEntity(Loc.GetString("network-configurator-link-mode-started", ("device", target.Value)), target.Value, user);
         configurator.Comp.ActiveDeviceLink = target;
         DirtyField(configurator.AsNullable(), nameof(NetworkConfiguratorComponent.ActiveDeviceLink));
     }
@@ -242,7 +242,7 @@ public sealed partial class NetworkConfiguratorSystem : EntitySystem
         if (_accessSystem.IsAllowed(user.Value, target))
             return true;
 
-        _popupSystem.PopupEntity(Loc.GetString("network-configurator-device-access-denied"), target, user.Value);
+        _popupSystem.PopupEntity(Loc.GetString("network-configurator-device-access-denied", ("target", target)), target, user.Value);
 
         if (configurator.Comp.SoundNoAccess == null)
             return false;

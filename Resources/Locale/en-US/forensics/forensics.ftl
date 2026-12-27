@@ -13,11 +13,11 @@ forensic-pad-no-access-due = Can't access the fingerprint due to {THE($entity)}.
 forensic-pad-no-access = Can't access the fingerprint.
 forensic-pad-start-scan-target = {CAPITALIZE($user)} is trying to take a sample of your fingerprints.
 forensic-pad-start-scan-user = You start taking a sample of {CAPITALIZE($target)}'s fingerprints.
-forensic-pad-already-used = This pad has already been used.
-forensic-scanner-match-fiber = Match in fiber found!
-forensic-scanner-match-fingerprint = Match in fingerprint found!
+forensic-pad-already-used = {CAPITALIZE(THE($pad))} has already been used!
+forensic-scanner-match-fiber = Fiber match found!
+forensic-scanner-match-fingerprint = Fingerprint match found!
 forensic-scanner-match-none = No matches found!
-forensic-scanner-printer-not-ready = Printer is not ready yet.
+forensic-scanner-printer-not-ready = The printer isn't ready yet.
 forensic-scanner-verb-text = Scan
 forensic-scanner-verb-message = Perform a forensic scan
 

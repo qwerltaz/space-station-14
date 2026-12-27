@@ -3,13 +3,13 @@ roles-antag-changeling-name = Changeling
 roles-antag-changeling-objective = Use shapeshifting and mutations to hide among the crew and devour them unnoticed.
 
 # devour
-changeling-devour-attempt-failed-cannot-devour = We cannot devour this!
+changeling-devour-attempt-failed-cannot-devour = We can't devour {THE($victim)}!
 changeling-devour-attempt-failed-already-devoured = We already consumed this body!
-changeling-devour-attempt-failed-devoured-recently = This body is too mangled to devour!
-changeling-devour-attempt-failed-not-dead = This body yet lives! We cannot consume it alive!
-changeling-devour-attempt-failed-rotting = This corpse has only rotted biomass.
-changeling-devour-attempt-failed-protected = This victim's biomass is protected by armor!
-changeling-devour-attempt-failed-no-space = We have exceeded the maximum number of disguises!
+changeling-devour-attempt-failed-devoured-recently = {CAPITALIZE(THE($victim))} is too mangled to devour!
+changeling-devour-attempt-failed-not-dead = We can't devour {THE($victim)} while {SUBJECT($victim)} {CONJUGATE-BE($victim)} still alive!
+changeling-devour-attempt-failed-rotting = {CAPITALIZE(THE($victim))} is too rotten to devour!
+changeling-devour-attempt-failed-protected = {CAPITALIZE(THE($victim))}'s biomass is protected by armor!
+changeling-devour-attempt-failed-no-space = We've exceeded the maximum number of disguises!
 
 changeling-devour-begin-windup-self = Our uncanny mouth reveals itself with otherworldly hunger.
 changeling-devour-begin-windup-others = { CAPITALIZE(POSS-ADJ($user)) } uncanny mouth reveals itself with otherworldly hunger.
@@ -51,8 +51,8 @@ changeling-biodegrade-used-popup = {CAPITALIZE(THE($user))} vomits acid over {PO
 changeling-biodegrade-used-popup-self = We vomit acid over our {$restraint}!
 
 # last resort
-changeling-takeover-not-dead = This body yet lives! We cannot infest it alive.
-changeling-takeover-is-changeling = This body rejects our attempts to take over!
+changeling-takeover-not-dead = We can't infest {THE($target)} while {SUBJECT($target)} {CONJUGATE-BE($target)} still alive!
+changeling-takeover-is-changeling = {CAPITALIZE(THE($target))} rejects our attempts to take over!
 changeling-takeover-start-others = {CAPITALIZE(THE($user))} begins to crawl inside the corpse!
 changeling-takeover-doafter = [color=red]{ CAPITALIZE(SUBJECT($user)) } { CONJUGATE-BE($user) } crawling inside of {$target}![/color]
 

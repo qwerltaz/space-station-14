@@ -148,7 +148,7 @@ public abstract partial class SharedEntityStorageSystem : EntitySystem
 
         if (component.Contents.Contains(args.User))
         {
-            var msg = Loc.GetString("entity-storage-component-already-contains-user-message");
+            var msg = Loc.GetString("entity-storage-component-already-contains-user-message", ("entity", uid));
             Popup.PopupEntity(msg, args.User, args.User);
             args.Cancel();
         }
@@ -427,7 +427,7 @@ public abstract partial class SharedEntityStorageSystem : EntitySystem
         if (_weldable.IsWelded(target))
         {
             if (!silent && !component.Contents.Contains(user))
-                Popup.PopupEntity(Loc.GetString("entity-storage-component-welded-shut-message"), target, user);
+                Popup.PopupEntity(Loc.GetString("entity-storage-component-welded-shut-message", ("entity", target)), target, user);
 
             return false;
         }
@@ -439,7 +439,7 @@ public abstract partial class SharedEntityStorageSystem : EntitySystem
             if (!_interaction.InRangeUnobstructed(target, newCoords, 0, collisionMask: component.EnteringOffsetCollisionFlags))
             {
                 if (!silent && _net.IsServer)
-                    Popup.PopupEntity(Loc.GetString("entity-storage-component-cannot-open-no-space"), target);
+                    Popup.PopupEntity(Loc.GetString("entity-storage-component-cannot-open-no-space", ("entity", target)), target);
                 return false;
             }
         }

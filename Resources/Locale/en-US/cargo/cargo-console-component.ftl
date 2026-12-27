@@ -40,11 +40,11 @@ cargo-console-menu-account-action-option-withdraw = Withdraw Cash
 cargo-console-menu-account-action-option-transfer = Transfer Funds to {$code}
 
 # Orders
-cargo-console-order-not-allowed = Access not allowed
+cargo-console-order-not-allowed = Insufficient access to {THE($console)}!
 cargo-console-station-not-found = No available station
 cargo-console-invalid-product = Invalid product ID
-cargo-console-too-many = Too many approved orders
-cargo-console-insufficient-funds = Insufficient funds (require {$cost})
+cargo-console-too-many = {CAPITALIZE(THE($console))} already has too many approved orders!
+cargo-console-insufficient-funds = Insufficient funds! You need {$cost} spesos.
 cargo-console-unlock-approved-order-broadcast = [bold]{$productName} x{$orderAmount}[/bold], which cost [bold]{$cost}[/bold], was approved by [bold]{$approver}[/bold]
 cargo-console-fund-withdraw-broadcast = [bold]{$name} withdrew {$amount} spesos from {$name1} \[{$code1}\]
 cargo-console-fund-transfer-broadcast = [bold]{$name} transferred {$amount} spesos from {$name1} \[{$code1}\] to {$name2} \[{$code2}\][/bold]

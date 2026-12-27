@@ -14,6 +14,8 @@ namespace Content.Client.Power.APC.UI
     [GenerateTypedNameReferences]
     public sealed partial class ApcMenu : FancyWindow
     {
+        private EntityUid _entity;
+
         public event Action? OnBreaker;
 
         public ApcMenu()
@@ -26,6 +28,7 @@ namespace Content.Client.Power.APC.UI
 
         public void SetEntity(EntityUid entity)
         {
+            _entity = entity;
             EntityView.SetEntity(entity);
         }
 
@@ -90,7 +93,7 @@ namespace Content.Client.Power.APC.UI
             else
             {
                 BreakerButton.Disabled = true;
-                BreakerButton.ToolTip = Loc.GetString("apc-component-insufficient-access");
+                BreakerButton.ToolTip = Loc.GetString("apc-component-insufficient-access", ("apc", _entity));
             }
         }
 

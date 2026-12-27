@@ -67,7 +67,7 @@ public abstract partial class SharedDeployableTurretSystem : EntitySystem
 
         if (!_accessReader.IsAllowed(args.User, ent))
         {
-            _popup.PopupEntity(Loc.GetString("deployable-turret-component-access-denied"), ent, args.User);
+            _popup.PopupEntity(Loc.GetString("deployable-turret-component-access-denied", ("turret", ent)), ent, args.User);
             _audio.PlayPredicted(ent.Comp.AccessDeniedSound, ent, args.User);
 
             return;
@@ -81,7 +81,7 @@ public abstract partial class SharedDeployableTurretSystem : EntitySystem
         if (!ent.Comp.Enabled || args.Cancelled)
             return;
 
-        _popup.PopupEntity(Loc.GetString("deployable-turret-component-cannot-access-wires"), ent, args.User);
+        _popup.PopupEntity(Loc.GetString("deployable-turret-component-cannot-access-wires", ("turret", ent)), ent, args.User);
 
         args.Cancelled = true;
     }
@@ -96,7 +96,7 @@ public abstract partial class SharedDeployableTurretSystem : EntitySystem
         if (enabled && ent.Comp.CurrentState == DeployableTurretState.Broken)
         {
             if (user != null)
-                _popup.PopupEntity(Loc.GetString("deployable-turret-component-is-broken"), ent, user.Value);
+                _popup.PopupEntity(Loc.GetString("deployable-turret-component-is-broken", ("turret", ent)), ent, user.Value);
 
             return false;
         }
@@ -104,7 +104,7 @@ public abstract partial class SharedDeployableTurretSystem : EntitySystem
         if (enabled && !HasAmmo(ent))
         {
             if (user != null)
-                _popup.PopupEntity(Loc.GetString("deployable-turret-component-no-ammo"), ent, user.Value);
+                _popup.PopupEntity(Loc.GetString("deployable-turret-component-no-ammo", ("turret", ent)), ent, user.Value);
 
             return false;
         }

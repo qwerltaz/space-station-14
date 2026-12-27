@@ -209,7 +209,7 @@ public abstract partial class SharedRingerSystem : EntitySystem
 
         UpdateRingerUi(ent);
 
-        _popup.PopupEntity(Loc.GetString("comp-ringer-vibration-popup"),
+        _popup.PopupEntity(Loc.GetString("comp-ringer-vibration-popup", ("pda", ent.Owner)),
             ent,
             Filter.Pvs(ent, 0.05f),
             false,

@@ -1,5 +1,5 @@
 plant-component-plant-success-popup = You plant the {$seedName} {$seedNoun}.
-plant-component-already-seeded-popup = The {$name} already has seeds in it!
+plant-component-already-seeded-popup = {CAPITALIZE(THE($name))} already has seeds in it!
 
 plant-component-something-already-growing-message = The [color=limegreen]{$seedName}[/color] growing here.
 plant-component-something-already-growing-low-health-message = The plant looks [color=crimson]{$healthState}[/color].

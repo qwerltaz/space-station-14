@@ -198,7 +198,7 @@ namespace Content.Server.Light.EntitySystems
             if (!_powerCell.TryGetBatteryFromSlotOrEntity(uid.Owner, out var battery))
             {
                 _audio.PlayPvs(_audio.ResolveSound(component.TurnOnFailSound), uid);
-                _popup.PopupEntity(Loc.GetString("handheld-light-component-cell-missing-message"), uid, user);
+                _popup.PopupEntity(Loc.GetString("handheld-light-component-cell-missing-message", ("light", uid.Owner)), uid, user);
                 return false;
             }
 
@@ -208,7 +208,7 @@ namespace Content.Server.Light.EntitySystems
             if (component.Wattage > _battery.GetCharge(battery.Value.AsNullable()))
             {
                 _audio.PlayPvs(_audio.ResolveSound(component.TurnOnFailSound), uid);
-                _popup.PopupEntity(Loc.GetString("handheld-light-component-cell-dead-message"), uid, user);
+                _popup.PopupEntity(Loc.GetString("handheld-light-component-cell-dead-message", ("light", uid.Owner)), uid, user);
                 return false;
             }
 

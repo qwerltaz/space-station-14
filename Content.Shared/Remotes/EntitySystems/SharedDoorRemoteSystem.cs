@@ -78,7 +78,7 @@ public abstract partial class SharedDoorRemoteSystem : EntitySystem
 
         if (!_powerReceiver.IsPowered(target))
         {
-            _popup.PopupEntity(Loc.GetString("door-remote-no-power"), user, user);
+            _popup.PopupEntity(Loc.GetString("door-remote-no-power", ("door", target)), user, user);
             return true;
         }
 
@@ -100,7 +100,7 @@ public abstract partial class SharedDoorRemoteSystem : EntitySystem
                 if (isAirlock)
                     _doorSystem.Deny(target, doorComp, user: user, predicted: true);
 
-                _popup.PopupEntity(Loc.GetString("door-remote-denied"), user, user);
+                _popup.PopupEntity(Loc.GetString("door-remote-denied", ("door", target)), user, user);
                 return true;
             }
         }

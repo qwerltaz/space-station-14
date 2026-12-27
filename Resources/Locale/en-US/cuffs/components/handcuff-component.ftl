@@ -1,7 +1,7 @@
 handcuff-component-target-self = You start restraining yourself.
 handcuff-component-cuffs-broken-error = The restraints are broken!
-handcuff-component-target-has-no-hands-error = {$targetName} has no hands!
-handcuff-component-target-has-no-free-hands-error = {$targetName} has no free hands!
+handcuff-component-target-has-no-hands-error = {CAPITALIZE(THE($targetName))} has no hands!
+handcuff-component-target-has-no-free-hands-error = {CAPITALIZE(THE($targetName))} has no free hands!
 handcuff-component-too-far-away-error = You are too far away to use the restraints!
 handcuff-component-start-cuffing-observer = {$user} starts restraining {$target}!
 handcuff-component-start-cuffing-self-observer = {$user} starts restraining {REFLEXIVE($target)}.
@@ -17,5 +17,5 @@ handcuff-component-cuff-interrupt-other-message = You interrupt {$otherName} whi
 handcuff-component-cuff-interrupt-self-message = You were interrupted while restraining yourself.
 handcuff-component-cuff-interrupt-buckled-message = You can't buckle while restrained!
 handcuff-component-cuff-interrupt-unbuckled-message = You can't unbuckle while restrained!
-handcuff-component-cannot-drop-cuffs = You are unable to put the restraints on {$target}.
+handcuff-component-cannot-drop-cuffs = You are unable to put the restraints on {THE($target)}.
 handcuff-component-cuffs-broke = The restraints broke!

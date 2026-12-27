@@ -97,7 +97,7 @@ namespace Content.Server.Nutrition.EntitySystems
             if (solution.Contents.Count == 0)
             {
                 _popupSystem.PopupEntity(
-                    Loc.GetString("vape-component-vape-empty"), target.Value,
+                    Loc.GetString("vape-component-vape-empty", ("vape", entity.Owner)), target.Value,
                     user);
                 return false;
             }
@@ -198,12 +198,12 @@ namespace Content.Server.Nutrition.EntitySystems
 
                 _popupSystem.PopupEntity(
                     Loc.GetString("vape-component-vape-success-user-forced", ("target", targetName)), args.Args.User,
-                    args.Args.Target.Value);
+                    args.Args.User);
             }
             else
             {
                 _popupSystem.PopupEntity(
-                    Loc.GetString("vape-component-vape-success"), args.Args.Target.Value,
+                    Loc.GetString("vape-component-vape-success", ("vape", entity.Owner)), args.Args.Target.Value,
                     args.Args.Target.Value);
             }
         }

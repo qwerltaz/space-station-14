@@ -10,10 +10,10 @@ hand-labeler-ui-reset-label-text = Reset
 hand-labeler-ui-clear-label-text = Clear
 
 # When the hand labeler applies a label successfully
-hand-labeler-successfully-applied = Applied label successfully
+hand-labeler-successfully-applied = You apply the label to {THE($target)}.
 
 # When the hand labeler removes a label successfully
-hand-labeler-successfully-removed = Removed label successfully
+hand-labeler-successfully-removed = You remove the label from {THE($target)}.
 
 # Appended to the description of an object with a label on input
 hand-labeler-has-label = This object has a label on it, which reads '{$label}'

@@ -142,7 +142,7 @@ public abstract partial class SharedStationAiSystem
             // Don't allow the AI to interact with anything that isn't powered.
             if (!PowerReceiver.IsPowered(ev.Target))
             {
-                ShowDeviceNotRespondingPopup(ev.Actor);
+                ShowDeviceNotRespondingPopup(ev.Actor, ev.Target);
                 ev.Cancel();
                 return;
             }
@@ -150,7 +150,7 @@ public abstract partial class SharedStationAiSystem
             // Don't allow the AI to interact with anything that it isn't allowed to (ex. AI wire is cut)
             if (whitelistComponent is { Enabled: false })
             {
-                ShowDeviceNotRespondingPopup(ev.Actor);
+                ShowDeviceNotRespondingPopup(ev.Actor, ev.Target);
             }
             ev.Cancel();
         }
@@ -163,9 +163,9 @@ public abstract partial class SharedStationAiSystem
                           || !whitelistComponent.Enabled)
                          && ent.Owner != args.Target
                          && args.Target != null;
-        if (whitelistComponent is { Enabled: false })
+        if (whitelistComponent is { Enabled: false } && args.Target is { } target)
         {
-            ShowDeviceNotRespondingPopup(ent.Owner);
+            ShowDeviceNotRespondingPopup(ent.Owner, target);
         }
     }
 
@@ -206,14 +206,14 @@ public abstract partial class SharedStationAiSystem
         args.Verbs.Add(verb);
     }
 
-    private void ShowDeviceNotRespondingPopup(EntityUid toEntity)
+    private void ShowDeviceNotRespondingPopup(EntityUid toEntity, EntityUid device)
     {
-        _popup.PopupEntity(Loc.GetString("ai-device-not-responding"), toEntity, toEntity, PopupType.MediumCaution);
+        _popup.PopupEntity(Loc.GetString("ai-device-not-responding", ("device", device)), toEntity, toEntity, PopupType.MediumCaution);
     }
 
-    private void ShowDeviceNoAccessPopup(EntityUid toEntity)
+    private void ShowDeviceNoAccessPopup(EntityUid toEntity, EntityUid device)
     {
-        _popup.PopupEntity(Loc.GetString("ai-device-no-access"), toEntity, toEntity, PopupType.MediumCaution);
+        _popup.PopupEntity(Loc.GetString("ai-device-no-access", ("device", device)), toEntity, toEntity, PopupType.MediumCaution);
     }
 }
 

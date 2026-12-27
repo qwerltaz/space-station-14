@@ -72,7 +72,7 @@ public sealed partial class ServerChangelingLastResortSystem : ChangelingLastRes
         if (HasComp<ChangelingIdentityComponent>(target) || HasComp<ZombieComponent>(target))
         {
             if (showPopups)
-                _popup.PopupEntity(Loc.GetString("changeling-takeover-is-changeling"), user, user);
+                _popup.PopupEntity(Loc.GetString("changeling-takeover-is-changeling", ("target", target)), user, user);
 
             return false;
         }
@@ -81,7 +81,7 @@ public sealed partial class ServerChangelingLastResortSystem : ChangelingLastRes
             return true;
 
         if (showPopups)
-            _popup.PopupEntity(Loc.GetString("changeling-takeover-not-dead"), user, user);
+            _popup.PopupEntity(Loc.GetString("changeling-takeover-not-dead", ("target", target)), user, user);
 
         return false;
     }

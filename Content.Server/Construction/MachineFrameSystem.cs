@@ -94,7 +94,7 @@ public sealed partial class MachineFrameSystem : EntitySystem
 
             if (IsComplete(component))
             {
-                _popupSystem.PopupEntity(Loc.GetString("machine-frame-component-on-complete"), uid);
+                _popupSystem.PopupEntity(Loc.GetString("machine-frame-component-on-complete", ("machine", uid)), uid);
                 return;
             }
         }
@@ -127,7 +127,7 @@ public sealed partial class MachineFrameSystem : EntitySystem
 
             if (IsComplete(component))
             {
-                _popupSystem.PopupEntity(Loc.GetString("machine-frame-component-on-complete"), uid);
+                _popupSystem.PopupEntity(Loc.GetString("machine-frame-component-on-complete", ("machine", uid)), uid);
                 return;
             }
         }
@@ -192,7 +192,7 @@ public sealed partial class MachineFrameSystem : EntitySystem
 
         component.MaterialProgress[type] += needed;
         if (IsComplete(component))
-            _popupSystem.PopupEntity(Loc.GetString("machine-frame-component-on-complete"), uid);
+            _popupSystem.PopupEntity(Loc.GetString("machine-frame-component-on-complete", ("machine", uid)), uid);
 
         return true;
     }

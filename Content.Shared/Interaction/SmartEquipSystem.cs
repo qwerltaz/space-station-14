@@ -136,7 +136,7 @@ public sealed partial class SmartEquipSystem : EntitySystem
 
             if (!_inventory.CanEquip(uid, handItem.Value, equipmentSlot, out var reason))
             {
-                _popup.PopupEntity(Loc.GetString(reason), uid, uid);
+                _popup.PopupEntity(Loc.GetString(reason, ("item", handItem.Value)), uid, uid);
                 return;
             }
 
@@ -162,7 +162,7 @@ public sealed partial class SmartEquipSystem : EntitySystem
             if (!_storage.CanInsert(slotItem, handItem.Value, out var reason))
             {
                 if (reason != null)
-                    _popup.PopupEntity(Loc.GetString(reason), uid, uid);
+                    _popup.PopupEntity(Loc.GetString(reason, ("item", handItem.Value), ("storage", slotItem)), uid, uid);
 
                 return;
             }

@@ -101,7 +101,7 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
                 TurnOn(generator);
             else if (generator.Comp.Enabled && generator.Comp.IsConnected)
             {
-                _popupSystem.PopupEntity(Loc.GetString("comp-containment-toggle-warning"), args.User, args.User, PopupType.LargeCaution);
+                _popupSystem.PopupEntity(Loc.GetString("comp-containment-toggle-warning", ("generator", generator.Owner)), generator.Owner, args.User, PopupType.LargeCaution);
                 return;
             }
             else
@@ -123,7 +123,7 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
     {
         if (component.Enabled || component.IsConnected)
         {
-            _popupSystem.PopupEntity(Loc.GetString("comp-containment-anchor-warning"), args.User, args.User, PopupType.LargeCaution);
+            _popupSystem.PopupEntity(Loc.GetString("comp-containment-anchor-warning", ("generator", uid)), uid, args.User, PopupType.LargeCaution);
             args.Cancel();
         }
     }
@@ -132,14 +132,14 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
     {
         generator.Comp.Enabled = true;
         ChangeFieldVisualizer(generator);
-        _popupSystem.PopupEntity(Loc.GetString("comp-containment-turned-on"), generator);
+        _popupSystem.PopupEntity(Loc.GetString("comp-containment-turned-on", ("generator", generator.Owner)), generator);
     }
 
     private void TurnOff(Entity<ContainmentFieldGeneratorComponent> generator)
     {
         generator.Comp.Enabled = false;
         ChangeFieldVisualizer(generator);
-        _popupSystem.PopupEntity(Loc.GetString("comp-containment-turned-off"), generator);
+        _popupSystem.PopupEntity(Loc.GetString("comp-containment-turned-off", ("generator", generator.Owner)), generator);
     }
 
     private void OnComponentRemoved(Entity<ContainmentFieldGeneratorComponent> generator, ref ComponentRemove args)
@@ -196,7 +196,7 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
             return;
         }
 
-        _popupSystem.PopupEntity(Loc.GetString("comp-containment-disconnected"), uid, PopupType.LargeCaution);
+        _popupSystem.PopupEntity(Loc.GetString("comp-containment-disconnected", ("generator", uid)), uid, PopupType.LargeCaution);
 
         if (component.Connections.Count == 0)
         {
@@ -322,7 +322,7 @@ public sealed partial class ContainmentFieldGeneratorSystem : EntitySystem
 
         ChangeFieldVisualizer(generator);
         UpdateConnectionLights(generator);
-        _popupSystem.PopupEntity(Loc.GetString("comp-containment-connected"), generator);
+        _popupSystem.PopupEntity(Loc.GetString("comp-containment-connected", ("generator", generator.Owner)), generator);
         return true;
     }
 

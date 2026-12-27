@@ -23,7 +23,7 @@ news-write-ui-article-count-text = {$count} Articles
 news-write-ui-footer-text = News#Manager™ Authoring System
 news-write-ui-new-article = New Article
 news-write-ui-article-name-label = Title:
-news-write-no-access-popup = No access
+news-write-no-access-popup = Insufficient access to {THE($writer)}!
 news-writer-text-length-exceeded = Text exceeds maximum length
 news-write-ui-richtext-tooltip = News articles support rich text
     The following rich text tags are supported:

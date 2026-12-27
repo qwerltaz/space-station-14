@@ -141,7 +141,7 @@ public sealed partial class PowerCellSystem
             if (user == null)
                 return false;
 
-            _popup.PopupEntity(Loc.GetString("power-cell-no-battery"), ent.Owner, user.Value);
+            _popup.PopupEntity(Loc.GetString("power-cell-no-battery", ("device", ent.Owner)), ent.Owner, user.Value);
 
             return false;
         }
@@ -151,7 +151,7 @@ public sealed partial class PowerCellSystem
             if (user == null)
                 return false;
 
-            _popup.PopupEntity(Loc.GetString("power-cell-insufficient"), ent.Owner, user.Value);
+            _popup.PopupEntity(Loc.GetString("power-cell-insufficient", ("device", ent.Owner)), ent.Owner, user.Value);
 
             return false;
         }
@@ -177,7 +177,7 @@ public sealed partial class PowerCellSystem
             if (user == null)
                 return false;
 
-            _popup.PopupEntity(Loc.GetString("power-cell-no-battery"), ent.Owner, user.Value);
+            _popup.PopupEntity(Loc.GetString("power-cell-no-battery", ("device", ent.Owner)), ent.Owner, user.Value);
 
             return false;
         }
@@ -187,7 +187,7 @@ public sealed partial class PowerCellSystem
             if (user == null)
                 return false;
 
-            _popup.PopupEntity(Loc.GetString("power-cell-insufficient"), ent.Owner, user.Value);
+            _popup.PopupEntity(Loc.GetString("power-cell-insufficient", ("device", ent.Owner)), ent.Owner, user.Value);
 
             return false;
         }

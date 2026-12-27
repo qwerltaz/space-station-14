@@ -45,7 +45,7 @@ public sealed partial class BatteryDrainerSystem : SharedBatteryDrainerSystem
 
         if (_battery.IsFull(battery))
         {
-            _popup.PopupEntity(Loc.GetString("battery-drainer-full"), uid, uid, PopupType.Medium);
+            _popup.PopupEntity(Loc.GetString("battery-drainer-full", ("battery", battery)), uid, uid, PopupType.Medium);
             return;
         }
 

@@ -24,6 +24,8 @@ public abstract partial class SharedEmitterSystem : EntitySystem
         if (ent.Comp.SelectableTypes.Count < 2 || !TryComp<NetworkPoweredAmmoProviderComponent>(ent, out var ammoProvider))
             return;
 
+        var user = args.User;
+
         foreach (var type in ent.Comp.SelectableTypes)
         {
             var proto = ProtoMan.Index(type);
@@ -40,7 +42,7 @@ public abstract partial class SharedEmitterSystem : EntitySystem
                 {
                     ammoProvider.Prototype = type;
                     Dirty(ent, ammoProvider);
-                    _popup.PopupEntity(Loc.GetString("emitter-component-type-set", ("type", proto.Name)), ent.Owner, ent.Owner);
+                    _popup.PopupEntity(Loc.GetString("emitter-component-type-set", ("type", proto.Name)), ent.Owner, user);
                 },
             };
             args.Verbs.Add(v);

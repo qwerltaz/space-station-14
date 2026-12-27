@@ -10,5 +10,5 @@ trigger-on-voice-start-recording = Started recording.
 trigger-on-voice-stop-recording = Stopped recording.
 trigger-on-voice-record-failed-too-long = Message too long, try again.
 trigger-on-voice-record-failed-too-short = Message too short, try again.
-trigger-on-voice-recorded = Recorded successfully!
+trigger-on-voice-recorded = Recorded keyphrase: "{$keyphrase}"
 trigger-on-voice-set-default = Set to default keyphrase: "{$keyphrase}"

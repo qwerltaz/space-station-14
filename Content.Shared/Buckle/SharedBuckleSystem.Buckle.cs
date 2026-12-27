@@ -243,7 +243,15 @@ public abstract partial class SharedBuckleSystem
             _whitelistSystem.IsWhitelistPass(strapComp.Blacklist, buckleUid))
         {
             if (popup && user != null)
-                _popup.PopupEntity(Loc.GetString("buckle-component-cannot-fit-message"), user.Value, user, PopupType.Medium);
+            {
+                var message = Loc.GetString(buckleUid == user
+                        ? "buckle-component-cannot-fit-message"
+                        : "buckle-component-other-cannot-fit-message",
+                    ("owner", Identity.Entity(buckleUid, EntityManager)),
+                    ("strap", strapUid));
+
+                _popup.PopupEntity(message, user.Value, user, PopupType.Medium);
+            }
 
             return false;
         }
@@ -298,7 +306,8 @@ public abstract partial class SharedBuckleSystem
                 var message = Loc.GetString(buckleUid == user
                     ? "buckle-component-cannot-buckle-message"
                     : "buckle-component-other-cannot-buckle-message",
-                ("owner", Identity.Entity(buckleUid, EntityManager)));
+                ("owner", Identity.Entity(buckleUid, EntityManager)),
+                ("strap", strapUid));
 
                 if (user != null)
                     _popup.PopupEntity(message, user.Value, user);
@@ -314,7 +323,8 @@ public abstract partial class SharedBuckleSystem
                 var message = Loc.GetString(buckleUid == user
                     ? "buckle-component-cannot-buckle-message"
                     : "buckle-component-other-cannot-buckle-message",
-                ("owner", Identity.Entity(buckleUid, EntityManager)));
+                ("owner", Identity.Entity(buckleUid, EntityManager)),
+                ("strap", strapUid));
 
                 if (user != null)
                     _popup.PopupEntity(message, user.Value, user);

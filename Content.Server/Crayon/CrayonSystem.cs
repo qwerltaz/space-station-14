@@ -56,7 +56,7 @@ public sealed partial class CrayonSystem : SharedCrayonSystem
             if (component.DeleteEmpty)
                 UseUpCrayon(uid, args.User);
             else
-                _popup.PopupEntity(Loc.GetString("crayon-interact-not-enough-left-text"), uid, args.User);
+                _popup.PopupEntity(Loc.GetString("crayon-interact-not-enough-left-text", ("crayon", uid)), uid, args.User);
 
             args.Handled = true;
             return;

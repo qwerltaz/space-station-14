@@ -1,2 +1,2 @@
-jetpack-no-station = Can't use jetpacks under gravity
-jetpack-to-grid = The jetpack turns off
+jetpack-no-station = You can't use {THE($jetpack)} under gravity!
+jetpack-to-grid = {CAPITALIZE(THE($jetpack))} turns off.

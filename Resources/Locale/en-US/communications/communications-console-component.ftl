@@ -22,7 +22,7 @@ comms-console-broadcast-tab-title = Screen
 comms-console-char-limit = {$count}/{$max}
 
 # Popup
-comms-console-permission-denied = Permission denied
+comms-console-permission-denied = Insufficient access to {THE($console)}!
 comms-console-shuttle-unavailable = Shuttle is currently unavailable
 comms-console-message-too-long = Message is too long
 comms-console-message-cannot-send = Communications temporarily disabled

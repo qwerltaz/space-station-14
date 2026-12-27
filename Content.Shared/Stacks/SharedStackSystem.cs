@@ -83,7 +83,7 @@ public abstract partial class SharedStackSystem : EntitySystem
 
                 if (GetAvailableSpace(recipientStack) == 0)
                 {
-                    _popup.PopupCoordinates(Loc.GetString("comp-stack-becomes-full"),
+                    _popup.PopupCoordinates(Loc.GetString("comp-stack-becomes-full", ("stack", args.Used)),
                         popupPos.Offset(new Vector2(0, -0.5f)),
                         args.User);
                 }
@@ -91,7 +91,7 @@ public abstract partial class SharedStackSystem : EntitySystem
                 break;
 
             case 0 when GetAvailableSpace(recipientStack) == 0:
-                _popup.PopupCoordinates(Loc.GetString("comp-stack-already-full"), popupPos, args.User);
+                _popup.PopupCoordinates(Loc.GetString("comp-stack-already-full", ("stack", args.Used)), popupPos, args.User);
                 break;
         }
 
@@ -242,7 +242,7 @@ public abstract partial class SharedStackSystem : EntitySystem
     {
         if (amount <= 0)
         {
-            _popup.PopupCursor(Loc.GetString("comp-stack-split-too-small"), user, PopupType.Medium);
+            _popup.PopupCursor(Loc.GetString("comp-stack-split-too-small", ("stack", stack.Owner)), user, PopupType.Medium);
             return;
         }
 
@@ -250,7 +250,7 @@ public abstract partial class SharedStackSystem : EntitySystem
         if (_hands.TryGetActiveItem(user, out var merger)
             && TryMergeStacks(stack.AsNullable(), merger.Value, out _, amount: amount))
         {
-            _popup.PopupCursor(Loc.GetString("comp-stack-split"), user);
+            _popup.PopupCursor(Loc.GetString("comp-stack-split", ("stack", stack.Owner)), user);
             return;
         }
 
@@ -266,7 +266,7 @@ public abstract partial class SharedStackSystem : EntitySystem
             return;
 
         _hands.PickupOrDrop(user, split, animate: stack.Comp.AnimatePickup);
-        _popup.PopupCursor(Loc.GetString("comp-stack-split"), user);
+        _popup.PopupCursor(Loc.GetString("comp-stack-split", ("stack", stack.Owner)), user);
     }
 
     /// <summary>

@@ -52,7 +52,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
                 !_jetpackQuery.TryGetComponent(user.Jetpack, out var jetpack))
                 continue;
 
-            _popup.PopupEntity(Loc.GetString("jetpack-to-grid"), uid, uid);
+            _popup.PopupEntity(Loc.GetString("jetpack-to-grid", ("jetpack", user.Jetpack)), uid, uid);
             SetEnabled((user.Jetpack, jetpack), false, uid);
         }
     }
@@ -84,7 +84,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
             return;
 
         SetEnabled((ent.Comp.Jetpack, jetpack), false, ent.Owner);
-        _popup.PopupEntity(Loc.GetString("jetpack-to-grid"), ent.Owner, ent.Owner);
+        _popup.PopupEntity(Loc.GetString("jetpack-to-grid", ("jetpack", ent.Comp.Jetpack)), ent.Owner, ent.Owner);
     }
 
     private void SetupUser(Entity<JetpackComponent> ent, EntityUid user)
@@ -125,7 +125,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
 
         if (!CanEnableOnGrid(Transform(ent.Owner).GridUid))
         {
-            _popup.PopupEntity(Loc.GetString("jetpack-no-station"), ent.Owner, args.Performer);
+            _popup.PopupEntity(Loc.GetString("jetpack-no-station", ("jetpack", ent.Owner)), ent.Owner, args.Performer);
             return;
         }
 

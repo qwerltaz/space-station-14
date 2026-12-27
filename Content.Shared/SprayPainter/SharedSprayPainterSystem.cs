@@ -189,14 +189,14 @@ public abstract partial class SharedSprayPainterSystem : EntitySystem
         if (TryComp<LimitedChargesComponent>(args.Used, out var charges)
             && Charges.GetCurrentCharges((args.Used, charges)) < targetGroup.Cost)
         {
-            var msg = Loc.GetString("spray-painter-interact-no-charges");
+            var msg = Loc.GetString("spray-painter-interact-no-charges", ("painter", args.Used));
             _popup.PopupEntity(msg, args.User, args.User);
             return;
         }
 
         if (!targetGroup.Styles.TryGetValue(selectedStyle, out var proto))
         {
-            var msg = Loc.GetString("spray-painter-style-not-available");
+            var msg = Loc.GetString("spray-painter-style-not-available", ("target", ent.Owner));
             _popup.PopupEntity(msg, args.User, args.User);
             return;
         }

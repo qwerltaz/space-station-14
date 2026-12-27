@@ -1,8 +1,8 @@
-lock-comp-on-examined-is-locked = The {$entityName} seems to be [color=darkred]locked[/color].
-lock-comp-on-examined-is-unlocked = The {$entityName} seems to be [color=darkgreen]unlocked[/color].
-lock-comp-do-lock-success = You lock the {$entityName}.
-lock-comp-do-unlock-success = You unlock the {$entityName}.
-lock-comp-has-user-access-fail = Access denied.
+lock-comp-on-examined-is-locked = {CAPITALIZE(THE($entityName))} seems to be [color=darkred]locked[/color].
+lock-comp-on-examined-is-unlocked = {CAPITALIZE(THE($entityName))} seems to be [color=darkgreen]unlocked[/color].
+lock-comp-do-lock-success = You lock {THE($entityName)}.
+lock-comp-do-unlock-success = You unlock {THE($entityName)}.
+lock-comp-has-user-access-fail = Insufficient access to {THE($locker)}!
 lock-comp-generic-fail = {CAPITALIZE(SUBJECT($target))} {CONJUGATE-BE($target)} locked.
 
 ## ToggleLockVerb

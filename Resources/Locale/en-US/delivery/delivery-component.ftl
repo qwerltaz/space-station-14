@@ -18,7 +18,7 @@ delivery-teleporter-amount-examine =
         [one] It contains [color=yellow]{$amount}[/color] delivery.
         *[other] It contains [color=yellow]{$amount}[/color] deliveries.
     }
-delivery-teleporter-empty = The {$entity} is empty.
+delivery-teleporter-empty = {CAPITALIZE(THE($entity))} is empty.
 delivery-teleporter-empty-verb = Take mail
 
 

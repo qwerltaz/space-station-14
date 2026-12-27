@@ -188,7 +188,7 @@ namespace Content.Server.Communications
 
             if (!CanUse(mob, uid))
             {
-                _popupSystem.PopupCursor(Loc.GetString("comms-console-permission-denied"), message.Actor, PopupType.Medium);
+                _popupSystem.PopupCursor(Loc.GetString("comms-console-permission-denied", ("console", uid)), message.Actor, PopupType.Medium);
                 return;
             }
 
@@ -212,7 +212,7 @@ namespace Content.Server.Communications
 
                 if (!CanUse(mob, uid))
                 {
-                    _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied"), uid, message.Actor);
+                    _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied", ("console", uid)), uid, message.Actor);
                     return;
                 }
 
@@ -247,7 +247,7 @@ namespace Content.Server.Communications
         {
             if (message.Actor is { Valid: true } mob && !CanUse(mob, uid))
             {
-                _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied"), uid, mob);
+                _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied", ("console", uid)), uid, mob);
                 return;
             }
 
@@ -273,7 +273,7 @@ namespace Content.Server.Communications
 
             if (!CanUse(mob, uid))
             {
-                _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied"), uid, message.Actor);
+                _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied", ("console", uid)), uid, message.Actor);
                 return;
             }
 
@@ -298,7 +298,7 @@ namespace Content.Server.Communications
 
             if (!CanUse(mob, uid))
             {
-                _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied"), uid, message.Actor);
+                _popupSystem.PopupEntity(Loc.GetString("comms-console-permission-denied", ("console", uid)), uid, message.Actor);
                 return;
             }
 

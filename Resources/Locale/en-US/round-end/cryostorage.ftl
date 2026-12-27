@@ -7,4 +7,4 @@ cryostorage-ui-button-remove = Remove
 cryostorage-ui-filler-hand = inhand
 cryostorage-ui-label-no-bodies = No bodies in cryostorage
 
-cryostorage-popup-access-denied = Access denied!
+cryostorage-popup-access-denied = Insufficient access to {THE($cryostorage)}!

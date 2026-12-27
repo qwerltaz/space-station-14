@@ -29,4 +29,4 @@ turret-controls-window-all-checkbox = All
 turret-controls-window-footer = Unauthorized personnel should ensure defenses are inactive before proceeding
 
 # Warnings
-turret-controls-access-denied = Access denied
+turret-controls-access-denied = Insufficient access to {THE($controller)}!

@@ -23,7 +23,7 @@ holopad-window-request-station-ai = Request station AI
 holopad-window-activate-projector = Activate projector
 holopad-window-emergency-broadcast = Emergency broadcast
 holopad-window-emergency-broadcast-with-countdown = Emergency broadcast ({$countdown})
-holopad-window-access-denied = Access denied
+holopad-window-access-denied = Insufficient access to {THE($holopad)}!
 
 # Contact list
 holopad-window-select-contact-from-list = Select a contact to initiate a holo-call
@@ -40,8 +40,8 @@ holopad-hologram-name = hologram of {THE($name)}
 
 # Holopad actions
 holopad-activate-projector-verb = Activate holopad projector
-holopad-ai-is-unable-to-reach-holopad = You are unable to interface with the source of the call, it is too far from your core.
-holopad-ai-is-unable-to-activate-projector = You are unable to activate the holopad's projector, it is too far from your core.
+holopad-ai-is-unable-to-reach-holopad = You are unable to interface with the source of the call because it is too far from your core.
+holopad-ai-is-unable-to-activate-projector = You are unable to activate the holopad's projector because it is too far from your core.
 
 # Mapping prototypes
 # General

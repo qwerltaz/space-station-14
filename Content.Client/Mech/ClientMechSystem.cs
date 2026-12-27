@@ -29,7 +29,7 @@ public sealed partial class ClientMechSystem : MechSystem
         args.Handled = true;
         if (mech.Comp.EquipmentContainer.ContainedEntities.Count == 0)
         {
-            _popup.PopupEntity(Loc.GetString("mech-radial-no-equipment"), mech.Owner);
+            _popup.PopupEntity(Loc.GetString("mech-radial-no-equipment-popup", ("mech", mech.Owner)), mech.Owner, args.Performer);
             return;
         }
 

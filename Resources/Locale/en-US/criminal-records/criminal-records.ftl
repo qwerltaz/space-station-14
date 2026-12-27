@@ -32,7 +32,7 @@ criminal-records-no-history = This crewmember's record is spotless.
 criminal-records-add-history = Add
 criminal-records-delete-history = Delete
 
-criminal-records-permission-denied = Permission denied
+criminal-records-permission-denied = Insufficient access to {THE($console)}!
 
 ## Security channel notifications
 

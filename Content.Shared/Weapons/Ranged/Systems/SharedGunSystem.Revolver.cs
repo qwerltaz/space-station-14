@@ -114,7 +114,7 @@ public partial class SharedGunSystem
 
             if (freeSlots == 0)
             {
-                PopupSystem.PopupEntity(Loc.GetString("gun-revolver-full"), ent, user);
+                PopupSystem.PopupEntity(Loc.GetString("gun-revolver-full", ("gun", ent)), ent, user);
                 return false;
             }
 
@@ -125,7 +125,7 @@ public partial class SharedGunSystem
 
             if (ev.Ammo.Count == 0)
             {
-                PopupSystem.PopupEntity(Loc.GetString("gun-speedloader-empty"), ent, user);
+                PopupSystem.PopupEntity(Loc.GetString("gun-speedloader-empty", ("speedloader", insertEnt)), ent, user);
                 return false;
             }
 
@@ -162,7 +162,7 @@ public partial class SharedGunSystem
             Dirty(ent);
 
             Audio.PlayPredicted(ent.Comp.SoundInsert, ent, user);
-            PopupSystem.PopupEntity(Loc.GetString("gun-revolver-insert"), ent, user);
+            PopupSystem.PopupEntity(Loc.GetString("gun-revolver-insert", ("gun", ent), ("ammo", insertEnt)), ent, user);
             return true;
         }
 
@@ -181,14 +181,14 @@ public partial class SharedGunSystem
             Containers.Insert(insertEnt, ent.Comp.AmmoContainer);
             SetChamber(ent, insertEnt, index);
             Audio.PlayPredicted(ent.Comp.SoundInsert, ent, user);
-            PopupSystem.PopupEntity(Loc.GetString("gun-revolver-insert"), ent, user);
+            PopupSystem.PopupEntity(Loc.GetString("gun-revolver-insert", ("gun", ent), ("ammo", insertEnt)), ent, user);
             UpdateRevolverAppearance(ent);
             UpdateAmmoCount(ent);
             Dirty(ent);
             return true;
         }
 
-        PopupSystem.PopupEntity(Loc.GetString("gun-revolver-full"), ent, user);
+        PopupSystem.PopupEntity(Loc.GetString("gun-revolver-full", ("gun", ent)), ent, user);
         return false;
     }
 
@@ -346,7 +346,7 @@ public partial class SharedGunSystem
     protected virtual void SpinRevolver(Entity<RevolverAmmoProviderComponent> ent, EntityUid? user = null)
     {
         Audio.PlayPredicted(ent.Comp.SoundSpin, ent, user);
-        PopupSystem.PopupEntity(Loc.GetString("gun-revolver-spun"), ent, user);
+        PopupSystem.PopupEntity(Loc.GetString("gun-revolver-spun", ("gun", ent)), ent, user);
     }
 
     private void OnRevolverTakeAmmo(Entity<RevolverAmmoProviderComponent> ent, ref TakeAmmoEvent args)

@@ -37,7 +37,7 @@ public sealed partial class ResearchSystem
 
         if (TryComp<AccessReaderComponent>(uid, out var access) && !_accessReader.IsAllowed(act, uid, access))
         {
-            _popup.PopupEntity(Loc.GetString("research-console-no-access-popup"), act);
+            _popup.PopupEntity(Loc.GetString("research-console-no-access-popup", ("console", uid)), act, act);
             return;
         }
 

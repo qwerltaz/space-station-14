@@ -38,11 +38,11 @@ public sealed partial class SprayPainterAmmoSystem : EntitySystem
         var count = Math.Min(charges.MaxCharges - charges.LastCharges, ent.Comp.Charges);
         if (count <= 0)
         {
-            _popup.PopupEntity(Loc.GetString("spray-painter-ammo-after-interact-full"), target, user);
+            _popup.PopupEntity(Loc.GetString("spray-painter-ammo-after-interact-full", ("target", target)), target, user);
             return;
         }
 
-        _popup.PopupEntity(Loc.GetString("spray-painter-ammo-after-interact-refilled"), target, user);
+        _popup.PopupEntity(Loc.GetString("spray-painter-ammo-after-interact-refilled", ("target", target)), target, user);
         _charges.AddCharges(target, count);
         ent.Comp.Charges -= count;
         Dirty(ent, ent.Comp);

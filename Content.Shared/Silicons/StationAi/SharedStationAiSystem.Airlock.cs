@@ -34,7 +34,7 @@ public abstract partial class SharedStationAiSystem
     {
         if (component.BoltWireCut || !PowerReceiver.IsPowered(ent))
         {
-            ShowDeviceNotRespondingPopup(args.User);
+            ShowDeviceNotRespondingPopup(args.User, ent);
             _adminLogger.Add(LogType.Action,
                 $"{args.User} was unable to change bolt status on {ent} to [{args.Bolted}] using the Station AI radial because it was unpowered.");
             return;
@@ -42,7 +42,7 @@ public abstract partial class SharedStationAiSystem
 
         if (!_access.IsAllowed(args.User, ent))
         {
-            ShowDeviceNoAccessPopup(args.User);
+            ShowDeviceNoAccessPopup(args.User, ent);
             _adminLogger.Add(LogType.Action,
                 $"{args.User} was unable to change bolt status on {ent} to [{args.Bolted}] using the Station AI radial because they had no access.");
             return;
@@ -53,7 +53,7 @@ public abstract partial class SharedStationAiSystem
         {
             _adminLogger.Add(LogType.Action,
                 $"{args.User} was unable to change bolt status on {ent} to [{args.Bolted}] using the Station AI radial.");
-            ShowDeviceNotRespondingPopup(args.User);
+            ShowDeviceNotRespondingPopup(args.User, ent);
         }
         else
         {
@@ -68,7 +68,7 @@ public abstract partial class SharedStationAiSystem
     {
         if (!PowerReceiver.IsPowered(ent))
         {
-            ShowDeviceNotRespondingPopup(args.User);
+            ShowDeviceNotRespondingPopup(args.User, ent);
             _adminLogger.Add(LogType.Action,
                 $"{args.User} was unable to change emergency access status on {ent} to [{args.EmergencyAccess}] using the Station AI radial because it was unpowered.");
             return;
@@ -76,7 +76,7 @@ public abstract partial class SharedStationAiSystem
 
         if (!_access.IsAllowed(args.User, ent))
         {
-            ShowDeviceNoAccessPopup(args.User);
+            ShowDeviceNoAccessPopup(args.User, ent);
             _adminLogger.Add(LogType.Action,
                 $"{args.User} was unable to change emergency access status on {ent} to [{args.EmergencyAccess}] using the Station AI radial because they had no access.");
             return;
@@ -93,7 +93,7 @@ public abstract partial class SharedStationAiSystem
     {
         if (component.IsWireCut || !PowerReceiver.IsPowered(ent))
         {
-            ShowDeviceNotRespondingPopup(args.User);
+            ShowDeviceNotRespondingPopup(args.User, ent);
             _adminLogger.Add(LogType.Action,
                 $"{args.User} was unable to change electrified status on {ent} to [{args.Electrified}] using the Station AI radial because it was unpowered.");
             return;
@@ -101,7 +101,7 @@ public abstract partial class SharedStationAiSystem
 
         if (!_access.IsAllowed(args.User, ent))
         {
-            ShowDeviceNoAccessPopup(args.User);
+            ShowDeviceNoAccessPopup(args.User, ent);
             _adminLogger.Add(LogType.Action,
                 $"{args.User} was unable to change electrified status on {ent} to [{args.Electrified}] using the Station AI radial because they had no access.");
             return;

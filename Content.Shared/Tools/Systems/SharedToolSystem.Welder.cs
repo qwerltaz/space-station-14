@@ -124,7 +124,7 @@ public abstract partial class SharedToolSystem
                 var drained = SolutionContainerSystem.Drain(target, targetSoln.Value, trans);
                 SolutionContainerSystem.TryAddSolution(solution.Value, drained);
                 _audioSystem.PlayPredicted(entity.Comp.WelderRefill, entity, user: args.User);
-                _popup.PopupEntity(Loc.GetString("welder-component-after-interact-refueled-message"), entity, args.User);
+                _popup.PopupEntity(Loc.GetString("welder-component-after-interact-refueled-message", ("owner", entity.Owner)), entity, args.User);
             }
             else if (welderSolution.AvailableVolume <= 0)
             {

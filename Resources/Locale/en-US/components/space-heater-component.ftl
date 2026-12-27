@@ -14,4 +14,4 @@ comp-space-heater-ui-Medium-power-consumption = Medium
 comp-space-heater-ui-High-power-consumption = High
 
 comp-space-heater-device-name = space heater
-comp-space-heater-unanchored = The {$device} is not anchored.
+comp-space-heater-unanchored = You need to anchor {THE($device)} first!

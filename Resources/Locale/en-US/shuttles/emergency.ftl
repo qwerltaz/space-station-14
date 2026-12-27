@@ -22,10 +22,10 @@ emergency-shuttle-nearby = The Emergency Shuttle is unable to find a valid docki
 emergency-shuttle-extended = {" "}Launch time has been extended due to inconvenient circumstances.
 
 # Emergency shuttle console popup / announcement
-emergency-shuttle-console-no-early-launches = Early launch is disabled
+emergency-shuttle-console-no-early-launches = Early launch is disabled.
 emergency-shuttle-console-auth-left = {$remaining} authorizations needed until shuttle is launched early.
 emergency-shuttle-console-auth-revoked = Early launch authorization revoked, {$remaining} authorizations needed.
-emergency-shuttle-console-denied = Access denied
+emergency-shuttle-console-denied = Insufficient access to {THE($console)}!
 
 # UI
 emergency-shuttle-console-window-title = Emergency Shuttle Console

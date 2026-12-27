@@ -50,7 +50,7 @@ instruments-component-menu-midi-min-volume-slider-label = MIDI Input Min Volume
 
 
 # SwappableInstrumentComponent
-swappable-instrument-component-style-set = Style set to "{$style}"
+swappable-instrument-component-style-set = You set the style to "{$style}".
 
 swappable-instrument-style-electro = Electro
 swappable-instrument-style-bubbles = Bubbles

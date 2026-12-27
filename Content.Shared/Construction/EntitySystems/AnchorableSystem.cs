@@ -156,7 +156,7 @@ public sealed partial class AnchorableSystem : EntitySystem
         if (TryComp<PhysicsComponent>(uid, out var anchorBody) &&
             !TileFree(xform.Coordinates, anchorBody))
         {
-            _popup.PopupEntity(Loc.GetString("anchorable-occupied"), uid, args.User);
+            _popup.PopupEntity(Loc.GetString("anchorable-occupied", ("target", uid)), uid, args.User);
             return;
         }
 
@@ -333,7 +333,7 @@ public sealed partial class AnchorableSystem : EntitySystem
         if (TileFree(coordinates, entity.Comp))
             return true;
 
-        _popup.PopupEntity(Loc.GetString("anchorable-occupied"), entity, user);
+        _popup.PopupEntity(Loc.GetString("anchorable-occupied", ("target", entity.Owner)), entity, user);
         return false;
     }
 

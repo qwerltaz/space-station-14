@@ -1,8 +1,8 @@
 comp-storage-no-item-size = N/A
-comp-storage-cant-insert = Can't insert.
-comp-storage-too-big = Too big!
-comp-storage-insufficient-capacity = No room!
-comp-storage-invalid-container = This doesn't go in there!
+comp-storage-cant-insert = You can't insert {THE($item)} into {THE($storage)}!
+comp-storage-too-big = {CAPITALIZE(THE($item))} is too big to fit in {THE($storage)}!
+comp-storage-insufficient-capacity = There's no room for {THE($item)} in {THE($storage)}!
+comp-storage-invalid-container = You can't put {THE($item)} in {THE($storage)}!
 comp-storage-anchored-failure = Can't insert an anchored item.
 comp-storage-cant-drop = You can't let go of { THE($entity) }!
 comp-storage-window-title = Storage Item

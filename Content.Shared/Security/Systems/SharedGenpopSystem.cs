@@ -81,7 +81,7 @@ public abstract partial class SharedGenpopSystem : EntitySystem
 
         if (!_accessReader.IsAllowed(user, ent))
         {
-            _popup.PopupEntity(Loc.GetString("lock-comp-has-user-access-fail"), user, user);
+            _popup.PopupEntity(Loc.GetString("lock-comp-has-user-access-fail", ("locker", ent)), user, user);
             return;
         }
 
@@ -106,7 +106,7 @@ public abstract partial class SharedGenpopSystem : EntitySystem
         if (!_accessReader.FindPotentialAccessItems(args.User).Contains(ent.Comp.LinkedId.Value))
         {
             if (!args.Silent)
-                _popup.PopupEntity(Loc.GetString("lock-comp-has-user-access-fail"), ent, args.User);
+                _popup.PopupEntity(Loc.GetString("lock-comp-has-user-access-fail", ("locker", ent)), ent, args.User);
             args.Cancelled = true;
             return;
         }

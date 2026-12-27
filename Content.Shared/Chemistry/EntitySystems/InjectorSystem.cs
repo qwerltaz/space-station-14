@@ -347,7 +347,7 @@ public sealed partial class InjectorSystem : EntitySystem
         if (!_solutionContainer.ResolveSolution(injector.Owner, injector.Comp.SolutionName, ref injector.Comp.Solution, out var solution)
             || solution.AvailableVolume == 0)
         {
-            _popup.PopupEntity(Loc.GetString("injector-component-cannot-toggle-draw-message"), user, user);
+            _popup.PopupEntity(Loc.GetString("injector-component-cannot-toggle-draw-message", ("injector", injector.Owner)), injector, user);
             return false; // If already full, fail drawing.
         }
 
@@ -551,7 +551,7 @@ public sealed partial class InjectorSystem : EntitySystem
     {
         if (!_solutionContainer.ResolveSolution(injector.Owner, injector.Comp.SolutionName, ref injector.Comp.Solution, out var solution) || solution.AvailableVolume == 0)
         {
-            _popup.PopupEntity("injector-component-cannot-toggle-draw-message", user, user);
+            _popup.PopupEntity(Loc.GetString("injector-component-cannot-toggle-draw-message", ("injector", injector.Owner)), injector, user);
             return false;
         }
 
@@ -767,7 +767,7 @@ public sealed partial class InjectorSystem : EntitySystem
             return;
         }
         if (errorMessage != null)
-            _popup.PopupEntity(Loc.GetString(errorMessage), user, user);
+            _popup.PopupEntity(Loc.GetString(errorMessage, ("injector", injector.Owner)), injector, user);
     }
     #endregion Mode Toggling
 }

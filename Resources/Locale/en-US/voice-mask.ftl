@@ -8,8 +8,9 @@ voice-mask-name-change-set-description = Change the name others hear to somethin
 voice-mask-name-change-toggle = Toggle voice mask
 voice-mask-name-change-accent-toggle = Block accent
 
-voice-mask-popup-toggle = Toggled voice mask.
-voice-mask-popup-accent-toggle = Toggled accent.
+voice-mask-popup-toggle = You toggle the voice mask.
+voice-mask-popup-accent-toggle = You toggle accent blocking.
 
-voice-mask-popup-success = Name set successfully.
-voice-mask-popup-failure = Name could not be set.
+voice-mask-popup-success = You set the name to {$name}.
+voice-mask-popup-failure = You can't set that name!
+voice-mask-popup-speech-style-success = You set the speech style to {$verb}.

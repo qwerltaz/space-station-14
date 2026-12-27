@@ -91,7 +91,7 @@ public abstract partial class SharedVendingMachineSystem
         if (_accessReader.IsAllowed(sender, uid, accessReader) || HasComp<EmaggedComponent>(uid))
             return true;
 
-        Popup.PopupEntity(Loc.GetString("vending-machine-component-try-eject-access-denied"), uid, sender);
+        Popup.PopupEntity(Loc.GetString("vending-machine-component-try-eject-access-denied", ("machine", uid)), uid, sender);
         Deny((uid, vendComponent), sender);
         return false;
     }
@@ -145,14 +145,22 @@ public abstract partial class SharedVendingMachineSystem
 
         if (entry == null)
         {
-            Popup.PopupEntity(Loc.GetString("vending-machine-component-try-eject-invalid-item"), uid, uid);
+            var msg = Loc.GetString("vending-machine-component-try-eject-invalid-item", ("machine", uid));
+            if (user != null)
+                Popup.PopupEntity(msg, uid, user.Value);
+            else
+                Popup.PopupEntity(msg, uid);
             Deny((uid, vendComponent), ejectComponent: ejectComponent);
             return;
         }
 
         if (entry.Amount <= 0)
         {
-            Popup.PopupEntity(Loc.GetString("vending-machine-component-try-eject-out-of-stock"), uid, uid);
+            var msg = Loc.GetString("vending-machine-component-try-eject-out-of-stock", ("machine", uid));
+            if (user != null)
+                Popup.PopupEntity(msg, uid, user.Value);
+            else
+                Popup.PopupEntity(msg, uid);
             Deny((uid, vendComponent), ejectComponent: ejectComponent);
             return;
         }

@@ -1,1 +1,1 @@
-target-action-popup-cant-see = You cannot see the target.
+target-action-popup-cant-see = You can't see the target!

@@ -1,7 +1,7 @@
 ## Entity
 
 gas-analyzer-object-out-of-range = The object went out of range.
-gas-analyzer-shutoff = The gas analyzer shuts off.
+gas-analyzer-shutoff = {CAPITALIZE(THE($analyzer))} shuts off.
 
 ## UI
 

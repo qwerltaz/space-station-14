@@ -17,5 +17,6 @@ research-console-unlocks-list-entry-generic = - [color=green]{$text}[/color]
 research-console-prereqs-list-start = Requires:
 research-console-prereqs-list-entry = - [color=orchid]{$text}[/color]
 
-research-console-no-access-popup = No access!
+research-console-no-access-popup = Insufficient access to {THE($console)}!
+research-console-no-access-tooltip = Insufficient access!
 research-console-unlock-technology-radio-broadcast = Unlocked [bold]{$technology}[/bold] for [bold]{$amount}[/bold] research by [bold]{$approver}[/bold].

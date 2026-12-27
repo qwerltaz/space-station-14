@@ -67,7 +67,7 @@ public abstract partial class SharedHandLabelerSystem : EntitySystem
 
         _labelSystem.Label(target, ent.Comp.AssignedLabel);
 
-        _popupSystem.PopupEntity(Loc.GetString("hand-labeler-successfully-applied"), user, user);
+        _popupSystem.PopupEntity(Loc.GetString("hand-labeler-successfully-applied", ("target", target)), user, user);
 
         // Log labeling
         _adminLogger.Add(LogType.Action, LogImpact.Low,
@@ -81,7 +81,7 @@ public abstract partial class SharedHandLabelerSystem : EntitySystem
 
         _labelSystem.Label(target, null);
 
-        _popupSystem.PopupEntity(Loc.GetString("hand-labeler-successfully-removed"), user, user);
+        _popupSystem.PopupEntity(Loc.GetString("hand-labeler-successfully-removed", ("target", target)), user, user);
 
         // Log labeling
         _adminLogger.Add(LogType.Action, LogImpact.Low,

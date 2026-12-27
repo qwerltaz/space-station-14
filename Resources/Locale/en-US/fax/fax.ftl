@@ -1,9 +1,9 @@
 fax-machine-popup-source-unknown = unknown
 fax-machine-popup-received = Received correspondence from { $from }.
-fax-machine-popup-name-long = Fax name is too long
-fax-machine-popup-name-exist = Fax with same name already exist in network
-fax-machine-popup-name-set = Fax name has been updated
-fax-machine-popup-error = ERROR - jam in paper feed
+fax-machine-popup-name-long = Fax name is too long!
+fax-machine-popup-name-exist = A fax with the same name already exists in the network!
+fax-machine-popup-name-set = Fax name has been updated.
+fax-machine-popup-error = ERROR - jam in paper feed!
 fax-machine-popup-copy-error = ERROR - unable to copy!
 
 fax-machine-dialog-rename = Rename

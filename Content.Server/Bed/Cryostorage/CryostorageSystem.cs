@@ -89,7 +89,7 @@ public sealed partial class CryostorageSystem : SharedCryostorageSystem
 
         if (!_accessReader.IsAllowed(attachedEntity, ent))
         {
-            _popup.PopupEntity(Loc.GetString("cryostorage-popup-access-denied"), attachedEntity, attachedEntity);
+            _popup.PopupEntity(Loc.GetString("cryostorage-popup-access-denied", ("cryostorage", ent)), attachedEntity, attachedEntity);
             return;
         }
 

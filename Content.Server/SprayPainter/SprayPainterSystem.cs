@@ -68,7 +68,7 @@ public sealed partial class SprayPainterSystem : SharedSprayPainterSystem
         args.Handled = true;
         if (TryComp(ent, out LimitedChargesComponent? charges) && _charges.GetCurrentCharges((ent, charges)) < ent.Comp.DecalChargeCost)
         {
-            _popup.PopupEntity(Loc.GetString("spray-painter-interact-no-charges"), args.User, args.User);
+            _popup.PopupEntity(Loc.GetString("spray-painter-interact-no-charges", ("painter", ent.Owner)), args.User, args.User);
             return;
         }
 
@@ -176,7 +176,7 @@ public sealed partial class SprayPainterSystem : SharedSprayPainterSystem
         if (TryComp<LimitedChargesComponent>(args.Used, out var charges)
             && _charges.GetCurrentCharges((args.Used, charges)) < painter.PipeChargeCost)
         {
-            var msg = Loc.GetString("spray-painter-interact-no-charges");
+            var msg = Loc.GetString("spray-painter-interact-no-charges", ("painter", args.Used));
             _popup.PopupEntity(msg, args.User, args.User);
             return;
         }

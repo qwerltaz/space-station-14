@@ -1,12 +1,6 @@
-### EmitterComponent
+comp-emitter-access-locked = Insufficient access to {THE($target)}!
 
-# Shows when attempting to turn the emitter on or off without proper access
-comp-emitter-access-locked = The {$target} is access locked!
-
-# Shows when turning the emitter on/off
-# Shows if the user attempts to activate the emitter while it's un-anchored.
-
-emitter-component-type-set = Type set to: {$type}
+emitter-component-type-set = You set the emitter type to {$type}.
 
 emitter-destroyed-broadcast = A powered emitter {$location} has been destroyed.
 emitter-unlocked-broadcast = A powered emitter {$location} has been unlocked.

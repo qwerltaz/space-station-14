@@ -1,7 +1,7 @@
-entity-storage-component-welded-shut-message = It's welded completely shut!
-entity-storage-component-locked-message = It's locked!
-entity-storage-component-already-contains-user-message = It's too cramped!
-entity-storage-component-cannot-open-no-space = There's no room to open it!
+entity-storage-component-welded-shut-message = {CAPITALIZE(THE($entity))} is welded completely shut!
+entity-storage-component-locked-message = {CAPITALIZE(THE($entity))} is locked!
+entity-storage-component-already-contains-user-message = You can't weld {THE($entity)} from the inside!
+entity-storage-component-cannot-open-no-space = There's no room to open {THE($entity)}!
 
 ## OpenToggleVerb
 

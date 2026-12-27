@@ -50,7 +50,7 @@ public sealed partial class BotanySampleTakerSystem : EntitySystem
 
         if (_plantHolder.IsDead((ent.Owner, holder)))
         {
-            _popup.PopupCursor(Loc.GetString("plant-sample-component-dead-plant-popup"), args.User);
+            _popup.PopupCursor(Loc.GetString("plant-sample-component-dead-plant-popup", ("plant", ent.Owner)), args.User);
             return;
         }
 

@@ -255,7 +255,7 @@ public sealed partial class CriminalRecordsConsoleSystem : SharedCriminalRecords
 
         if (!_access.IsAllowed(user, ent))
         {
-            _popup.PopupEntity(Loc.GetString("criminal-records-permission-denied"), ent, user);
+            _popup.PopupEntity(Loc.GetString("criminal-records-permission-denied", ("console", ent)), ent, user);
             return false;
         }
 

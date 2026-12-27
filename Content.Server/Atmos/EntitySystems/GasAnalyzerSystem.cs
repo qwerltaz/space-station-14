@@ -97,7 +97,7 @@ public sealed partial class GasAnalyzerSystem : EntitySystem
         _userInterface.CloseUi(entity.Owner, GasAnalyzerUiKey.Key, user);
 
         if (user.HasValue && entity.Comp.Enabled)
-            _popup.PopupEntity(Loc.GetString("gas-analyzer-shutoff"), user.Value, user.Value);
+            _popup.PopupEntity(Loc.GetString("gas-analyzer-shutoff", ("analyzer", entity.Owner)), entity.Owner, user.Value);
 
         entity.Comp.Enabled = false;
         entity.Comp.User = null;

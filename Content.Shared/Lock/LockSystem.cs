@@ -109,7 +109,7 @@ public sealed partial class LockSystem : EntitySystem
             return;
 
         if (!args.Silent)
-            _sharedPopupSystem.PopupEntity(Loc.GetString("entity-storage-component-locked-message"), uid, args.User);
+            _sharedPopupSystem.PopupEntity(Loc.GetString("entity-storage-component-locked-message", ("entity", uid)), uid, args.User);
 
         args.Cancelled = true;
     }
@@ -122,7 +122,7 @@ public sealed partial class LockSystem : EntitySystem
         args.PushMarkup(Loc.GetString(lockComp.Locked
                 ? "lock-comp-on-examined-is-locked"
                 : "lock-comp-on-examined-is-unlocked",
-            ("entityName", Identity.Name(uid, EntityManager))));
+            ("entityName", Identity.Entity(uid, EntityManager))));
     }
 
     /// <summary>
@@ -177,7 +177,7 @@ public sealed partial class LockSystem : EntitySystem
         if (user is { Valid: true })
         {
             _sharedPopupSystem.PopupEntity(Loc.GetString("lock-comp-do-lock-success",
-                ("entityName", Identity.Name(uid, EntityManager))), uid, user);
+                ("entityName", Identity.Entity(uid, EntityManager))), uid, user);
         }
 
         _audio.PlayPredicted(lockComp.LockSound, uid, user);
@@ -210,7 +210,7 @@ public sealed partial class LockSystem : EntitySystem
         if (user is { Valid: true })
         {
             _sharedPopupSystem.PopupEntity(Loc.GetString("lock-comp-do-unlock-success",
-                ("entityName", Identity.Name(uid, EntityManager))), uid, user.Value);
+                ("entityName", Identity.Entity(uid, EntityManager))), uid, user.Value);
         }
 
         _audio.PlayPredicted(lockComp.UnlockSound, uid, user);
@@ -351,7 +351,7 @@ public sealed partial class LockSystem : EntitySystem
 
         if (!quiet)
         {
-            var denyReason = accessEv.DenyReason ?? Loc.GetString(_defaultDenyReason);
+            var denyReason = accessEv.DenyReason ?? Loc.GetString(_defaultDenyReason, ("locker", ent.Owner));
             _sharedPopupSystem.PopupEntity(denyReason, ent, user);
         }
 

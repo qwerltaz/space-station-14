@@ -12,7 +12,7 @@ public sealed partial class PlantTraitSampledSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnPlantSampleAttempt(Entity<PlantTraitSampledComponent> ent, ref PlantSampleAttemptEvent args)
     {
-        _popup.PopupCursor(Loc.GetString("plant-sample-component-already-sampled-popup"), args.User);
+        _popup.PopupCursor(Loc.GetString("plant-sample-component-already-sampled-popup", ("plant", ent.Owner)), args.User);
         args.Cancel();
     }
 }

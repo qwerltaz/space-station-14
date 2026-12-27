@@ -1,2 +1,2 @@
 emag-success = The device zaps something in {THE($target)}.
-emag-no-charges = No charges left!
+emag-no-charges = {CAPITALIZE(THE($emag))} has no charges left!

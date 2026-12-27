@@ -185,7 +185,7 @@ public sealed partial class AccessOverriderSystem : SharedAccessOverriderSystem
 
         if (!_interactionSystem.InRangeUnobstructed(player, component.TargetAccessReaderId))
         {
-            _popupSystem.PopupEntity(Loc.GetString("access-overrider-out-of-range"), player, player);
+            _popupSystem.PopupEntity(Loc.GetString("access-overrider-out-of-range", ("device", component.TargetAccessReaderId)), player, player);
 
             return;
         }
@@ -218,7 +218,7 @@ public sealed partial class AccessOverriderSystem : SharedAccessOverriderSystem
         if (!oldTags.ToHashSet().IsSubsetOf(privilegedPerms))
         {
             _sawmill.Warning($"User {ToPrettyString(uid)} tried to modify permissions when they do not have sufficient access!");
-            _popupSystem.PopupEntity(Loc.GetString("access-overrider-cannot-modify-access"), player, player);
+            _popupSystem.PopupEntity(Loc.GetString("access-overrider-cannot-modify-access", ("device", accessReaderEnt.Value)), player, player);
             _audioSystem.PlayPvs(component.DenialSound, uid);
 
             return;

@@ -17,7 +17,7 @@ disposal-eject-verb-get-data-text = Eject contents
 
 ## Errors
 disposal-unit-no-hands = You don't have hands!
-disposal-unit-is-full = There's no more room inside.
+disposal-unit-is-full = There's no room inside {THE($unit)}!
 
 # state
 disposal-unit-state-Ready = Ready

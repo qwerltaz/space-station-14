@@ -147,13 +147,13 @@ public abstract partial class SharedChameleonProjectorSystem : EntitySystem
     {
         if (_container.IsEntityInContainer(target) || _container.IsEntityInContainer(user))
         {
-            _popup.PopupEntity(Loc.GetString("chameleon-projector-inside-container"), target, user);
+            _popup.PopupEntity(Loc.GetString("chameleon-projector-inside-container", ("target", target)), target, user);
             return false;
         }
 
         if (IsInvalid(ent.Comp, target))
         {
-            _popup.PopupEntity(Loc.GetString("chameleon-projector-invalid"), target, user);
+            _popup.PopupEntity(Loc.GetString("chameleon-projector-invalid", ("target", target)), target, user);
             return false;
         }
 

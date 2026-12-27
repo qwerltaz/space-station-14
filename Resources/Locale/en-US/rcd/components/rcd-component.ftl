@@ -16,8 +16,8 @@ rcd-component-no-ammo-message = The RCD has run out of charges!
 rcd-component-insufficient-ammo-message = The RCD doesn't have enough charges left!
 
 # Deconstruction
-rcd-component-tile-indestructible-message = That tile can't be destructed!
-rcd-component-deconstruct-target-not-on-whitelist-message = You can't deconstruct that!
+rcd-component-tile-indestructible-message = You can't deconstruct {THE($tile)}!
+rcd-component-deconstruct-target-not-on-whitelist-message = You can't deconstruct {THE($target)}!
 rcd-component-nothing-to-deconstruct-message = There's nothing to deconstruct!
 rcd-component-tile-obstructed-message = You can't deconstruct tiles when there's something on top of them!
 
@@ -28,8 +28,8 @@ rcd-component-cannot-build-on-empty-tile-message = You can't build that without 
 rcd-component-must-build-on-subfloor-message = You can only build that on exposed subfloor!
 rcd-component-cannot-build-on-subfloor-message = You can't build that on exposed subfloor!
 rcd-component-cannot-build-on-occupied-tile-message = You can't build here, the space is already occupied!
-rcd-component-cannot-build-identical-tile = That tile already exists there!
-rcd-component-cannot-build-identical-entity = That already exists there!
+rcd-component-cannot-build-identical-tile = {CAPITALIZE(THE($tile))} is already there!
+rcd-component-cannot-build-identical-entity = {CAPITALIZE(THE($entity))} is already there!
 
 
 ### Category names

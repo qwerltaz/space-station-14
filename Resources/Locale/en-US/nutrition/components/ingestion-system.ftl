@@ -4,6 +4,11 @@
 
 ## When trying to ingest without the required utensil... but you gotta hold it
 ingestion-you-need-to-hold-utensil = You need to be holding {INDEFINITE($utensil)} {$utensil} to eat that!
+ingestion-utensil-fork = fork
+ingestion-utensil-spoon = spoon
+ingestion-utensil-knife = knife
+ingestion-utensil-unknown = utensil
+ingestion-utensil-list = {$first} and {$last}
 
 ingestion-try-use-is-empty = {CAPITALIZE(THE($entity))} is empty!
 ingestion-try-use-wrong-utensil = You can't {$verb} {THE($food)} with {INDEFINITE($utensil)} {$utensil}.
@@ -30,8 +35,8 @@ ingestion-verb-drink = Drink
   *[false] {""}
 }
 
-edible-nom = You bite { THE($food) }. {$flavors}{ -edible-satiated(satiated: $satiated, verb: "eat") }
-edible-nom-other = {$user} bites { THE($food) }.
+edible-nom = You eat { THE($food) }. {$flavors}{ -edible-satiated(satiated: $satiated, verb: "eat") }
+edible-nom-other = {$user} eats { THE($food) }.
 
 edible-slurp = You drink from { THE($food) }. {$flavors}{ -edible-satiated(satiated: $satiated, verb: "drink") }
 edible-slurp-other = {$user} drinks from { THE($food) }.

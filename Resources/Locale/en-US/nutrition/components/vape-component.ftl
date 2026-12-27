@@ -1,10 +1,10 @@
-vape-component-vape-success = You puffed on the vape.
+vape-component-vape-success = You take a puff from {THE($vape)}.
 vape-component-vape-success-forced = {CAPITALIZE(THE($user))} forced you to puff on the vape.
-vape-component-vape-success-user-forced = You successfully forced to puff {THE($target)}.
+vape-component-vape-success-user-forced = You force {THE($target)} to puff on the vape.
 vape-component-try-use-vape-forced = {CAPITALIZE(THE($user))} is trying to make you puff on the vape.
 vape-component-try-use-vape-forced-user = You are forcing {THE($target)} to puff on the vape.
 vape-component-try-use-vape = You are trying to puff on the vape.
-vape-component-vape-empty = The vape is empty!
+vape-component-vape-empty = {CAPITALIZE(THE($vape))} is empty!
 
 # Verb
 vape-component-verb-text = Puff

@@ -43,7 +43,7 @@ public sealed partial class ForensicPadSystem : EntitySystem
 
         if (pad.Comp.Used)
         {
-            _popupSystem.PopupEntity(Loc.GetString("forensic-pad-already-used"), args.Target.Value, args.User);
+            _popupSystem.PopupEntity(Loc.GetString("forensic-pad-already-used", ("pad", pad.Owner)), pad, args.User);
             return;
         }
 

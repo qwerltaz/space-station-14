@@ -118,7 +118,7 @@ public sealed partial class EncryptionKeySystem : EntitySystem
 
         if (component.KeySlots <= component.KeyContainer.ContainedEntities.Count)
         {
-            _popup.PopupEntity(Loc.GetString("encryption-key-slots-already-full"), uid, args.User);
+            _popup.PopupEntity(Loc.GetString("encryption-key-slots-already-full", ("device", uid)), uid, args.User);
             return;
         }
 
@@ -148,7 +148,7 @@ public sealed partial class EncryptionKeySystem : EntitySystem
 
         if (component.KeyContainer.ContainedEntities.Count == 0)
         {
-            _popup.PopupEntity(Loc.GetString("encryption-keys-no-keys"), uid, args.User);
+            _popup.PopupEntity(Loc.GetString("encryption-keys-no-keys", ("device", uid)), uid, args.User);
             return;
         }
 
@@ -168,7 +168,7 @@ public sealed partial class EncryptionKeySystem : EntitySystem
 
         if (component.KeyContainer.ContainedEntities.Count == 0)
         {
-            args.PushMarkup(Loc.GetString("encryption-keys-no-keys"));
+            args.PushMarkup(Loc.GetString("encryption-keys-no-keys", ("device", uid)));
             return;
         }
 

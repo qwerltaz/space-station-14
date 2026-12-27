@@ -1,5 +1,5 @@
 # RotatableComponent
-rotatable-component-try-rotate-stuck = It's stuck.
+rotatable-component-try-rotate-stuck = {CAPITALIZE(THE($entity))} is stuck!
 
 # RotateVerb
 rotate-verb-get-data-text = Rotate clockwise

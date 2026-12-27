@@ -576,20 +576,20 @@ public abstract partial class SharedCuffableSystem : EntitySystem
         if (!TryComp<HandsComponent>(target, out var hands))
         {
             _popup.PopupEntity(Loc.GetString("handcuff-component-target-has-no-hands-error",
-                ("targetName", Identity.Name(target, EntityManager, user))), user, user);
+                ("targetName", target.Owner)), user, user);
             return true;
         }
 
         if (target.Comp.CuffedHandCount >= hands.Count)
         {
             _popup.PopupEntity(Loc.GetString("handcuff-component-target-has-no-free-hands-error",
-                ("targetName", Identity.Name(target, EntityManager, user))), user, user);
+                ("targetName", target.Owner)), user, user);
             return true;
         }
 
         if (!_hands.CanDrop(user, handcuff))
         {
-            _popup.PopupEntity(Loc.GetString("handcuff-component-cannot-drop-cuffs", ("target", Identity.Name(target, EntityManager, user))), user, user);
+            _popup.PopupEntity(Loc.GetString("handcuff-component-cannot-drop-cuffs", ("target", target.Owner)), user, user);
             return false;
         }
 

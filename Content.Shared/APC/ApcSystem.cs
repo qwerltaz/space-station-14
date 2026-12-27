@@ -32,13 +32,13 @@ public abstract partial class ApcSystem : EntitySystem
         RaiseLocalEvent(ent, ref attemptEv);
         if (attemptEv.Cancelled)
         {
-            _popup.PopupCursor(Loc.GetString("apc-component-on-toggle-cancel"), user, PopupType.Medium);
+            _popup.PopupCursor(Loc.GetString("apc-component-on-toggle-cancel", ("apc", ent)), user, PopupType.Medium);
             return;
         }
 
         if (!_accessReader.IsAllowed(user, ent))
         {
-            _popup.PopupEntity(Loc.GetString("apc-component-insufficient-access"), ent, user, PopupType.Medium);
+            _popup.PopupEntity(Loc.GetString("apc-component-insufficient-access", ("apc", ent)), ent, user, PopupType.Medium);
             return;
         }
 

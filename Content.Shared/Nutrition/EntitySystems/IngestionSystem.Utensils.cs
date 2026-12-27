@@ -120,9 +120,31 @@ public sealed partial class IngestionSystem
         if (!required || (usedTypes & requiredTypes) == requiredTypes)
             return true;
 
-        _popup.PopupEntity(Loc.GetString("ingestion-you-need-to-hold-utensil", ("utensil", requiredTypes ^ usedTypes)), entity, entity);
+        var missingTypes = requiredTypes & ~usedTypes;
+        _popup.PopupEntity(Loc.GetString("ingestion-you-need-to-hold-utensil", ("utensil", GetUtensilName(missingTypes))), entity, entity);
         return false;
 
+    }
+
+    private string GetUtensilName(UtensilType types)
+    {
+        var names = new List<string>();
+
+        if ((types & UtensilType.Fork) != 0)
+            names.Add(Loc.GetString("ingestion-utensil-fork"));
+        if ((types & UtensilType.Spoon) != 0)
+            names.Add(Loc.GetString("ingestion-utensil-spoon"));
+        if ((types & UtensilType.Knife) != 0)
+            names.Add(Loc.GetString("ingestion-utensil-knife"));
+
+        if (names.Count == 0)
+            return Loc.GetString("ingestion-utensil-unknown");
+        if (names.Count == 1)
+            return names[0];
+
+        var last = names[^1];
+        names.RemoveAt(names.Count - 1);
+        return Loc.GetString("ingestion-utensil-list", ("first", string.Join(", ", names)), ("last", last));
     }
 
     /// <summary>

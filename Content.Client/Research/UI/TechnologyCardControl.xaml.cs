@@ -31,7 +31,7 @@ public sealed partial class TechnologyCardControl : Control
         TechnologyTexture.Texture = spriteSys.Frame0(technology.Icon);
 
         if (!hasAccess)
-            ResearchButton.ToolTip = Loc.GetString("research-console-no-access-popup");
+            ResearchButton.ToolTip = Loc.GetString("research-console-no-access-tooltip");
 
         ResearchButton.Disabled = points < technology.Cost || !hasAccess;
         ResearchButton.OnPressed += _ => OnPressed?.Invoke();
