@@ -2,7 +2,7 @@
   parent: BaseItem
   id: FunBaton
   name: fun baton
-  description: Smash that officer's skull.
+  description: As the fun officer, your job is to make sure everyone is having fun.
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/fun_baton.rsi
