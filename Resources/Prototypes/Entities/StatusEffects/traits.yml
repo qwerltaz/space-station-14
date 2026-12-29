@@ -40,4 +40,5 @@
   - type: DeafStatusEffect
     showPopup: false
     fadeAudio: false
+    fadeTinnitus: false
     tinnitus: false

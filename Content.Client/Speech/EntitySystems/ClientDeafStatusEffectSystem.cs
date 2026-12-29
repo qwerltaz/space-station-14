@@ -17,8 +17,7 @@ namespace Content.Client.Speech.EntitySystems;
 public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSystem
 {
     private const float DeafVolumeMultiplier = 0.3f;
-    private const float DeafLowpassAmount = 0.7f;
-    private const float FadeDuration = 5f;
+    private const float DeafLowpassAmount = 0.85f;
     private const float TinnitusInitialVolume = -10f;
     private const string TinnitusSoundPath = "/Audio/Effects/RingtoneNotes/a.ogg";
 
@@ -28,10 +27,19 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private StatusEffectsSystem _statusEffects = default!;
 
+    private bool _fadeAudio;
+    private float _fadeAudioDuration = 5f;
     private bool _fadeTinnitus;
+    private float _tinnitusFadeDuration = 10f;
     private bool _isDeaf;
     private float _masterVolume = 1f;
     private float _attenuation = 1f;
+    private float _attenuationStart = 1f;
+    private float _attenuationTarget = 1f;
+    private float _deafFadeProgress = 1f;
+    private float _lowpass;
+    private float _lowpassStart;
+    private float _lowpassTarget;
     private float _tinnitusFade;
     private float _tinnitusFadeTarget;
     private Entity<AudioComponent>? _tinnitusStream;
@@ -47,6 +55,7 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
     {
         base.Update(frameTime);
 
+        UpdateDeafFade(frameTime);
         UpdateTinnitusFade(frameTime);
 
         if (MathF.Abs(_audio.BaseGain - _masterVolume * _attenuation) > 0.0001f)
@@ -76,7 +85,7 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
     [SubscribeLocalEvent]
     private void OnPlayerDetached(LocalPlayerDetachedEvent args)
     {
-        SetAudioEffects(false, false, false, 1f);
+        SetAudioEffects(false, false, 0f, false, 0f, false, 1f);
     }
 
     private void OnMasterVolumeChanged(float value)
@@ -85,21 +94,42 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
         ApplyMasterGain();
     }
 
-    private void SetAudioEffects(bool deaf, bool fadeTinnitus, bool tinnitus, float targetAttenuation)
+    private void SetAudioEffects(
+        bool deaf,
+        bool fadeAudio,
+        float fadeAudioDuration,
+        bool fadeTinnitus,
+        float tinnitusFadeDuration,
+        bool tinnitus,
+        float targetAttenuation)
     {
-        if (_isDeaf == deaf
-            && _fadeTinnitus == fadeTinnitus
-            && Math.Abs(_tinnitusFadeTarget - (tinnitus ? 1f : 0f)) < 0.0001
-            && MathF.Abs(_attenuation - targetAttenuation) < 0.0001f)
+        var lowpassTarget = deaf && targetAttenuation > 0f ? DeafLowpassAmount : 0f;
+
+        if (fadeAudio)
         {
-            return;
+            if (_isDeaf != deaf || MathF.Abs(_attenuationTarget - targetAttenuation) > 0.01f || !_fadeAudio)
+            {
+                _attenuationStart = _attenuation;
+                _attenuationTarget = targetAttenuation;
+                _lowpassStart = _lowpass;
+                _lowpassTarget = lowpassTarget;
+                _deafFadeProgress = 0f;
+            }
+        }
+        else
+        {
+            _attenuation = targetAttenuation;
+            _attenuationTarget = targetAttenuation;
+            _lowpass = lowpassTarget;
+            _lowpassTarget = lowpassTarget;
+            _deafFadeProgress = 1f;
         }
 
         _isDeaf = deaf;
+        _fadeAudio = fadeAudio;
+        _fadeAudioDuration = fadeAudioDuration;
         _fadeTinnitus = fadeTinnitus;
-        _attenuation = targetAttenuation;
-
-        _audio.SetMasterLowpass(deaf && _attenuation > 0f ? DeafLowpassAmount : 0f);
+        _tinnitusFadeDuration = tinnitusFadeDuration;
 
         if (tinnitus)
         {
@@ -117,6 +147,7 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
         }
 
         ApplyMasterGain();
+        _audio.SetMasterLowpass(_lowpass);
         UpdateTinnitusVolume();
     }
 
@@ -125,7 +156,10 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
         if (_player.LocalEntity != target)
             return;
 
+        var fadeAudio = false;
+        var fadeAudioDuration = 0f;
         var fadeTinnitus = false;
+        var tinnitusFadeDuration = 0f;
         var tinnitus = false;
         var deaf = false;
         var targetAttenuation = 1f;
@@ -139,7 +173,7 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
                 deaf = true;
 
                 // The most severe effect wins.
-                var isTemporaryVersion = effect.Comp1.FadeAudio || effect.Comp1.Tinnitus;
+                var isTemporaryVersion = effect.Comp1.FadeAudio || effect.Comp1.FadeTinnitus || effect.Comp1.Tinnitus;
                 var effectAttenuation = isTemporaryVersion
                     ? DeafVolumeMultiplier
                     : 0f;
@@ -147,25 +181,54 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
                 if (effectAttenuation < targetAttenuation)
                 {
                     targetAttenuation = effectAttenuation;
-                    fadeTinnitus = effect.Comp1.FadeAudio;
+                    fadeAudio = effect.Comp1.FadeAudio;
+                    fadeAudioDuration = effect.Comp1.FadeDuration;
+                    fadeTinnitus = effect.Comp1.FadeTinnitus;
+                    tinnitusFadeDuration = effect.Comp1.TinnitusFadeDuration;
                     tinnitus = effect.Comp1.Tinnitus;
                 }
                 else if (MathF.Abs(effectAttenuation - targetAttenuation) < 0.0001f)
                 {
-                    fadeTinnitus |= effect.Comp1.FadeAudio;
+                    fadeAudio |= effect.Comp1.FadeAudio;
+                    fadeAudioDuration = MathF.Max(fadeAudioDuration, effect.Comp1.FadeDuration);
+                    fadeTinnitus |= effect.Comp1.FadeTinnitus;
+                    tinnitusFadeDuration = MathF.Max(tinnitusFadeDuration, effect.Comp1.TinnitusFadeDuration);
                     tinnitus |= effect.Comp1.Tinnitus;
                 }
             }
         }
 
-        // Retain the previous fade setting after the last effect so its fade-out can complete.
+        // Retain the previous fade settings after the last effect so its fade-out can complete.
         if (!deaf)
         {
+            fadeAudio = _fadeAudio;
+            fadeAudioDuration = _fadeAudioDuration;
             fadeTinnitus = _fadeTinnitus;
+            tinnitusFadeDuration = _tinnitusFadeDuration;
             targetAttenuation = 1f;
         }
 
-        SetAudioEffects(deaf, fadeTinnitus, tinnitus, targetAttenuation);
+        SetAudioEffects(deaf,
+            fadeAudio,
+            fadeAudioDuration,
+            fadeTinnitus,
+            tinnitusFadeDuration,
+            tinnitus,
+            targetAttenuation);
+    }
+
+    private void UpdateDeafFade(float frameTime)
+    {
+        if (_deafFadeProgress >= 1f)
+            return;
+
+        var step = _fadeAudioDuration <= 0f ? 1f : frameTime / _fadeAudioDuration;
+        _deafFadeProgress = MathF.Min(1f, _deafFadeProgress + step);
+        _attenuation = _attenuationStart + (_attenuationTarget - _attenuationStart) * _deafFadeProgress;
+        _lowpass = _lowpassStart + (_lowpassTarget - _lowpassStart) * _deafFadeProgress;
+        ApplyMasterGain();
+        _audio.SetMasterLowpass(_lowpass);
+        UpdateTinnitusVolume();
     }
 
     private void ApplyMasterGain()
@@ -177,7 +240,7 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
     {
         var sound = new SoundPathSpecifier(
             TinnitusSoundPath,
-            AudioParams.Default.WithLoop(true).WithVolume(TinnitusInitialVolume).WithPitchScale(2.0f));
+            AudioParams.Default.WithLoop(true).WithVolume(TinnitusInitialVolume).WithPitchScale(4.0f));
         _tinnitusStream = _audioSystem.PlayGlobal(sound, Filter.Local(), false);
         _tinnitusStream?.Comp.IgnoreMasterLowpass = true;
 
@@ -198,7 +261,7 @@ public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSyste
         if (_tinnitusStream is null || Math.Abs(_tinnitusFade - _tinnitusFadeTarget) < 0.0001)
             return;
 
-        var step = frameTime / FadeDuration;
+        var step = _tinnitusFadeDuration <= 0f ? 1f : frameTime / _tinnitusFadeDuration;
         if (_tinnitusFade < _tinnitusFadeTarget)
             _tinnitusFade = MathF.Min(_tinnitusFadeTarget, _tinnitusFade + step);
         else
