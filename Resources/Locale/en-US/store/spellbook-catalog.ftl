@@ -42,7 +42,7 @@ spellbook-smite-name = Smite
 spellbook-smite-desc = Don't like them? EXPLODE them into giblets! Requires Wizard Robe & Hat.
 
 spellbook-deafening-whistle-name = Deafening whistle
-spellbook-deafening-whistle-desc = Emit a piercing whistle that temporarily deafens and stuns nearby creatures.
+spellbook-deafening-whistle-desc = Emit a piercing whistle that temporarily deafens and sometimes stuns nearby creatures.
 
 spellbook-cluwne-name = Cluwne's Curse
 spellbook-cluwne-desc = For when you really hate someone and Smite isn't enough. Requires Wizard Robe & Hat.

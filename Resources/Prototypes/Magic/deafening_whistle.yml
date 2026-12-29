@@ -1,8 +1,8 @@
 - type: entity
   parent: ActionScreechBase
   id: ActionWizardDeafeningWhistle
-  name: Deafening whistle
-  description: Emit a piercing whistle that deafens and stuns nearby creatures.
+  name: spellbook-deafening-whistle-name
+  description: spellbook-deafening-whistle-desc
   components:
   - type: Action
     useDelay: 20
