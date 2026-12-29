@@ -16,8 +16,8 @@ namespace Content.Client.Speech.EntitySystems;
 /// </summary>
 public sealed partial class ClientDeafStatusEffectSystem : DeafStatusEffectSystem
 {
-    private const float DeafVolumeMultiplier = 0.4f;
-    private const float DeafLowpassAmount = 0.6f;
+    private const float DeafVolumeMultiplier = 0.3f;
+    private const float DeafLowpassAmount = 0.7f;
     private const float FadeDuration = 5f;
     private const float TinnitusInitialVolume = -10f;
     private const string TinnitusSoundPath = "/Audio/Effects/RingtoneNotes/a.ogg";
