@@ -2,7 +2,7 @@
   parent: BaseItem
   id: FunBaton
   name: fun baton
-  description: As the fun officer, your job is to make sure everyone is having fun.
+  description: A baton imbued with strange energy. As the fun officer, your job is to make sure everyone is having fun!
   components:
   - type: Sprite
     sprite: Objects/Weapons/Melee/fun_baton.rsi
